@@ -1,7 +1,7 @@
 ---
 title: Data work
 pack: data-work
-checked: 2026-11-19
+checked: 2026-11-28
 studio_sources:
   - .claude/skills/claim-auditor/SKILL.md
   - .claude/skills/modern-python/SKILL.md

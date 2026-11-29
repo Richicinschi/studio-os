@@ -1,6 +1,6 @@
 {
   "kit": "studio-os",
-  "version": "3.5.1",
+  "version": "3.6.0",
   "heavyTokens": 1000,
   "modules": [
     {
@@ -197,7 +197,7 @@
           "onDemandTokens": 2528,
           "heavy": false,
           "card": "cards/writing-plans.md",
-          "hash": "c68e8dcda75989ff"
+          "hash": "2102ae7e6661872c"
         },
         {
           "id": "coding-guidelines",
@@ -298,7 +298,7 @@
           "onDemandTokens": 1463,
           "heavy": false,
           "card": "cards/dispatching-parallel-agents.md",
-          "hash": "31e65c32a4765d0b"
+          "hash": "79cfeaa84c39b86a"
         },
         {
           "id": "improve",
@@ -310,7 +310,7 @@
           "onDemandTokens": 3173,
           "heavy": false,
           "card": "cards/improve.md",
-          "hash": "540b61256ed57440"
+          "hash": "0b295bb29745a6fa"
         },
         {
           "id": "long-jobs-in-containers",
@@ -341,7 +341,7 @@
           "onDemandTokens": 4155,
           "heavy": false,
           "card": "cards/subagent-driven-development.md",
-          "hash": "99a75d21789a9320"
+          "hash": "d593e7624706c84e"
         }
       ]
     },
@@ -399,10 +399,10 @@
           "why": "An agent that runs git can lose work in one command; this blocks force-push, reset --hard and the like before they run.",
           "loads": "every-session",
           "everySessionTokens": 64,
-          "onDemandTokens": 2896,
+          "onDemandTokens": 3247,
           "heavy": false,
           "card": "cards/git-guardrails.md",
-          "hash": "1b380680165b179d"
+          "hash": "0e6dc9bc0fb707ba"
         },
         {
           "id": "git-hooks",
@@ -804,7 +804,7 @@
           "onDemandTokens": 320,
           "heavy": false,
           "card": "cards/sherlock-researcher.md",
-          "hash": "b0469b18df0e6a41"
+          "hash": "7640aa89f17df78f"
         }
       ]
     },
@@ -852,10 +852,10 @@
           "why": "Turns a system or data flow into an editable diagram file, kept on your machine.",
           "loads": "every-session",
           "everySessionTokens": 74,
-          "onDemandTokens": 2208,
+          "onDemandTokens": 2263,
           "heavy": false,
           "card": "cards/drawio-diagrams.md",
-          "hash": "2052cb2d0b093832"
+          "hash": "ac44d0253ae2d6bd"
         },
         {
           "id": "tdd",
@@ -958,7 +958,7 @@
           "files": [
             "cards/baseline-before-claim.md"
           ],
-          "hash": "709edbd5205d96f3"
+          "hash": "a6ed48407328aa8e"
         },
         {
           "id": "negative-results",
@@ -1015,7 +1015,7 @@
           "files": [
             "cards/sealed-holdout.md"
           ],
-          "hash": "a6c7180424553a77"
+          "hash": "45c9f4afccf34d12"
         },
         {
           "id": "success-criteria-first",

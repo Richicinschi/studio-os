@@ -8,7 +8,7 @@ import { mkdirSync, mkdtempSync, rmSync, unlinkSync, writeFileSync } from 'node:
 import os from 'node:os';
 import path from 'node:path';
 import { catalogItemFiles, releaseDiff } from '../changelog.mjs';
-import { changedFiles, checkPage, checkState, gateWhy, groupOf, parseWhy, releaseFilesPage } from '../release-files.mjs';
+import { changedFiles, checkPage, checkState, gateWhy, groupOf, main, parseWhy, releaseFilesPage } from '../release-files.mjs';
 
 const manifest = { items: [
   { id: 'alpha', kind: 'skill', status: 'shipped' },
@@ -95,14 +95,93 @@ test('checkState: the release commit\'s state against the hashes of its own tree
   const { state } = releaseDiff(root, catalogItemFiles(root, kit), null, { manifest: kit });
   w('tools/export/state.json', JSON.stringify({ version: '1.1.0', ...state }));
   git(['add', '.']); git(['commit', '-q', '-m', 'v1.1.0']);
-  assert.deepEqual(checkState(root, 'HEAD'), { differ: [] });
+  assert.deepEqual(checkState(root, 'HEAD'), { differ: [], tree: {} });
   // A card fixed after the release run, and the state not written again: the next release would list the item
   // as changed although the fixed card is what this release ships (v3.5.0's 13 cards).
   w('cards/alpha.md', 'card, fixed\n');
-  assert.deepEqual(checkState(root, 'HEAD'), { differ: [] }, 'the commit, not the folder');
+  assert.deepEqual(checkState(root, 'HEAD'), { differ: [], tree: {} }, 'the commit, not the folder');
   git(['commit', '-q', '-am', 'fix the card']);
-  assert.deepEqual(checkState(root, 'HEAD'), { differ: ['skill:alpha'] });
+  const fixed = releaseDiff(root, catalogItemFiles(root, kit), null, { manifest: kit }).state.items['skill:alpha'];
+  assert.deepEqual(checkState(root, 'HEAD'), { differ: ['skill:alpha'], tree: { 'skill:alpha': fixed } }, 'with the hash its files give');
   assert.match(checkState(root, 'HEAD~2').error, /no tools\/export\/state\.json/);
   // Last: an older commit read into the checkout's own index would show here as staged changes.
   assert.equal(git(['status', '--porcelain']), '', 'the checkout and its index stay as they were');
+});
+
+test('checkState: an agent with its scan record, a practice with its files, and the commits it cannot compare', (t) => {
+  const { root, git, w } = repo(t);
+  w('.gitattributes', '* text=auto eol=lf\n');
+  const kit = { kit: 'k', version: '1.1.0', items: [
+    { id: 'beta', kind: 'agent', status: 'shipped' },
+    { id: 'front-door', kind: 'practice', status: 'shipped', files: ['templates/front-door'] },
+  ] };
+  const scans = (findings) => JSON.stringify({ 'agent:beta': { recommendation: 'SAFE', score: 0, findings } });
+  w('export.manifest.json', JSON.stringify(kit)); w('catalog/agents/beta.md', 'agent\n'); w('cards/beta.md', 'card\n');
+  w('templates/front-door/AGENTS.md', 'front door\n'); w('templates/front-door/notes.md', 'notes\n'); w('cards/front-door.md', 'card\n');
+  w('tools/export/scans.json', scans([]));
+  const { state } = releaseDiff(root, catalogItemFiles(root, kit), null, { manifest: kit, scans: JSON.parse(scans([])) });
+  w('tools/export/state.json', JSON.stringify({ version: '1.1.0', ...state }));
+  git(['add', '.']); git(['commit', '-q', '-m', 'v1.1.0']);
+  assert.deepEqual(checkState(root, 'HEAD').differ, []);
+  // An agent has no SOURCE.md: a new finding in scans.json is a change to it.
+  w('tools/export/scans.json', scans([{ rule: 'x' }])); git(['commit', '-q', '-am', 'a finding']);
+  assert.deepEqual(checkState(root, 'HEAD').differ, ['agent:beta']);
+  // A practice is every file of its folder: one changed file is a change to it.
+  w('templates/front-door/notes.md', 'notes, fixed\n'); git(['commit', '-q', '-am', 'fix the template']);
+  assert.deepEqual(checkState(root, 'HEAD').differ, ['agent:beta', 'practice:front-door']);
+  // An item the state holds and the tree no longer has: it differs, with no hash to write.
+  w('tools/export/state.json', JSON.stringify({ version: '1.1.0', ...state, items: { ...state.items, 'skill:gone': 'f00d' } }));
+  git(['commit', '-q', '-am', 'an item removed']);
+  const gone = checkState(root, 'HEAD');
+  assert.ok(gone.differ.includes('skill:gone') && !('skill:gone' in gone.tree), 'no hash for an item the tree lacks');
+  // A state in an older form: compared in the new one, every item would differ.
+  w('tools/export/state.json', JSON.stringify({ version: '1.0.0', hashes: 'verdict+findings', items: state.items }));
+  git(['commit', '-q', '-am', 'an older state']);
+  assert.match(checkState(root, 'HEAD').error, /HEAD's state is in the form "verdict\+findings", not "verdict\+findings\+cards"/);
+  w('tools/export/state.json', JSON.stringify({ version: '1.0.0', items: state.items })); git(['commit', '-q', '-am', 'the oldest form']);
+  assert.match(checkState(root, 'HEAD').error, /HEAD's state has no hashes field \(v3\.3\.0 and earlier\)/);
+  w('tools/export/state.json', JSON.stringify({ version: '1.1.0', ...state })); git(['rm', '-q', 'export.manifest.json']);
+  git(['commit', '-q', '-am', 'no manifest']);
+  assert.match(checkState(root, 'HEAD').error, /HEAD has no export\.manifest\.json with items/);
+});
+
+test('the check command: the page matches and the state differs, exit 1; the state command alone, for a commit with no page', (t) => {
+  const { root, git, w } = repo(t);
+  w('.gitattributes', '* text=auto eol=lf\n'); w('README.md', 'a\n');
+  git(['add', '.']); git(['commit', '-q', '-m', 'v1.0.0']); git(['tag', 'v1.0.0']);
+  const kit = { kit: 'k', version: '1.1.0', items: [{ id: 'alpha', kind: 'skill', status: 'shipped' }] };
+  w('export.manifest.json', JSON.stringify(kit)); w('catalog/skills/alpha/SKILL.md', 'skill\n'); w('cards/alpha.md', 'card\n');
+  const { state } = releaseDiff(root, catalogItemFiles(root, kit), null, { manifest: kit });
+  w('tools/export/state.json', JSON.stringify({ version: '1.1.0', ...state }));
+  w('docs/releases/v1.1.0.md', releaseFilesPage({ version: '1.1.0', previous: '1.0.0', files: changedFiles(git, 'v1.0.0'), manifest: kit }).text);
+  git(['add', '.']); git(['commit', '-q', '-m', 'v1.1.0']);
+  const out = [];
+  t.mock.method(console, 'log', (s) => out.push(s));
+  t.mock.method(console, 'error', (s) => out.push(s));
+  const run = (...argv) => { out.length = 0; return main(argv, root); };
+  assert.equal(run('check', '1.0.0', 'HEAD'), 0, out.join('\n'));
+  assert.deepEqual(out, ['docs/releases/v1.1.0.md lists every file HEAD changes since v1.0.0', 'tools/export/state.json matches HEAD']);
+  // v3.5.0's case: a card fixed after the release run. The page still lists every file, since the card was
+  // added in this release, so only the state says the next release would list the item as changed.
+  w('cards/alpha.md', 'card, fixed\n'); git(['commit', '-q', '-am', 'fix the card']); git(['tag', 'v1.1.0']);
+  const fixed = releaseDiff(root, catalogItemFiles(root, kit), null, { manifest: kit }).state.items['skill:alpha'];
+  assert.equal(run('check', '1.0.0', 'HEAD'), 1);
+  assert.deepEqual(out, ['docs/releases/v1.1.0.md lists every file HEAD changes since v1.0.0', `state.json differs from the tree: skill:alpha (its files give ${fixed})`,
+    'tools/export/state.json does not match HEAD: release again ("Releasing the same version again" in docs/MAINTAINING.md)']);
+  // Published so: v1.1.0 cannot change. MAINTAINING's route fixes its state on main, against the tag's files.
+  assert.equal(run('state', 'v1.1.0'), 1);
+  assert.deepEqual(out, [`state.json differs from the tree: skill:alpha (its files give ${fixed})`, 'tools/export/state.json does not match v1.1.0']);
+  w('tools/export/state.json', JSON.stringify({ version: '1.1.0', ...state, items: { ...state.items, 'skill:alpha': fixed } }));
+  git(['commit', '-q', '-am', 'the state holds what v1.1.0 shipped']);
+  assert.equal(run('state', 'HEAD', '--files', 'v1.1.0'), 0);
+  assert.deepEqual(out, ['tools/export/state.json of HEAD matches the files of v1.1.0']);
+  // main moves on: a real change for the next release. Against main's own files it differs, as it must;
+  // against the tag's files the fix still matches.
+  w('cards/alpha.md', 'card, v1.2.0\n'); git(['commit', '-q', '-am', 'a change for the next release']);
+  assert.equal(run('state', 'HEAD'), 1);
+  assert.match(out[0], /^state\.json differs from the tree: skill:alpha \(its files give [0-9a-f]{16}\)$/);
+  assert.equal(run('state', 'HEAD', '--files', 'v1.1.0'), 0);
+  assert.equal(run('state'), 2, 'no commit given');
+  assert.equal(run('state', 'HEAD', '--files'), 2, '--files with no commit');
+  assert.equal(run('state', '--files', 'v1.1.0'), 2, 'no commit before --files');
 });

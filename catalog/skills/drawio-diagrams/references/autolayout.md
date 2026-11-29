@@ -23,7 +23,7 @@ the nodes yourself.
 ## Running it
 
 ```bash
-uv run python <skill-dir>/scripts/autolayout.py graph.json -o diagram.drawio
+uv run --no-project python <skill-dir>/scripts/autolayout.py graph.json -o diagram.drawio
 ```
 
 (Without uv, run it with your own Python 3; `py -3` on Windows.) With `-o`, the file is written and stderr reports
@@ -96,7 +96,7 @@ level. The result is boxes of related modules, not a tangle.
 ## Lint the result
 
 ```bash
-uv run python <skill-dir>/scripts/validate.py diagram.drawio
+uv run --no-project python <skill-dir>/scripts/validate.py diagram.drawio
 ```
 
 Output from this script should lint clean. A failure means the input graph was faulty, for

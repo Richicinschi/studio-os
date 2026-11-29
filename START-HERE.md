@@ -1,6 +1,6 @@
 ---
 title: Start here
-checked: 2026-11-02
+checked: 2026-11-28
 studio_sources:
   - .claude/skills/drill-to-plan/SKILL.md
   - .claude/skills/vet-external-skill/SKILL.md
@@ -257,7 +257,7 @@ Pull the kit (`git pull` in its folder), check it with `git verify-commit HEAD` 
 - **plugin, marketplace, upstream:** a plugin bundles skills, agents or hooks for Claude Code; a marketplace is a list of plugins to install from; upstream is the original project a copy came from.
 - **MCP server:** a program that connects Claude to an outside system, such as a database or a ticket tracker ([module 10](modules/10-tools-and-mcp/README.md)).
 - **hook:** a command that runs by itself at a set moment: a git hook before a commit, a Claude Code hook when a session starts or stops, or before a tool runs.
-- **scan, SkillSpector, uv:** SkillSpector is a security scanner. A scan reads every file of a skill, plugin, MCP server or hook and gives a score from 0 to 100 with a recommendation, `SAFE` when clean ([docs/facts.md](docs/facts.md), "Installing SkillSpector"). It flags much that is harmless, so its findings are read, not obeyed. uv is the Python tool installer SkillSpector is installed with.
+- **scan, SkillSpector, uv:** SkillSpector is a security scanner. A scan reads the files of a skill, plugin, MCP server or hook, leaving out folders such as `node_modules` and `.venv`, and gives a score from 0 to 100 with a recommendation, `SAFE` when clean ([docs/facts.md](docs/facts.md), "Installing SkillSpector"). It flags much that is harmless, so its findings are read, not obeyed. uv is the Python tool installer SkillSpector is installed with.
 - **module, pack, item, card:** a module is one practice area, with its page in `modules/`; a pack groups modules for one kind of work; an item is one thing you can adopt (a skill, an agent or a practice), one line of [the feature menu](catalog/FEATURES.md); a card, `cards/<item>.md`, is an item's adoption page. **Detect** is the card's read-only check of whether you already have the item.
 - **shipped, listed:** a shipped item comes with its files in the kit, under `catalog/skills/<item>/`; a listed one is only named. Link-only points to where it lives; catalog-only has nothing to take.
 - **profile, gap:** a profile is the kind of work the audit infers from your files: data, ml, software or general. A gap is a part of your work no item covers.

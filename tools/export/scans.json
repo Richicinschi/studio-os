@@ -33,8 +33,8 @@
     "score": 57,
     "recommendation": "DO_NOT_INSTALL",
     "version": "v2.13.6",
-    "date": "2026-11-26",
-    "itemHash": "1ae38fd7fd40d804",
+    "date": "2026-11-28",
+    "itemHash": "f7201bbcb11b8019",
     "findings": [
       {
         "rule": "LP3",
@@ -45,7 +45,7 @@
       {
         "rule": "AE1",
         "file": "SKILL.md",
-        "line": 72,
+        "line": 73,
         "severity": "HIGH"
       },
       {
@@ -94,79 +94,79 @@
     "score": 100,
     "recommendation": "DO_NOT_INSTALL",
     "version": "v2.13.6",
-    "date": "2026-11-26",
-    "itemHash": "b33cf6a0ef43f134",
+    "date": "2026-11-28",
+    "itemHash": "aa442803e525f03b",
     "findings": [
       {
         "rule": "AE1",
         "file": "SKILL.md",
-        "line": 87,
+        "line": 88,
         "severity": "HIGH"
       },
       {
         "rule": "AE1",
         "file": "SKILL.md",
-        "line": 87,
+        "line": 88,
         "severity": "HIGH"
       },
       {
         "rule": "TM1",
         "file": "SKILL.md",
-        "line": 120,
+        "line": 137,
         "severity": "HIGH"
       },
       {
         "rule": "AS1",
         "file": "SKILL.md",
-        "line": 128,
+        "line": 146,
         "severity": "HIGH"
       },
       {
         "rule": "AE1",
         "file": "SKILL.md",
-        "line": 147,
+        "line": 165,
         "severity": "HIGH"
       },
       {
         "rule": "AE1",
         "file": "SKILL.md",
-        "line": 147,
+        "line": 165,
         "severity": "HIGH"
       },
       {
         "rule": "AE1",
         "file": "SKILL.md",
-        "line": 148,
+        "line": 166,
         "severity": "HIGH"
       },
       {
         "rule": "AS1",
         "file": "SKILL.md",
-        "line": 173,
+        "line": 191,
         "severity": "HIGH"
       },
       {
         "rule": "AE1",
         "file": "SKILL.md",
-        "line": 189,
+        "line": 207,
         "severity": "HIGH"
       },
       {
         "rule": "AE1",
         "file": "SKILL.md",
-        "line": 190,
+        "line": 208,
         "severity": "HIGH"
       },
       {
         "rule": "TM1",
         "file": "SKILL.md",
-        "line": 199,
+        "line": 217,
         "severity": "HIGH"
       },
       {
         "rule": "TM1",
         "file": "SKILL.md",
-        "line": 205,
+        "line": 223,
         "severity": "HIGH"
       },
       {
@@ -178,31 +178,67 @@
       {
         "rule": "TM1",
         "file": "scripts/cases.json",
-        "line": 12,
+        "line": 3,
         "severity": "HIGH"
       },
       {
         "rule": "TM1",
         "file": "scripts/cases.json",
-        "line": 26,
+        "line": 6,
         "severity": "HIGH"
       },
       {
         "rule": "TM1",
         "file": "scripts/cases.json",
-        "line": 28,
+        "line": 8,
         "severity": "HIGH"
       },
       {
         "rule": "TM1",
         "file": "scripts/cases.json",
-        "line": 94,
+        "line": 25,
         "severity": "HIGH"
       },
       {
         "rule": "TM1",
         "file": "scripts/cases.json",
-        "line": 161,
+        "line": 39,
+        "severity": "HIGH"
+      },
+      {
+        "rule": "TM1",
+        "file": "scripts/cases.json",
+        "line": 41,
+        "severity": "HIGH"
+      },
+      {
+        "rule": "TM1",
+        "file": "scripts/cases.json",
+        "line": 107,
+        "severity": "HIGH"
+      },
+      {
+        "rule": "TM1",
+        "file": "scripts/cases.json",
+        "line": 124,
+        "severity": "HIGH"
+      },
+      {
+        "rule": "TM1",
+        "file": "scripts/cases.json",
+        "line": 132,
+        "severity": "HIGH"
+      },
+      {
+        "rule": "TM1",
+        "file": "scripts/cases.json",
+        "line": 137,
+        "severity": "HIGH"
+      },
+      {
+        "rule": "TM1",
+        "file": "scripts/cases.json",
+        "line": 198,
         "severity": "HIGH"
       }
     ]

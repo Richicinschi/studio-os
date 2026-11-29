@@ -74,7 +74,7 @@ Every session for this module: about 129 tokens (estimate).
 
 | Item | What it is | Importance | Why | Loads | Tokens every session |
 |---|---|---|---|---|---|
-| git-guardrails | skill | recommended | An agent that runs git can lose work in one command; this blocks force-push, reset --hard and the like before they run. | description every session, body on demand (about 2,896) | 64 |
+| git-guardrails | skill | recommended | An agent that runs git can lose work in one command; this blocks force-push, reset --hard and the like before they run. | description every session, body on demand (about 3,247) | 64 |
 | git-hooks | practice: The git hook templates | recommended | Once committed, a leak stays in history; these refuse a secret, a conflict marker or a private address before the commit lands. | none | 0 |
 | sensitive-file-deny-rules | practice: Deny rules for secret files | recommended | A secret read into a session cannot be taken back; Claude Code itself refuses reads of .env, key and secret-named files. | none | 0 |
 | commit-and-pr-writing | practice: Commit messages and PR bodies that say why | optional; recommended for software, ml, data | A message that repeats the diff tells nobody why; a PR body that names what was verified and what was left undone does. | every session | 69 |
@@ -120,7 +120,7 @@ Every session for this module: about 264 tokens (estimate).
 |---|---|---|---|---|---|
 | claim-auditor | skill | optional; recommended for data, ml | A number nobody can trace back to its query is expensive to retract; this traces every claim before it ships. | description every session, body on demand (about 1,035) | 74 |
 | diagnosing-bugs | skill | optional; recommended for software, ml, data | For a hard bug or a slowdown: it builds a feedback loop that can fail before it guesses at a cause. | description every session, body on demand (about 2,563) | 60 |
-| drawio-diagrams | skill | optional | Turns a system or data flow into an editable diagram file, kept on your machine. | description every session, body on demand (about 2,208) | 74 |
+| drawio-diagrams | skill | optional | Turns a system or data flow into an editable diagram file, kept on your machine. | description every session, body on demand (about 2,263) | 74 |
 | tdd | skill | optional; recommended for software, ml, data | Agent tool calls that were never tested fail in front of users; this builds features test-first, red then green. | description every session, body on demand (about 1,969) | 65 |
 
 Every session for this module: about 273 tokens (estimate).

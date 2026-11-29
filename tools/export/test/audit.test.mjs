@@ -24,7 +24,10 @@ const SOURCES = 34;
 function sandbox() {
   const dir = mkdtempSync(path.join(os.tmpdir(), 'kit-audit-test-'));
   const cfg = path.join(dir, 'gitconfig');
-  writeFileSync(cfg, '[user]\n\tname = Audit Test\n\temail = audit@example.invalid\n[init]\n\tdefaultBranch = main\n[commit]\n\tgpgsign = false\n');
+  // No auto maintenance or gc: on public CI's macOS runner (git 2.56.1), .git/objects/maintenance.lock
+  // came and went between the snapshot's listing and its stat, right after the sandbox's commit. Git's
+  // auto maintenance running on after the commit is the candidate cause, not reproduced on git 2.54.
+  writeFileSync(cfg, '[user]\n\tname = Audit Test\n\temail = audit@example.invalid\n[init]\n\tdefaultBranch = main\n[commit]\n\tgpgsign = false\n[maintenance]\n\tauto = false\n[gc]\n\tauto = 0\n');
   const home = path.join(dir, 'home');
   mkdirSync(home);
   const env = { ...process.env, GIT_CONFIG_GLOBAL: cfg, GIT_CONFIG_NOSYSTEM: '1', HOME: home, USERPROFILE: home };
@@ -449,10 +452,24 @@ test('bad input exits 2', () => {
   } finally { s.done(); }
 });
 
+test('the sandbox\'s git starts no background maintenance, so nothing under .git changes while a test reads it', () => {
+  const s = sandbox();
+  try {
+    s.git(s.root, ['init', '-q']);
+    const get = (key) => spawnSync('git', ['config', '--get', key], { cwd: s.root, encoding: 'utf8', env: s.env }).stdout.trim();
+    assert.equal(get('maintenance.auto'), 'false', 'no auto maintenance after a commit');
+    assert.equal(get('gc.auto'), '0', 'no auto gc');
+  } finally { s.done(); }
+});
+
 test('the audit writes nothing, and audit() returns every section', () => {
   const s = sandbox();
   const snapshot = (dir) => readdirSync(dir, { recursive: true }).sort().map((f) => {
-    const st = statSync(path.join(dir, f));
+    let st;
+    try { st = statSync(path.join(dir, f)); } catch (e) {
+      if (e.code === 'ENOENT') assert.fail(`${f} appeared and vanished while the sandbox was read: something else is writing there`);
+      throw e;
+    }
     return `${f} ${st.size} ${st.mtimeMs}`;
   });
   try {

@@ -14,6 +14,9 @@ export function decide(payload, deps = { parse: commands }) {
   const text = payload?.tool_input?.command;
   if (typeof text !== 'string' || !text.trim()) return { block: false };
   for (const c of deps.parse(text, modeOf(payload.tool_name))) {
+    // A body nested past the depth the reader reads is not read: refuse whatever it runs, since the unread
+    // text can spell git so that no text match finds it (`g\it`).
+    if (c.tooDeep) return { block: true, reason: 'is nested deeper than the guard reads' };
     const git = c.argv.length > 0 && progOf(c.argv[0]) === 'git';
     const rule = git ? refusal(c.argv, c.env) : assignsHooksPath(c.argv, c.env) ? 'move or remove the hooks folder (core.hooksPath)' : null;
     if (rule) return { block: true, reason: `hit the rule "${rule}"` };
@@ -28,8 +31,9 @@ export const message = (command, reason) => `BLOCKED: '${command}' ${reason}. Yo
  * { code, stderr } for the hook's raw stdin: 2 refuses the command, 0 lets it run. A hook that
  * fails lets the command run, so this one fails closed: when it cannot read the payload or the
  * command, it refuses if the text names git (the command's text, or all of stdin when that is not
- * JSON) and allows otherwise. Empty stdin holds no command. One leading byte-order mark (U+FEFF,
- * which PowerShell writes before what it pipes) is dropped before the JSON is read.
+ * JSON) and allows otherwise. Reading that runs out of stack refuses whatever the text says.
+ * Empty stdin holds no command. One leading byte-order mark (U+FEFF, which PowerShell writes
+ * before what it pipes) is dropped before the JSON is read.
  */
 export function run(raw, deps) {
   if (!raw.trim()) return { code: 0, stderr: '' };
@@ -41,7 +45,8 @@ export function run(raw, deps) {
     const { block, reason } = decide(payload, deps);
     return block ? { code: 2, stderr: message(command, reason) } : { code: 0, stderr: '' };
   } catch (error) {
-    return /\bgit\b|GIT_CONFIG/i.test(text)
+    // Out of stack: the text is nested past any depth worth reading and may spell git so no match finds it.
+    return error instanceof RangeError || /\bgit\b|GIT_CONFIG/i.test(text)
       ? { code: 2, stderr: `BLOCKED: the guard could not read this command (${error?.message ?? error}); ask the user.` }
       : { code: 0, stderr: '' };
   }

@@ -2,6 +2,17 @@
 
 Each export adds a section at the top. `drill-to-adopt` in update mode reads this file.
 
+## v3.6.0 (2026-11-28)
+
+- git-guardrails 2.1.0 reads more of what a command line runs, such as the command inside a wrapper program, a line continued onto the next and a backtick span, with 37 new cases in its test table. A command nested deeper than the guard reads, and one that runs its reader out of stack, are now refused whatever they run; in v3.5.1 and earlier a command nested that deep ran unread. Four known gaps are added to the skill and SECURITY.md: three shapes the guard cannot read, and a line slow enough to read that the hook times out. If you installed git-guardrails, take this version.
+- drawio-diagrams runs its scripts with uv run --no-project python, so it never sets up a Python project in the folder you run it from; its card says so.
+- The research story (examples/the-holdout-that-said-no.md), module 12 and the sealed-holdout and baseline-before-claim cards now tell what a later review of that run found: an honest margin of error would have stopped the survivor on the training data, the seal leaked, and the control was not matched in time. New lessons in the story and module 12: count overlapping evidence once, match each control in time, leave a gap at the cut-off, and pin the code as well as the plan.
+- Hand-written pages checked against the studio's changes since v3.4.0: module 02 says the studio now names a model and an effort level for each job, the grant example tells where its guard did not run and that a yes may come as an approval ticket, and START-HERE says the scanner leaves out folders such as node_modules.
+- Maintainers: release-files.mjs state checks any commit's state, against its own files or another commit's (--files), with an error instead of a crash on an older form, and MAINTAINING gives the route for a published state found stale and says the kit's own guard refuses the publish build's two lines. The audit test's sandbox turns off git's background maintenance, a candidate cause of one macOS CI failure, not reproduced.
+- Every file this release changed, under its item: [docs/releases/v3.6.0.md](docs/releases/v3.6.0.md).
+
+**Changed:** `agent:sherlock-researcher`, `practice:baseline-before-claim`, `practice:sealed-holdout`, `skill:dispatching-parallel-agents`, `skill:drawio-diagrams`, `skill:git-guardrails`, `skill:improve`, `skill:subagent-driven-development`, `skill:writing-plans`
+
 ## v3.5.1 (2026-11-28)
 
 - tools/check-setup.mjs now stops a check step together with everything it started when the step runs past its time, prints more than 1 MiB, or the check is interrupted. Before, on Windows, a timed-out step left its shell and its commands running in the background. A step that prints more than 1 MiB now fails its item, where the whole run used to stop with an error.

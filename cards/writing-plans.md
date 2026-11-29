@@ -83,7 +83,7 @@ If either check fails, the item is not done: the plan row stays unticked. A skil
 - **Tick as you go.** A plan is only a record if its boxes are ticked as each step lands. When the studio's wiki generator read its plans back, not one of 187 had every box ticked ([module 03](../modules/03-planning/README.md)).
 - **A plan can turn into the code.** Its self-review compares the plan's length with the spec's; a plan several times longer than the spec is a transcript of the program, not a plan. Trim it to signatures, test names and assertions.
 - **Signing:** with `-S` left in and no signing key, every commit step fails. Decide in step 2.
-- **Models:** the kit's copy leaves the model to the session, following the studio's rule that subagents keep the session's model ([module 02](../modules/02-context-and-models/README.md)). Choose your own rule.
+- **Models:** the kit's copy names no model, so each subagent runs on the session's model unless the call names one. The studio names a model and an effort level for each job ([module 02](../modules/02-context-and-models/README.md)). Choose your own rule.
 - **Company repositories:** a plan committed to `docs/` stays in the repository's history. Ask whether your company wants plans there before the first commit.
 - **Cost:** its description loads into every session, about 49 tokens (an estimate, bytes divided by 4, description only, as on the other cards); the body, about 2,540 tokens (estimate), loads only when it is used.
 - **Where specs come from:** [brainstorming](brainstorming.md) (the lighter design conversation) and [drill-to-plan](drill-to-plan.md) (the heavier interview) both end in an approved spec for this skill.

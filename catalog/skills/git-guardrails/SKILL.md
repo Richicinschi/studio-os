@@ -5,7 +5,7 @@ description: >-
 metadata:
   category: engineering
   author: Richicinschi
-  version: 2.0.0
+  version: 2.1.0
   domain: git safety hook for Claude Code
 ---
 # Git guardrails
@@ -21,7 +21,6 @@ or apart (`-fd`), and a long option counts by any prefix git accepts (`--forc`, 
 Needs Node 22 or later on the PATH. It needs no bash and no jq, and Claude Code starts it in exec
 form (`node` with the script path as its one argument, no shell), so it runs the same on Windows,
 macOS and Linux, with or without Git Bash, for Bash and PowerShell commands.
-
 
 ## Policy on plain push
 
@@ -81,10 +80,20 @@ it, and the script exits with code 2.
 A hook that crashes lets the command run, so this one fails closed. If it cannot read the hook's
 input, or fails while reading the command, it exits 2 with `BLOCKED: the guard could not read
 this command (<error>); ask the user.` when the command names git (`git` as a word, or
-`GIT_CONFIG`), and exits 0 otherwise. The text it checks is the command (`tool_input.command`)
-alone, or all of the input when that is not JSON; the payload's other fields, such as a working
-folder named `git`, never count. A payload with no command, and empty input, pass. The same holds
+`GIT_CONFIG`), and exits 0 otherwise. When reading runs out of stack (about 1,200 nested `$( )`,
+or thousands of words in a row that each start with `$` or a backtick), it exits 2 whatever the
+command says. The text it checks is the command (`tool_input.command`) alone, or all of the
+input when that is not JSON; the payload's other fields, such as a working folder named `git`,
+never count. A payload with no command, and empty input, pass. The same holds
 when the entry script was copied without `guard.mjs`, `rules.mjs` or `lib/` beside it.
+
+The guard reads a command nested inside another up to six levels deep, where each shell body
+around it counts as one level: `bash -c '...'`, `eval`, PowerShell's `iex` and a backtick span
+among them. A `$( )` counts as one more when such a body sits inside it
+(`echo $(eval eval eval eval eval eval echo hi)` is seven); `$( )` spans alone are read at any
+depth. A command nested deeper is refused whatever it runs, git or not:
+`BLOCKED: '<command>' is nested deeper than the guard reads. You are not authorised to run this;
+ask the user.`
 
 `"onFailure": "block"` in the settings entry (step 3) covers what the script cannot: a mistyped
 path, a missing `node`, or a timeout. `onFailure` requires Claude Code v2.1.295 or later (hooks
@@ -102,6 +111,14 @@ It reads the command line, not what git will do. These pass:
 - Aliases: one defined outside the line (`git wipe` after a config file sets `alias.wipe`), and
   one defined with `-c alias.*` on the same line (`git -c alias.wipe='reset --hard' wipe`).
 - `--pathspec-from-file`: the pathspecs in the file are not read.
+- A shell or PowerShell fed its commands on stdin: that text is read as data, not as commands.
+- Text quoted as `$'...'`: what it holds, and where it ends, are not read as bash reads them, so a
+  command after it can be missed.
+- Some rare heredoc and arithmetic shapes: the reader can misjudge where a heredoc body or a
+  backtick span in it ends, so a command after it can be missed.
+- A command line with many `{ ` words after other words can take long enough to read that the hook
+  times out. With `"onFailure": "block"` (step 3) the timeout refuses the command; without it, the
+  command runs.
 - Scripts that call git (`./cleanup.sh`), and `gh` and other tools that change a repository
   without git, such as `gh api -X DELETE repos/o/r/git/refs/heads/x`.
 - `reset --merge` and `reset --keep`.
@@ -121,6 +138,7 @@ It also refuses some harmless commands, on purpose:
   `git grep -e --no-verify`.
 - Any word naming `GIT_CONFIG_KEY_<n>=core.hooksPath`, even inside `echo` or `grep`.
 - `:(top,glob)*`, which names the top-level files only (it still discards every one of them).
+- Any command nested more than six levels deep, such as `eval` seven times around `echo hi`.
 
 ## Install
 

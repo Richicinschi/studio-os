@@ -1,7 +1,7 @@
 ---
 title: Context and models
 pack: way-of-working
-checked: 2026-11-19
+checked: 2026-11-28
 studio_sources:
   - .studio/memory/feedback_agents_parent_model.md
   - .studio/memory/feedback_subagent_orchestration.md
@@ -27,7 +27,13 @@ The model, meanwhile, is usually whatever was selected last time. That is a habi
 - **Clear or compact on purpose.** `/clear` starts an empty conversation and keeps project memory. `/compact` summarizes the conversation so far, focused by any instructions you pass it. Exact commands and effects: `docs/facts.md`, "Claude Code: context commands, subagents, extra folders". Compact at a natural break while you are still working, not after a long gap, when it reprocesses the whole history uncached.
 - **Side work goes to subagents.** A subagent works in its own context window, and only its summary comes back. A search across forty files then costs the main thread a paragraph, not forty file dumps. [Module 04](../04-delegation/README.md) covers when and how.
 - **The model is chosen per task,** by Anthropic's own guidance, summed up in the table below from `docs/facts.md`, "Models: which for what". Choose at the start of a session: switching with `/model` mid-thread makes the next request read the whole conversation with no cache hits.
-- **The studio's subagent rule.** A subagent whose definition has no `model` line runs on the main conversation's model, unless Claude names a model for that call or `CLAUDE_CODE_SUBAGENT_MODEL` is set ([docs/facts.md](../../docs/facts.md), "Claude Code: where skills, agents and instruction files load from"). The studio leaves the line out, so its subagents inherit the parent model. It never sets a cheaper model on a subagent just to save tokens, because a silent downgrade gives weaker results nobody agreed to; a different model is set only when someone asks for it for a specific agent. This departs on purpose from Anthropic's note that Haiku suits subagent tasks. It is a choice of quality over cost, and yours may differ. One standing exception: a wide web-research fan-out runs on a smaller model, the `sonnet` alias, one agent at a time. Agents that build or review keep the parent model.
+- **The studio's subagent rule.** A subagent whose definition has no `model` line runs on the main conversation's model, unless Claude names a model for that call or `CLAUDE_CODE_SUBAGENT_MODEL` is set ([docs/facts.md](../../docs/facts.md), "Claude Code: where skills, agents and instruction files load from"). For a long time the studio left the line out, so its subagents inherited the parent model: it never set a cheaper model just to save tokens, because a silent downgrade gives weaker results nobody agreed to. The first exception was a wide web-research fan-out, run on the `sonnet` alias one agent at a time (the history below). Since 2026-11-27 the studio names the model and the effort level for every worker and subagent instead, from a short list of tiers of its own (the models and what effort does: [docs/facts.md](../../docs/facts.md), "Models: which for what"):
+  - Opus at `high` effort by default, and at a higher level for harder work;
+  - Sonnet, at `high` or above, where it does the job as well;
+  - Haiku only at its highest level;
+  - Fable not at all, by the owner's choice.
+
+  A tier is still never lowered silently: each job's model is chosen and named, which is the old rule's point. Weigh quality and cost for yourself; yours may differ.
 - **Rules on demand.** Rules that apply only to some work live in their own files, and the front door holds a short table of which file to read before which task, so they cost nothing until needed ([rules on demand](../../cards/rules-on-demand.md); the habits above are [context habits](../../cards/context-habits.md)).
 
 Why the studio works this way, and what ignoring it cost: [PRINCIPLES.md](../../PRINCIPLES.md).

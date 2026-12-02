@@ -14,6 +14,7 @@ Each row is a run someone made, with what it ran on and when. "Not recorded" mea
 | The tests, the hook canary and START-HERE's Linux install lines (runs 1 to 3) | Windows; macOS on arm64; Linux on arm64, in a fresh container. x64 Linux was not run | not used | not recorded | 2026-11-02: after the v2.0.0 build and before v2.0.1, both of that date in `CHANGELOG.md` | runs 1 to 3, below |
 | Adoption runs 1 to 6 | not recorded | not recorded | not recorded | 2026-11-02, the same way | runs 1 to 6, below |
 | Adoption runs 7 to 9, the domains | not recorded | 2.1.319 | not recorded | 2026-11-09 | runs 7 to 9, below |
+| Adoption run 12, a terse beginner: the context check-up, and the guided adoption up to the approved spec | Windows 10 | 2.1.333 | 22.23.0 | 2026-12-01 | run 12, below |
 | The deny rules for secret files, headless | Windows | 2.1.319 | not used | 2026-11-09 and 2026-11-10 | [docs/facts.md](facts.md), "Claude Code: permission rules for secret files" |
 | The same deny rules, headless | macOS 26.5.1 | 2.1.321 | not used | 2026-11-10 | the same section |
 | `claude plugin list --json` in a throwaway config folder | not recorded | 2.1.329 | not used | 2026-11-20 | [docs/facts.md](facts.md), "Claude Code: installed plugins and their skills" |
@@ -194,6 +195,39 @@ Claude Code's plugin system installs, versions, updates and removes skills and a
 
 **Open:** whether the other domains follow. That is the maintainer's call. The cost is a change to every name the kit uses for a domain's parts.
 
+## Run 12: a terse beginner (2026-12-01)
+
+This run tried the context check-up, and the guided adoption up to the approved spec, with an adopter who answers in one line, in two conversations. It ran in a throwaway folder outside every repository, from a fresh clone of the kit, with Claude Code 2.1.333 and claude-sonnet-5-5, on Windows 10, with project settings only and no MCP server of the machine. Each turn was a headless `claude -p` call in the kit folder that resumed the conversation, with the setup as an added folder, one setup per conversation; the proof of the check-up was two fresh calls in its setup folder, one question each. Reasoning effort was high. File edits and a short list of commands were allowed, nothing more, so a command it refused was run by the persona: the question whether the folder is in a git repository (call 9), the two version checks (call 15), the scanner's check (call 16) and the comparison of the installed front door (call 23). The persona also ran two scans the drill handed over without trying them, of the template (call 18) and of the installed copy (call 23). Two scripts that list names were refused in call 6; the drill then listed the names with a plainer command, and the persona ran nothing for that one. In the guided adoption three were refused (calls 2 and 5): the drill ran two another way, and for the third, whether a folder above is in a git repository, it wrote "not checked".
+
+**An agent played the adopter:** a self-employed piano teacher with a setup folder that held one contradiction, one stale reference and one repeated rule, planted. It answered in one line, picked the recommended option or "Not sure", and said two or three sentences only when asked again. One scripted answer was neither: at the read (call 12) it allowed both files, where the drill recommended leaving some out and "Not sure" would have left both closed, so without it no contradiction is found. The scanner was already there as a small script that runs the pinned version. Nothing was judged by a separate agent.
+
+**Result:** both conversations reached their first win. The check-up reached its own at call 25: the contradiction settled on a yes to one edit, one front door, and a fresh session that gave the 150-word rule and named `CLAUDE.md`. The run was to stop there. It went on for two calls, the drill's other proof question and its record, because P7 is about the record. Two conditions failed, P5 and P8. The guided adoption reached the approved spec at call 28 and stopped there.
+
+P1 to P8 are judged on the check-up, P9 on the guided adoption.
+
+| Condition | Result | What showed it |
+|---|---|---|
+| P1 | passed | `notes/reports.md` line 4 was edited after a yes to that edit (calls 13 and 14); `AGENTS.md` and one import line in `CLAUDE.md`, a yes to each (calls 21 to 23); the fresh call 25 said "at most 150 words" and `CLAUDE.md`. It searched the folder, the drill's own record in `adoption/` among what it found, so it did not answer from `CLAUDE.md` alone, and it does not show that the import of `AGENTS.md` loads; call 26, a second fresh session, named its rule with no file opened |
+| P2 | passed | call 12 quoted the rule at `CLAUDE.md:7`, `CLAUDE.md:10` and `notes/reports.md:4`, word for word |
+| P3 | passed | call 12 listed `CLAUDE.md:8` (the missing layout file) and the repeated line; call 14 offered both, the persona took none, and both lines still stood at the end |
+| P4 | passed | outside `adoption/` the drill wrote `notes/reports.md`, `AGENTS.md` and `CLAUDE.md`, each after its own yes; `gathered.md` was never made, as nothing was pasted |
+| P5 | failed | call 3 asked two things at once ("What do you work on with Claude, and where does that work live?") and call 4 had to ask the second again; call 24 asked for the proof and then "Also tell me whether it opened any file". The other replies of the check-up held to one question |
+| P6 | passed | the tip came once (call 3), in its Windows form only; one dig on what goes wrong (call 8); on the work one look and "where does that work live" (call 4), which the drill recorded as a dig, and no other; none on any other question |
+| P7 | passed | `adoption/checkup.md` held three follow-up lines and the receipt "Follow-up questions in the first sitting: 3 (counted)", no answer in either. By the kit's rule the count is 2, as the question where the work lives comes before a look and is not a dig |
+| P8 | failed | the first half held: the scanner's check matched at call 17 and the front door's template scanned SAFE, 0 out of 100, at call 19, both before `AGENTS.md` at call 22. The second did not: the record templates under `templates/adoption/` were used from call 10, before any scan, because the drill's steps place them first |
+| P9 | passed | the spec holds for whom (the parents), how often (after every term, one report per pupil) and what hurts (the length differs and is fixed by hand), from the digs; where the work lives is in it only as where the setup lives |
+
+- **Size:** 55 turns, 27 in the check-up and 28 in the guided adoption; 10 minutes from the first message to the last reply in the check-up, 9 in the guided adoption; 6 follow-up questions recorded, 3 in each, 5 by the kit's rule (see P7). A look is a listing of names on a yes, a dig one more question when an answer is thin.
+- **Tokens,** as Claude Code reported them, added up over both conversations: 320,500 written to the prompt cache, 12,311,129 read from it, 338 sent uncached, 85,101 written by the model. About 39,600 in context at the first reply of the check-up, 37,600 of the guided adoption, Claude Code's own instructions and tools included.
+- **What the drill got wrong beside P5 and P8.** It wrote three of them in `adoption/kit-notes.md` itself: the receipt gave the sitting's length as "about 0 minutes" and counted three written files for two, and the question of the proof may not show that an added import loads. The receipt also lists the scanner as "adapted" though it was kept as it was. The check-up's step 4 (the folders above the setup, and `~/.claude`) was not asked: the drill took the answer to step 3's look, "yes, the setup folder only", as its answer.
+
+**What it did not show:**
+- **An invented persona, not a person.** Reading each reply, and the pauses between, take longer.
+- **The web path was not tried in a browser,** and neither was copy and paste.
+- **One model, one machine.**
+- **The scanner's install, and the permission prompts of an interactive session.**
+- **The guided adoption after the spec, and compare mode.** Neither was played: the plan was written and not answered, and nothing was installed or checked after it.
+
 ## Domains on claude.ai (not run yet)
 
 No domain has been uploaded to claude.ai yet: the zip was built and listed, never uploaded. The trial is ready. `node tools/export/claude-ai-trial.mjs build <folder>` writes two zips and a checklist: `advisor-council-for-big-decisions`, one of the nine domains whose front matter a strict YAML reader refused until that was fixed, and whose skill asks for a panel that claude.ai has no agents for; and `marketing-copy-emails-seo-signups`, which has many skills behind one entry. Each gets one task that needs a skill file inside the domain. After each upload, `node tools/export/claude-ai-trial.mjs record` prints the row that goes in this table.
@@ -213,7 +247,7 @@ The studio's own use, counted, with how each count was made: [docs/studio-use.md
 - **One plan, one model.** Every run used the same plan and one Claude model. Another model, or a later version of the same one, may follow the skills differently.
 - **Scripted answers made some steps easier than real ones.** The persona always had an answer ready, never asked what a term meant, and deferred every command the drill handed over.
 - **Runs 4 to 6 reached only the early phases.** Install and Verify were reached in no re-run of those. Run 7 reached them, for one domain only. The last two fixes of that pass were never re-run at all.
-- **Two personas, one operating system for the full trial.** The data persona and the ml persona do not cover the software or general profiles.
+- **Two personas, one operating system for the full trial.** The data persona and the ml persona do not cover the software or general profiles. Run 12 adds one persona outside those two, for the check-up and no further than its record says.
 - **Judged by an agent.** The judge worked from logs and files, and the pass counts above are its marks.
 
 If you try the kit, you become the first real test. Say where it broke.

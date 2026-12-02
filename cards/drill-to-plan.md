@@ -12,7 +12,7 @@ tokens:
 ## Why
 
 - **The problem:** building starts before anyone has written down what "done" means. With a vague, big ask, often someone else's, a short conversation leaves decisions open, and they come back in the middle of the build.
-- **The reason:** drill-to-plan interviews you one question at a time, each question carrying its recommended answer for you to accept or override. It keeps a coverage checklist (goal, users, scope and non-goals, architecture, data, error handling, testing, risks and more) and stops when it can predict your next three answers, or when you say stop. It restates the design, waits for an explicit yes, and writes a spec with a log of the decisions made and the questions still open. Its output feeds [writing-plans](writing-plans.md).
+- **The reason:** drill-to-plan asks Claude to interview you one question at a time, each question carrying its recommended answer for you to accept or override. It asks Claude to keep a coverage checklist (goal, users, scope and non-goals, architecture, data, error handling, testing, risks and more) and stop when it can predict your next three answers, or when you say stop, and to restate the design, wait for an explicit yes, and write a spec with a log of the decisions made and the questions still open. Its output feeds [writing-plans](writing-plans.md).
 - **The cost of skipping it:** the kit holds no story of its own for this. Skipping it means the open decisions get settled during the build, by whoever is building, often by guess ([module 03, The problem](../modules/03-planning/README.md#the-problem)).
 - **The principle:** [written state over chat history](../PRINCIPLES.md#written-state-over-chat-history). The decisions land in a spec file with a decision log, not in a chat that compaction can lose.
 
@@ -84,7 +84,7 @@ If any check fails, the item is not done: the plan row stays unticked.
 
 - **drill-to-plan or brainstorming.** drill-to-plan is the heavier interview: it keeps drilling past the first reasonable design until every branch is resolved, for a vague and big ask. [brainstorming](brainstorming.md) is the lighter design conversation, for a day's work whose shape you roughly know. Both end in an approved spec for writing-plans. For a small, clear ask, use neither: ask, with one line on what done means and how you will check it ([module 03](../modules/03-planning/README.md)).
 - **You control the length.** `skip` takes its default for one branch, `draft` writes the spec now with the rest marked open, and `stop` or "I'm done" ends the drill and still writes a draft, so the answers are not lost.
-- **"Sounds good" is not a yes.** It keeps asking about the parts you hesitate on until you approve the restated design.
+- **"Sounds good" is not a yes.** It asks Claude to keep asking about the parts you hesitate on until you approve the restated design.
 - **One question per turn** makes a long drill many turns. Plan time for it, or use `draft` early.
 - **Cost:** its name and description are the longest of the planning skills, about 72 tokens in every session (an estimate, bytes divided by 4); the body, about 1,800 tokens (estimate), loads only when it is used. Past the budget for skill descriptions, the least-used ones are dropped first (docs/facts.md).
 - **Someone else's ask** may carry internal detail. Save the spec where your company's rules allow, not in a personal repository.

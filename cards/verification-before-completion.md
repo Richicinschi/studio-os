@@ -12,9 +12,9 @@ tokens:
 ## Why
 
 - **The problem:** at the end of the work, a green check is taken as proof. A passing check often means the check is broken: it ran nothing, ran the wrong thing, or could not fail. These failures report success or silence, never an obvious error, so nobody goes looking.
-- **The reason:** before any claim that work is done, fixed or passing, the skill makes Claude name the command that proves it, run it fresh and in full, read the whole output and the exit code, and only then make the claim, with the evidence beside it. A subagent's "success" is checked against the diff, and a regression test counts only once it has been seen to fail.
+- **The reason:** before any claim that work is done, fixed or passing, the skill asks Claude to name the command that proves it, run it fresh and in full, read the whole output and the exit code, and only then make the claim, with the evidence beside it. A subagent's "success" is checked against the diff, and a regression test counts only once it has been seen to fail.
 - **The cost of skipping it:** a run in the studio passed every check it had and would have deleted about 190 pages; reading the change, not the checks, caught it ([the green run](../examples/green-run-that-would-have-deleted.md)).
-- **The principle:** [evidence before claims](../PRINCIPLES.md#evidence-before-claims). This skill puts that principle in front of every "done" Claude says.
+- **The principle:** [evidence before claims](../PRINCIPLES.md#evidence-before-claims). This skill asks Claude to put that principle in front of every "done" it says.
 
 ## Detect
 
@@ -46,7 +46,7 @@ The menu marks the item **have** when a `verification-before-completion` skill e
 ## Needs
 
 - Nothing beyond Claude Code.
-- The commands that prove your work: your tests, build, linter, or a query whose answer you know. The skill runs them; it does not supply them.
+- The commands that prove your work: your tests, build, linter, or a query whose answer you know. The skill asks Claude to run them; it does not supply them.
 
 ## Steps
 
@@ -75,8 +75,8 @@ If Claude claims a result without running the command, the item is not done: the
 
 ## Watch out
 
-- **Running a check is not trusting it.** The skill makes Claude run the check fresh; it does not ask whether the check could fail. That is what the baseline in ADAPT adds, and why the studio pairs the two ([module 03](../modules/03-planning/README.md)).
-- **claim-auditor is a different job.** [claim-auditor](claim-auditor.md) traces the claims in a finished deliverable back to their sources; this skill runs the checks before Claude says "done". The studio keeps both.
+- **Running a check is not trusting it.** The skill asks Claude to run the check fresh; it does not ask whether the check could fail. That is what the baseline in ADAPT adds, and why the studio pairs the two ([module 03](../modules/03-planning/README.md)).
+- **claim-auditor is a different job.** [claim-auditor](claim-auditor.md) traces the claims in a finished deliverable back to their sources; this skill asks Claude to run the checks before it says "done". The studio keeps both.
 - **Subagents report success too.** "The agent said it worked" is not evidence; Claude checks the diff and runs the suite. This matters most with [dispatching-parallel-agents](dispatching-parallel-agents.md) and [subagent-driven-development](subagent-driven-development.md).
 - **Two copies:** if you also have another skill that does the same job, both descriptions load. Keep one.
 - **Cost:** its description loads into every session, about 56 tokens (an estimate, bytes divided by 4, description only, as on the other cards); the body, about 1,090 tokens (estimate), loads only when it is used.

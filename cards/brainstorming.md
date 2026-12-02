@@ -12,7 +12,7 @@ tokens:
 ## Why
 
 - **The problem:** building starts before anyone has written down what "done" means, so the work answers a question nobody asked, or half of the one they did.
-- **The reason:** brainstorming makes Claude find out what you want, and why, before it builds. It reads the project first, asks one question at a time, lays out two or three ways to build the thing with a recommendation, and writes a design document: a short one for a small change, a full one for a project. Nothing is built until you approve that document; then it hands over to [writing-plans](writing-plans.md).
+- **The reason:** brainstorming asks Claude to find out what you want, and why, before it builds. It asks Claude to read the project first, ask one question at a time, lay out two or three ways to build the thing with a recommendation, and write a design document: a short one for a small change, a full one for a project. It asks that nothing is built until you approve that document, and then for a hand-over to [writing-plans](writing-plans.md).
 - **The cost of skipping it:** the kit holds no story of its own for this. Skipping it means Claude builds from its own reading of your request, and the gaps show up after the code exists ([module 03, The problem](../modules/03-planning/README.md#the-problem)).
 - **The principle:** [simplicity first, surgical changes](../PRINCIPLES.md#simplicity-first-surgical-changes). An approved design is what every later line of the change can be traced back to.
 
@@ -85,7 +85,7 @@ If a check fails, or Claude starts building in check 3, the item is not done: th
 ## Watch out
 
 - **brainstorming or drill-to-plan.** Both end in an approved design for writing-plans. brainstorming is the lighter conversation, for a day's work whose shape you roughly know. [drill-to-plan](drill-to-plan.md) is the heavier interview, for a vague and big ask, often someone else's: it keeps asking until every decision is resolved. For a small, clear ask, use neither. You can take both and pick per task.
-- **It offers a way out.** When you did not ask for brainstorming by name, its first message ends with an offer to start without the questions; take it and Claude does the task directly.
+- **It offers a way out.** When you did not ask for brainstorming by name, the skill asks Claude to end its first message with an offer to start without the questions; take it and Claude does the task directly.
 - **The companion on Windows** runs in the foreground, because Git Bash ends background processes; Claude starts it as a background task instead. There it stops only after four hours idle, because the check that stops it when its session ends is off on Windows (below).
 - **The companion's server outlives the shell that started it.** Its start script detaches it (`nohup` and `disown`, `scripts/start-server.sh`), the behaviour a scan flags and Claude checks in step 1. By default it listens only on your own machine, behind a key for each session, and stops when the session that started it ends or after four hours idle.
 - **Its `--host` option**, meant for remote and container setups, can make the companion listen on every network interface, still behind the key. Keep the default unless you need it.

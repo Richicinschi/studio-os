@@ -12,7 +12,7 @@ tokens:
 ## Why
 
 - **The problem:** one thread doing everything reads thirty files to find one function and keeps every one of them in its context, and it works through independent parts one after another when they could run at the same time. While it grinds, nobody plans the next step.
-- **The reason:** when work splits into parts that share no files and no state, the skill sends one subagent (a helper with its own context window, which returns only a summary) per part, all in the same response, so they run at once. Each brief is focused, stands on its own, and says what to send back. When they return, Claude reads each summary, checks that the changes do not collide, and runs the full test suite.
+- **The reason:** when work splits into parts that share no files and no state, the skill asks Claude to send one subagent (a helper with its own context window, which returns only a summary) per part, all in the same response, so they run at once. Each brief is to be focused, stand on its own, and say what to send back. When they return, the skill asks Claude to read each summary, check that the changes do not collide, and run the full test suite.
 - **The cost of skipping it:** a 24-file sweep, done by hand in the studio's main thread, held it for about 30 minutes; a 30-line brief to a subagent could have run alongside ([the sweep done by hand](../examples/sweep-done-by-hand.md)).
 - **The principle:** [delegate the mechanical, keep the decisions](../PRINCIPLES.md#delegate-the-mechanical-keep-the-decisions). The independent parts go out; the main thread keeps the split and the judgement.
 

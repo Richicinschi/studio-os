@@ -11,7 +11,7 @@ other_figures:
 ## Why
 
 - **The problem:** a skill, plugin, MCP server or hook from outside runs inside your session, and most are copied without being read. One can carry a prompt injection (text written to steer Claude against you), a script that sends data out, or a licence that never allowed the copy.
-- **The reason:** SkillSpector is a static scanner: it reads an item's files before anything runs, with no API key and no cost. One line in your front door makes every later session scan first, for updates, servers and hooks as well, not only during this adoption.
+- **The reason:** SkillSpector is a static scanner: it reads an item's files before anything runs, with no API key and no cost. One line in your front door asks every later session to scan first, for updates, servers and hooks as well, not only during this adoption.
 - **The cost of skipping it:** the studio ran a plugin for months without a scan, because its rule named only the skills it took in; when the plugin was finally scanned, its one call home turned up only in a read of the code ([module 10, Evidence](../modules/10-tools-and-mcp/README.md#evidence)). A scan alone is not enough either: an outside framework scored 100/100, critical, on false positives, while its telemetry produced no finding ([module 05, Evidence](../modules/05-skills/README.md#evidence)).
 - **The principle:** [scan before anything runs in a session](../PRINCIPLES.md#scan-before-anything-runs-in-a-session). This item is the scanner, and the rule that sends every later item through it.
 

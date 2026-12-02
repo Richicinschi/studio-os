@@ -12,9 +12,9 @@ tokens:
 ## Why
 
 - **The problem:** at the end of a branch, an agent left to itself picks how the work lands. It merges into the base branch on its own, guesses the wrong base, offers to throw the work away, force-pushes after a rejected push, or removes a worktree that holds files nobody committed. Each of these is hard to take back.
-- **The reason:** the skill ends every branch the same way. It runs the full test suite first and confirms the base branch, then offers a menu of two options: push and open a pull request (PR) that you merge, or keep the branch as it is. Before the first push it has the whole branch and the draft PR body reviewed with [requesting-code-review](requesting-code-review.md), and fixes what the review finds. A local merge or a discard happens only when you ask for it in so many words, a discard only after you type `discard`, and it removes only a worktree it made in this session, never with `--force` on its own.
+- **The reason:** the skill asks Claude to end every branch the same way: run the full test suite first and confirm the base branch, then offer a menu of two options, push and open a pull request (PR) that you merge, or keep the branch as it is. Before the first push it asks for the whole branch and the draft PR body to be reviewed with [requesting-code-review](requesting-code-review.md), and for what the review finds to be fixed. A local merge or a discard is to happen only when you ask for it in so many words, a discard only after you type `discard`, and only a worktree made in this session is to be removed, never with `--force` on its own.
 - **The cost of skipping it:** a merge made the wrong way loses history, and nothing brings it back. In the studio, 21 pull requests were merged with a squash during one migration, before the rule existed: each branch's commits were folded into one, and they were left as they are ([a recorded yes before a merge](../examples/grant-before-merge.md)).
-- **The principle:** [one task, one branch, one PR, full history](../PRINCIPLES.md#one-task-one-branch-one-pr-full-history). The skill ends a task as a PR that you merge, in the way you chose, instead of a merge the agent made.
+- **The principle:** [one task, one branch, one PR, full history](../PRINCIPLES.md#one-task-one-branch-one-pr-full-history). The skill asks Claude to end a task as a PR that you merge, in the way you chose, instead of a merge the agent made.
 
 ## Detect
 
@@ -59,7 +59,7 @@ The menu marks the item **have** when a skill of this name is present, in a proj
   - macOS: `! xcode-select --install`;
   - Debian or Ubuntu: `! sudo apt install git`.
 - A Bash shell for the skill's commands. On Windows, Git for Windows gives Claude Code one; without it, Claude Code uses PowerShell ([docs/facts.md](../docs/facts.md), "Installing the tools on Windows, macOS and Linux"), and the commands need rewriting in step 2.
-- A test command for each project; the skill will not offer the menu until the suite passes.
+- A test command for each project; the skill asks Claude not to offer the menu until the suite passes.
 - Optional: the `gh` command line, to open a PR on GitHub from the terminal. How to install it is in [docs/facts.md](../docs/facts.md), "Installing the tools on Windows, macOS and Linux", and `gh` serves GitHub only ([docs/facts.md](../docs/facts.md), "GitHub: merge methods"); without it, or on another host, you open the PR on your server's website after the push.
 
 ## Steps
@@ -92,7 +92,7 @@ If the menu offers a merge you did not choose, or Claude acts before you answer,
 ## Watch out
 
 - **"Get rid of it" is not a discard.** Only the typed word `discard` lets the skill delete the branch, its commits and its worktree.
-- **A refused worktree removal means unsaved files.** They exist nowhere else, and `--force` would destroy them; the skill shows them and asks what to do.
+- **A refused worktree removal means unsaved files.** They exist nowhere else, and `--force` would destroy them; the skill asks Claude to show them and ask what to do.
 - **A rejected push is not a reason to force-push.** It means the server moved. The skill investigates, and force-pushes only on your explicit ask for that push ([the grant ledger](grant-ledger.md)).
 - **Your company's merge rule comes first.** If your company squashes by policy, follow it, and record that as your decision.
 - **Token cost:** the description loads in every session, about 30 tokens; the body, about 2,230 tokens, loads only when the skill is used. Both are estimates (bytes divided by 4).

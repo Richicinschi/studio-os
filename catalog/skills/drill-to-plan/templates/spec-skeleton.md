@@ -1,8 +1,10 @@
 # <Topic> — design spec
 
-> Produced by the `drill-to-plan` skill. Status: **draft — pending approval**.
+> Produced by the `drill-to-plan` skill.
 > Delete any section that genuinely doesn't apply (don't pad). Each section is scaled to its
 > real complexity. Unresolved items live in **Open Questions / Deferred**, never guessed.
+
+**Status:** draft — pending approval
 
 ## Context
 

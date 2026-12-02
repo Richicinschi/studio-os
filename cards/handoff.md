@@ -17,7 +17,7 @@ other_figures:
 ## Why
 
 - **The problem:** a new day starts from zero. Yesterday's conversation, resumed, is past every cache lifetime and reprocessed in full ([docs/facts.md](../docs/facts.md), "Prompt cache and why a new day starts cold"); a new one knows nothing until you explain where you stopped. Leftovers pile up unseen: uncommitted changes, unpushed commits, unwritten facts.
-- **The reason:** a short note, written while the work is fresh, that the next session reads instead of a long history. In Claude Code, a skill (instructions loaded when your phrase matches) writes it and closes the session in one pass.
+- **The reason:** a short note, written while the work is fresh, that the next session reads instead of a long history. In Claude Code, a skill (instructions loaded on a matching phrase) asks Claude to write it and end the session in one go.
 - **The cost of skipping it:** in the studio, a session archived its transcript but never updated memory, and the next one worked from state weeks out of date, so the memory sweep became mandatory ([module 01, Evidence](../modules/01-continuity/README.md#evidence)). An earlier clean-up retired about 130 stale branches, 13 forgotten worktrees and 6 working copies with uncommitted changes from 64 sessions, each cheap to fix at the time.
 - **The principle:** [written state over chat history](../PRINCIPLES.md#written-state-over-chat-history): the note and the swept memory hold the work's state, written when it is known best.
 

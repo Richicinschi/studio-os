@@ -3,13 +3,13 @@ name: drill-to-adopt
 description: >-
   Use when someone wants to adopt the Studio OS kit, or a new version of it, into their own Claude
   setup. Runs the adoption in five phases: a read-only audit on their yes; one question at a time
-  about their work, data rules and tools; the feature menu, each item flagged with importance and
+  about their data rules, work and tools; the feature menu, each item flagged with importance and
   context cost, and the domains that fit their work; an approved spec and a plan in small waves; wave 1 carried out item by item through
   vet-and-adopt; and a verify phase with proof in the same sitting. Also a short path: two items, a
   front door and a handoff note, proved in a fresh session. Trigger on "start the adoption", "start
   with continuity", "the short path", "adopt the kit", "drill me to adopt", "set me up like the
-  studio", "update my adoption", "what is new in the kit", "check my setup". Never installs anything
-  itself.
+  studio", "update my adoption", "what is new in the kit", "start with a context
+  check-up", "compare my setup with the kit", "check my setup". Never installs anything itself.
 metadata:
   category: adoption
   author: Studio OS kit (forked from the studio's drill-to-plan)
@@ -38,7 +38,8 @@ stopped:
 Prepare comes before phase 1 and is theirs: Claude Code, git, the kit, and the first sentence. Update
 runs come later, once per kit version (update mode). Nothing is installed before phase 4, the
 scanner included, except on the short path (continuity mode), which takes its three items
-through `vet-and-adopt` in one sitting. The first sitting ends with wave 1 installed and seen
+through `vet-and-adopt` in one sitting, and in check-up and compare mode (the scanner, then what
+they say yes to). The first sitting ends with wave 1 installed and seen
 working, not the whole plan.
 
 **This file holds what every question needs.** Each phase and mode has a file of its own in this
@@ -56,7 +57,10 @@ its first question there.
 | "Next wave" | `.claude/skills/drill-to-adopt/phases/2-decide.md` (its Round 2), then phases 4 and 5 |
 | Continuity mode | `.claude/skills/drill-to-adopt/modes/continuity.md` |
 | Setup-check mode | `.claude/skills/drill-to-adopt/modes/setup-check.md` |
+| Check-up mode | `.claude/skills/drill-to-adopt/modes/checkup.md` |
+| Compare mode | `.claude/skills/drill-to-adopt/modes/compare.md` |
 | Update mode | `.claude/skills/drill-to-adopt/modes/update.md` |
+| An open question (work, problems) | `.claude/skills/drill-to-adopt/phases/work-questions.md` |
 | You change this skill | `.claude/skills/drill-to-adopt/scenarios.md` |
 
 ## Voice and honesty
@@ -119,17 +123,20 @@ True:
    `catalog/features.json` and `catalog/DETECT.md` after their yes to the audit, phase 2 adds `catalog/INDEX.md` and the modules'
    `questions:`, and an item's card, `cards/<id>.md`, is read right before you ask about the item.
 2. Find the mode and the phase by testing one path: does `adoption/` exist in their setup? Test that
-   name only; never list, glob or search their setup folder before their yes to the audit. No
+   name only; never list, glob or search their setup folder before their yes to it. No
    `adoption/` means a **first run** from phase 1. If it exists, read the newest handoff note in it
    first, then resume at the first phase whose file is missing or unfinished, and say so in one line;
    an `adoption/inventory.md` that holds only the "Continuity path" section is unfinished, so phase 1
    runs. That run never asks about the short path's items again: the menu shows each as
    **taken (short path, light)**, the plan lists each row already ticked, and round 1 confirms in one
    line what the front door already says about their work instead of asking it again. Offer growing
-   the front door or the handoff note to its next size once, on the menu. When every phase is done and every wave row is ticked, say so, and name "Update my
+   the front door or the handoff note to its next size once, on the menu. Treat items that
+   passed in `adoption/decisions.md` the same way. When every phase is done and every wave row is ticked, say so, and name "Update my
    adoption" for a new kit version and "Check my setup". "Update my adoption" or "what is new in the
    kit" means **update mode**. "Check my setup"
    means **setup-check mode**. "Start with continuity" or "the short path" means **continuity mode**.
+   "Start with a context check-up" means **check-up mode**. "Compare my setup with the kit" means
+   **compare mode**.
    If you do not know where their setup lives, that is your first question: a work repo, a
    folder for their Claude files, or claude.ai only.
 

@@ -12,7 +12,7 @@ tokens:
 ## Why
 
 - **The problem:** an approved design is still one big step. Without a written breakdown, a multi-step job lives in the conversation, nobody can see which parts are done, and the next session cannot pick it up.
-- **The reason:** writing-plans turns an approved spec into small tasks for a builder who has never seen the code. Each task names its exact files and interfaces, and its steps run in order: write the failing test, watch it fail, write the code, watch it pass, commit, with every command followed by the output that means it passed. A self-review checks the plan against the spec before you read it.
+- **The reason:** writing-plans asks Claude to turn an approved spec into small tasks for a builder who has never seen the code. Each task is to name its exact files and interfaces, and its steps are to run in order: write the failing test, watch it fail, write the code, watch it pass, commit, with every command followed by the output that means it passed. The skill asks for a self-review of the plan against the spec before you read it.
 - **The cost of skipping it:** the kit holds no story of a lost plan. Skipping it means the job's state is only in the chat, and instructions given only in the conversation can be lost when it is compacted ([docs/facts.md](../docs/facts.md), "Claude Code: context commands, subagents, extra folders").
 - **The principle:** [written state over chat history](../PRINCIPLES.md#written-state-over-chat-history). The plan is a file any later session reads, ticks and resumes from.
 

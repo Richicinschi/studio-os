@@ -13,7 +13,7 @@ tokens:
 ## Why
 
 - **The problem:** asking Claude to explain a topic gives you one good answer that you forget by next week. Being able to answer today feels like knowing, but it is not the same as still knowing next month.
-- **The reason:** this pack holds one skill, `teach`, that runs a small course over many sessions. The folder you work in becomes the course: a mission file (why you want this), a glossary, a list of trusted sources, short learning records of what you now know, one short HTML lesson per narrow topic that ends in one concrete win, and reference sheets. It teaches from sources it has found, not from memory, and builds in retrieval practice, spaced returns to old material and mixed practice.
+- **The reason:** this pack holds one skill, `teach`, that asks Claude to run a small course over many sessions. The folder you work in becomes the course: a mission file (why you want this), a glossary, a list of trusted sources, short learning records of what you now know, one short HTML lesson per narrow topic that ends in one concrete win, and reference sheets. It asks Claude to teach from sources it has found, not from memory, and to build in retrieval practice, spaced returns to old material and mixed practice.
 - **The cost of skipping it:** every session starts from nothing, the explanations come from memory, and nothing makes you recall what you learned.
 - **The principle:** [evidence before claims](../PRINCIPLES.md#evidence-before-claims). The skill must find sources before it writes a lesson, and each lesson cites its best source.
 

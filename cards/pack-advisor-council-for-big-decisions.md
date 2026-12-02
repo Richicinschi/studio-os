@@ -15,7 +15,7 @@ other_figures:
 ## Why
 
 - **The problem:** one model gives one view, shaped by how you framed the question, and asking the same thread for a second opinion gets the same view again. A big decision, such as a tool choice, a design or what to ship first, deserves someone whose whole job is to find what is wrong with it.
-- **The reason:** this pack holds a `council` skill and eight seats, one lens each: founder, skeptic, designer, architect, counsel, treasurer, user advocate and operator. The council picks the seats that suit the question, runs them on the same context, and returns one brief: a line per seat, where they disagree, a recommendation, and the decision handed back to you.
+- **The reason:** this pack holds a `council` skill and eight seats, one lens each: founder, skeptic, designer, architect, counsel, treasurer, user advocate and operator. The council skill asks Claude to pick the seats that suit the question, run them on the same context, and return one brief: a line per seat, where they disagree, a recommendation, and the decision handed back to you.
 - **The cost of skipping it:** a big decision gets one view, and nothing in that view argues back.
 - **The principle:** [push back once, then do it](../PRINCIPLES.md#push-back-once-then-do-it). Each seat states its concern once, from its own lens; the brief shows the conflict instead of averaging it away, and the decision stays yours.
 

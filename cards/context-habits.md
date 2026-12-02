@@ -79,6 +79,7 @@ If Claude cannot answer from the note, the item is not done: the plan row stays 
 
 ## Watch out
 
+- **Handing over, measured once.** Since 29 November 2026 the studio writes a handoff note and starts a fresh session instead of compacting in Claude Code; on claude.ai the same note opens a new chat. `/compact` stays available. The studio's count, before and after, found nothing it can claim: a main-session handover cost about $2.32 (median) and a compaction $2.06 to $3.84, both as API-equivalent prices and upper estimates that hold some ordinary work; 62 compactions in the 6 days before, none in the 43 hours after. The verdict was "not known yet": the two periods did different work, the cost per merged change swings widely from day to day, and each cause is a candidate, not a finding. A re-run is due on or after 14 December 2026. So the kit does not say that handing over costs less or works better.
 - **`/compact` after a long break costs the most.** Compacting after a gap reprocesses the whole history as uncached input. Compact while you are still working, at a break, not the next morning.
 - **Switching model mid-thread** with `/model` makes the next request read the whole conversation with no cache hits. Choose the model at the start of the session.
 - **Cache lifetimes.** On a Claude subscription within plan usage, the main conversation's cache lives one hour; on usage credits or an API key, five minutes; a subagent's, five minutes. To see which applies to you: `claude -p "hello" --output-format json`, then read `usage.cache_creation`.

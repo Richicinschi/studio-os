@@ -16,7 +16,7 @@ const DRILL = '.claude/skills/drill-to-adopt';
 export const PHASES = [
   { key: 'before', label: 'Before the first question', files: [`${DRILL}/SKILL.md`, 'ADOPT.md', `${DRILL}/phases/1-audit.md`] },
   { key: 'phase1', label: 'Phase 1, Audit', files: ['catalog/features.json', 'catalog/DETECT.md', 'templates/adoption/inventory.md'] },
-  { key: 'phase2', label: 'Phase 2, Decide', files: [`${DRILL}/phases/2-decide.md`, 'catalog/INDEX.md', 'templates/adoption/features.md'], moduleQuestions: true },
+  { key: 'phase2', label: 'Phase 2, Decide', files: [`${DRILL}/phases/2-decide.md`, `${DRILL}/phases/work-questions.md`, 'catalog/INDEX.md', 'templates/adoption/features.md'], moduleQuestions: true },
   { key: 'phase3', label: 'Phase 3, Spec and plan', files: [`${DRILL}/phases/3-spec-and-plan.md`, 'templates/adoption/spec.md', 'templates/adoption/plan.md'] },
   { key: 'phase4', label: 'Phase 4, Install', files: [`${DRILL}/phases/4-install.md`, '.claude/skills/vet-and-adopt/SKILL.md', 'templates/adoption/decisions.md'] },
   { key: 'phase5', label: 'Phase 5, Verify', files: [`${DRILL}/phases/5-verify.md`, 'templates/adoption/handover.md'] },

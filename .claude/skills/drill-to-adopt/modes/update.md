@@ -22,8 +22,8 @@ stops the run; verifying stays optional, so go on with step 1 whatever it says.
 - **not signed:** no output, and `exit 1`. The newest commit carries no signature: a commit made in
   the kit folder, or a copy that is not the release.
 - **no key imported:** `NO_PUBKEY 2E926BA88C6D6423`, or git cannot start `gpg` (`cannot run` or
-  `cannot spawn`). The check could not be made; `START-HERE.md`, "Your first session", step 1, shows
-  how to import the key.
+  `cannot spawn`). The check could not be made; `START-HERE.md`, "Check that your copy is the
+  release", shows how to import the key.
 
 1. Read their `adoption/decisions.md` (it records the kit version they adopted), their
    `adoption/features.md`, and the kit's `CHANGELOG.md`. When `adoption/installed.json` exists, run

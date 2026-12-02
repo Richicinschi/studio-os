@@ -14,9 +14,9 @@ export function decide(payload, deps = { parse: commands }) {
   const text = payload?.tool_input?.command;
   if (typeof text !== 'string' || !text.trim()) return { block: false };
   for (const c of deps.parse(text, modeOf(payload.tool_name))) {
-    // A body nested past the depth the reader reads is not read: refuse whatever it runs, since the unread
-    // text can spell git so that no text match finds it (`g\it`).
-    if (c.tooDeep) return { block: true, reason: 'is nested deeper than the guard reads' };
+    // A body nested past the depth the reader reads, or past its budget of readings, is not read: refuse
+    // whatever it runs, since the unread text can spell git so that no text match finds it (`g\it`).
+    if (c.tooDeep) return { block: true, reason: c.costly ? 'takes more readings than the guard allows' : 'is nested deeper than the guard reads' };
     const git = c.argv.length > 0 && progOf(c.argv[0]) === 'git';
     const rule = git ? refusal(c.argv, c.env) : assignsHooksPath(c.argv, c.env) ? 'move or remove the hooks folder (core.hooksPath)' : null;
     if (rule) return { block: true, reason: `hit the rule "${rule}"` };

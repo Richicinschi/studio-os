@@ -12,7 +12,7 @@ tokens:
 ## Why
 
 - **The problem:** code that was never tested fails in front of the people who use it. In data work that is a transformation run on real data before anyone checked it against a known input and output, or an agent whose tool calls into an API or a database were never tested ([module 09, The problem](../modules/09-data-work/README.md#the-problem)).
-- **The reason:** the skill writes one failing test, watches it fail, writes the least code that makes it pass, and repeats, one behaviour at a time ("red, then green"). A test you watched fail has proved it can catch the break it names; a test written after the code passes at once and proves nothing.
+- **The reason:** the skill asks Claude to write one failing test, watch it fail, write the least code that makes it pass, and repeat, one behaviour at a time ("red, then green"). A test you watched fail has proved it can catch the break it names; a test written after the code passes at once and proves nothing.
 - **The cost of skipping it:** a check that cannot fail is decoration. The studio had a run pass every one of its checks while the change it made would have deleted about 190 pages ([the green run](../examples/green-run-that-would-have-deleted.md)).
 - **The principle:** [evidence before claims](../PRINCIPLES.md#evidence-before-claims). The red step is the evidence that a test can fail; only after it does green mean something.
 

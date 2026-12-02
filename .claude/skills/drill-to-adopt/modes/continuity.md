@@ -12,7 +12,7 @@ their yes before any read and any write, `vet-and-adopt` for each item.
 2. **Look, on their yes:** the Detect of `cards/skillspector.md`, `cards/front-door.md` and
    `cards/handoff.md` only, not the audit. Before the first file in `adoption/`, when their setup
    folder is in a git repository, ask once whether to keep `adoption/` out of git, as phase 2 asks it
-   (`.claude/skills/drill-to-adopt/phases/2-decide.md`, round 1, step 2: read that step now). This path
+   (`.claude/skills/drill-to-adopt/phases/2-decide.md`, round 1, step 1: read that step now). This path
    asks no data rules, so keep it out is the recommended option; Not sure writes nothing, and the
    question comes back in a full run. Then write what it found to `adoption/inventory.md` under
    "Continuity path".
@@ -20,8 +20,10 @@ their yes before any read and any write, `vet-and-adopt` for each item.
    install, never the rest: its check, its scan-first question and its row. The scan-first line goes
    into the front door that step 4 writes.
 4. **The front door**, by `cards/front-door.md` at the light size, with no size question: ask what
-   they use Claude for here, in their own words, then what Claude must never do or must ask first,
-   with a starter set fitted to their answer as the recommended option. Nothing else from round 1.
+   they use Claude for here, in their own words (`.claude/skills/drill-to-adopt/phases/work-questions.md`:
+   read it now), then what Claude must never do or must ask first,
+   with a starter set fitted to their answer as the recommended option. This path asks no data rules, so it opens no file they name. Nothing else from round 1. When
+   `adoption/checkup.md` or `adoption/decisions.md` records the front door as taken, steps 3 and 4 are done: say so and go to step 5.
 5. **The handoff note**, by `cards/handoff.md` at the light size, with no size question. Then write
    their first note from their template: done, the three items; open, the rest of the kit; the first
    step for next time, "say 'Start the adoption' in the kit folder" or their own; a resume prompt.

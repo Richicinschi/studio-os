@@ -12,7 +12,7 @@ tokens:
 ## Why
 
 - **The problem:** parallel work in one checkout tangles. A branch switch, a stash or a clean in one session moves the files under another, and commits land on the wrong branch. Work started on a broken baseline is no better: every later test failure could be old or new.
-- **The reason:** the skill makes isolation a routine. Before it creates anything, it checks whether the session is already in a worktree (a second working folder of the same repository, on its own branch) or in a submodule. It prefers a worktree tool the session offers, otherwise creates one with git, checks that a worktree folder inside the repository is ignored by git, installs the dependencies and runs the tests, so work starts from a known state.
+- **The reason:** the skill asks Claude to make isolation a routine. Before creating anything, it asks Claude to check whether the session is already in a worktree (a second working folder of the same repository, on its own branch) or in a submodule, to prefer a worktree tool the session offers, otherwise create one with git, check that a worktree folder inside the repository is ignored by git, install the dependencies and run the tests, so work starts from a known state.
 - **The cost of skipping it:** commits on the wrong branch, moved by hand, and test failures nobody can place. The studio's skill records that a branch switch in a shared checkout once sent another live session's commits to the wrong branch; the kit has no longer story of it.
 - **The principle:** [one task, one branch, one PR, full history](../PRINCIPLES.md#one-task-one-branch-one-pr-full-history). The skill gives each task its own branch in its own folder, which is what keeps parallel sessions from switching branches under each other.
 
@@ -55,7 +55,7 @@ The menu marks the item **have** when a skill of this name is present, in a proj
   - Debian or Ubuntu: `! sudo apt install git`.
   The minimum git version: 2.28. The skill runs `git branch --show-current`, which came with git 2.22. This card's cleanup runs `git worktree remove`, which came with 2.17, and its check makes a throwaway repository with `git init -b`, which came with 2.28 ([docs/facts.md](../docs/facts.md), "Git: hooks and worktrees").
 - A Bash shell for the skill's commands. On Windows, Git for Windows gives Claude Code one; without it, Claude Code uses PowerShell ([docs/facts.md](../docs/facts.md), "Installing the tools on Windows, macOS and Linux"), and the commands need rewriting in step 2.
-- Whatever your projects use to install and test (npm, cargo, pip or poetry, go): the skill runs them in each new worktree.
+- Whatever your projects use to install and test (npm, cargo, pip or poetry, go): the skill asks Claude to run them in each new worktree.
 
 ## Steps
 
@@ -91,7 +91,7 @@ If Claude creates a branch in the current checkout instead, or skips the detecti
 
 - **It commits on its own.** When a worktree folder inside the repository is not ignored, the skill adds it to `.gitignore` and commits that change before it goes on. In a company repository, decide in step 2 whether it asks you first.
 - **It installs.** The skill's setup step runs your package manager in the new worktree, which downloads packages. Your company's rules on package sources apply there as anywhere.
-- **A native tool comes first.** The skill uses a worktree tool the session offers before it falls back to git, and that tool decides where the worktree goes. Claude Code's own, the EnterWorktree tool, puts it under `.claude/worktrees/`, on a new branch from your repository's default branch ([docs/facts.md](../docs/facts.md), "Claude Code: worktrees and background commands").
+- **A native tool comes first.** The skill asks Claude to use a worktree tool the session offers before it falls back to git, and that tool decides where the worktree goes. Claude Code's own, the EnterWorktree tool, puts it under `.claude/worktrees/`, on a new branch from your repository's default branch ([docs/facts.md](../docs/facts.md), "Claude Code: worktrees and background commands").
 - **A sandbox can cancel the isolation.** If creating the worktree fails with a permission error, the skill says so and works in the current folder instead. Read that message when it appears: the work is then not isolated.
 - **A worktree holds committed files only, and links in it can fool a tool.** Uncommitted plans and ignored folders stay behind, and the ignored files made in a worktree, such as `.env` and results, go with it when it is removed. The studio once ran a generator in a worktree whose project folders were links to the real ones; the scanner walked into none of them, and the run passed every check while it would have deleted about 190 pages ([the green run](../examples/green-run-that-would-have-deleted.md)).
 - **Two skills, one job.** If you also have another skill that does the same job, both offer themselves for the same task; keep one.

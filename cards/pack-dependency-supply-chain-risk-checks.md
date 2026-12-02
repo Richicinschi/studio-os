@@ -13,7 +13,7 @@ tokens:
 ## Why
 
 - **The problem:** an app is mostly other people's packages, and one of them can be maintained by a single person, left to rot, or taken over. You find out when it breaks or turns malicious, not before.
-- **The reason:** this pack gives Claude one skill, `supply-chain-risk-auditor`. It lists a project's direct dependencies, finds each one's repository, and judges them against six criteria: a lone maintainer, no upkeep, low popularity, risky features, past serious CVEs, and no security contact. It writes one short report of only the flagged packages, each with a safer replacement. The same method answers "is this package risky before I add it?".
+- **The reason:** this pack gives Claude one skill, `supply-chain-risk-auditor`. It asks Claude to list a project's direct dependencies, find each one's repository, and judge them against six criteria: a lone maintainer, no upkeep, low popularity, risky features, past serious CVEs, and no security contact. It asks for one short report of only the flagged packages, each with a safer replacement. The same method answers "is this package risky before I add it?".
 - **The cost of skipping it:** a package gets picked by name and popularity alone, and nobody looks at who stands behind it.
 - **The principle:** [evidence before claims](../PRINCIPLES.md#evidence-before-claims). Every figure in the report comes from the `gh` command, never from an estimate.
 

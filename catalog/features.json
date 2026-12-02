@@ -1,6 +1,6 @@
 {
   "kit": "studio-os",
-  "version": "3.6.0",
+  "version": "3.7.0",
   "heavyTokens": 1000,
   "modules": [
     {
@@ -33,7 +33,7 @@
           "onDemandTokens": 1595,
           "heavy": false,
           "card": "cards/handoff.md",
-          "hash": "cdaf6cba0472ef1a"
+          "hash": "856f20025674cc11"
         },
         {
           "id": "memory-index",
@@ -135,7 +135,7 @@
           "files": [
             "cards/context-habits.md"
           ],
-          "hash": "5b4278cf07455776"
+          "hash": "8f49c6068aea0d2c"
         },
         {
           "id": "rules-on-demand",
@@ -169,7 +169,7 @@
           "onDemandTokens": 3517,
           "heavy": false,
           "card": "cards/brainstorming.md",
-          "hash": "44dda9dd7a3615a3"
+          "hash": "087ddc8be29ec045"
         },
         {
           "id": "setup-check",
@@ -185,7 +185,7 @@
           "files": [
             "cards/setup-check.md"
           ],
-          "hash": "93e03950fe24657e"
+          "hash": "1eacbc4bb928ab94"
         },
         {
           "id": "writing-plans",
@@ -197,7 +197,7 @@
           "onDemandTokens": 2528,
           "heavy": false,
           "card": "cards/writing-plans.md",
-          "hash": "2102ae7e6661872c"
+          "hash": "6670a51b9a4851c8"
         },
         {
           "id": "coding-guidelines",
@@ -230,7 +230,7 @@
           "onDemandTokens": 1749,
           "heavy": false,
           "card": "cards/drill-to-plan.md",
-          "hash": "86b54f55c2f1fc3e"
+          "hash": "7de1b2689dfa3fb9"
         },
         {
           "id": "executing-plans",
@@ -242,7 +242,7 @@
           "onDemandTokens": 4127,
           "heavy": false,
           "card": "cards/executing-plans.md",
-          "hash": "9c449650459075ea"
+          "hash": "bcf872f7be797fc6"
         },
         {
           "id": "verification-before-completion",
@@ -259,7 +259,7 @@
           "onDemandTokens": 1087,
           "heavy": false,
           "card": "cards/verification-before-completion.md",
-          "hash": "9d27f6f45540011a"
+          "hash": "348a37d5004ad971"
         },
         {
           "id": "verify-before-push",
@@ -298,7 +298,7 @@
           "onDemandTokens": 1463,
           "heavy": false,
           "card": "cards/dispatching-parallel-agents.md",
-          "hash": "79cfeaa84c39b86a"
+          "hash": "24c0e549c7160561"
         },
         {
           "id": "improve",
@@ -310,7 +310,7 @@
           "onDemandTokens": 3173,
           "heavy": false,
           "card": "cards/improve.md",
-          "hash": "0b295bb29745a6fa"
+          "hash": "1cc42de485a355db"
         },
         {
           "id": "long-jobs-in-containers",
@@ -341,7 +341,7 @@
           "onDemandTokens": 4155,
           "heavy": false,
           "card": "cards/subagent-driven-development.md",
-          "hash": "d593e7624706c84e"
+          "hash": "1bbafc582e2a8c76"
         }
       ]
     },
@@ -360,7 +360,7 @@
           "onDemandTokens": null,
           "heavy": false,
           "card": "cards/skillspector.md",
-          "hash": "c07313a074b2dbb9"
+          "hash": "fa15d6c053a3e899"
         },
         {
           "id": "writing-great-skills",
@@ -372,7 +372,7 @@
           "onDemandTokens": 2045,
           "heavy": false,
           "card": "cards/writing-great-skills.md",
-          "hash": "8044e7396472fb7f"
+          "hash": "69b682804e7f5b54"
         },
         {
           "id": "using-agent-skills",
@@ -384,7 +384,7 @@
           "onDemandTokens": 994,
           "heavy": false,
           "card": "cards/using-agent-skills.md",
-          "hash": "bde28e10c3bd586f"
+          "hash": "4a55ec585743b6e2"
         }
       ]
     },
@@ -399,10 +399,10 @@
           "why": "An agent that runs git can lose work in one command; this blocks force-push, reset --hard and the like before they run.",
           "loads": "every-session",
           "everySessionTokens": 64,
-          "onDemandTokens": 3247,
+          "onDemandTokens": 3610,
           "heavy": false,
           "card": "cards/git-guardrails.md",
-          "hash": "0e6dc9bc0fb707ba"
+          "hash": "668a2b765214149a"
         },
         {
           "id": "git-hooks",
@@ -472,7 +472,7 @@
           "onDemandTokens": 2316,
           "heavy": false,
           "card": "cards/finishing-a-development-branch.md",
-          "hash": "0297f60964bcfeca"
+          "hash": "715d9b696db93343"
         },
         {
           "id": "git-cleanup",
@@ -489,7 +489,7 @@
           "onDemandTokens": 2575,
           "heavy": false,
           "card": "cards/git-cleanup.md",
-          "hash": "09b29192d2227729"
+          "hash": "b244e60de015d89e"
         },
         {
           "id": "git-identity-per-folder",
@@ -632,7 +632,7 @@
           "onDemandTokens": 1670,
           "heavy": false,
           "card": "cards/using-git-worktrees.md",
-          "hash": "c4167930ee34f010"
+          "hash": "8c13e058b7557c52"
         },
         {
           "id": "worktrees",
@@ -775,7 +775,7 @@
           "onDemandTokens": 1533,
           "heavy": false,
           "card": "cards/receiving-code-review.md",
-          "hash": "6fb66b6af0800d42"
+          "hash": "bc13525bbc246f17"
         },
         {
           "id": "requesting-code-review",
@@ -792,7 +792,7 @@
           "onDemandTokens": 913,
           "heavy": false,
           "card": "cards/requesting-code-review.md",
-          "hash": "3f01e82dcdac54f7"
+          "hash": "cbe96efb18738fce"
         },
         {
           "id": "sherlock-researcher",
@@ -826,7 +826,7 @@
           "onDemandTokens": 1035,
           "heavy": false,
           "card": "cards/claim-auditor.md",
-          "hash": "803094c2cd1a817e"
+          "hash": "fa3c743406466e7d"
         },
         {
           "id": "diagnosing-bugs",
@@ -843,7 +843,7 @@
           "onDemandTokens": 2563,
           "heavy": false,
           "card": "cards/diagnosing-bugs.md",
-          "hash": "3d596de46a2de4c2"
+          "hash": "09517107696d1348"
         },
         {
           "id": "drawio-diagrams",
@@ -855,7 +855,7 @@
           "onDemandTokens": 2263,
           "heavy": false,
           "card": "cards/drawio-diagrams.md",
-          "hash": "ac44d0253ae2d6bd"
+          "hash": "6955e71c0c45fc0b"
         },
         {
           "id": "tdd",
@@ -872,7 +872,7 @@
           "onDemandTokens": 1969,
           "heavy": false,
           "card": "cards/tdd.md",
-          "hash": "e88cf43b945d74c3"
+          "hash": "a441b92d80888b2d"
         }
       ]
     },
@@ -1061,7 +1061,7 @@
       "alwaysOnTokens": 49,
       "indexTokens": 171,
       "card": "cards/pack-advisor-council-for-big-decisions.md",
-      "hash": "3ce2368fd7791fbb"
+      "hash": "c734d574708bbf1d"
     },
     {
       "id": "android-swiftui-react-native-app-building",
@@ -1147,7 +1147,7 @@
       "alwaysOnTokens": 43,
       "indexTokens": 170,
       "card": "cards/pack-dependency-supply-chain-risk-checks.md",
-      "hash": "1807ae8111257d90"
+      "hash": "360df815b23442f7"
     },
     {
       "id": "design-ui-logos-slides-posters",
@@ -1271,7 +1271,7 @@
       "alwaysOnTokens": 30,
       "indexTokens": 132,
       "card": "cards/pack-learning-lessons-explanations-practice.md",
-      "hash": "72d7f06803f6ded8"
+      "hash": "d73e7fc93bccf7d8"
     },
     {
       "id": "marketing-copy-emails-seo-signups",
@@ -1494,7 +1494,7 @@
       "alwaysOnTokens": 52,
       "indexTokens": 196,
       "card": "cards/pack-web-search-and-scraping-into-files.md",
-      "hash": "9d47a2633e5a257e"
+      "hash": "c17216fe1f56671e"
     }
   ],
   "later": [

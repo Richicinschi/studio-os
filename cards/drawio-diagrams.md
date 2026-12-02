@@ -12,7 +12,7 @@ tokens:
 ## Why
 
 - **The problem:** a pipeline or a system that lives in someone's head, or in a chat where it was explained once, or in a picture nobody can edit. Module 09 asks for the data flow, sources, transformations and outputs, in one editable diagram.
-- **The reason:** Claude writes the diagram as a draw.io file (`.drawio`, plain XML that the draw.io editor opens), checks its structure with a local script (edges that point at nothing, duplicate or reserved ids, broken parents, overlapping shapes), and hands it back with a local SVG beside it (SVG: a picture format any browser opens), drawn from the same list of shapes and arrows. Both files stay on your machine, and the `.drawio` stays editable.
+- **The reason:** the skill asks Claude to write the diagram as a draw.io file (`.drawio`, plain XML that the draw.io editor opens), check its structure with a local script (edges that point at nothing, duplicate or reserved ids, broken parents, overlapping shapes), and hand it back with a local SVG beside it (SVG: a picture format any browser opens), drawn from the same list of shapes and arrows. Both files stay on your machine, and the `.drawio` stays editable.
 - **The cost of skipping it:** the kit has no story of its own here. Without it, a flow is redrawn from memory each time someone needs it, and nothing can be checked against the code: [claim-auditor](claim-auditor.md) treats every box on a diagram as a claim that the thing exists.
 - **The principle:** [written state over chat history](../PRINCIPLES.md#written-state-over-chat-history). The flow lives in a file the next session can read and change, not in a chat that ends.
 

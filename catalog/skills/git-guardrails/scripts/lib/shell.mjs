@@ -78,13 +78,65 @@ export const modeOf = (shell) => (/^powershell$/i.test(shell || '') ? 'ps' : 'sh
  * runs, in the order they start. `mode` is 'sh', 'ps' or 'cmd'.
  */
 export function commands(text, mode = 'sh', depth = 0) {
-  const out = [];
-  if (depth <= MAX_DEPTH) parse(String(text), 0, { mode, depth, out, close: false, memo: { text: String(text), at: null } });
-  // Past the reading depth (eval, bash -c and other bodies nested 7 deep; a $( ) is read at any depth) the text is not
-  // read: one entry says so, `tooDeep`,
-  // which a guard refuses (git-guardrails' guard.mjs does) as a command whose act and folder cannot be told.
-  else if (String(text).trim()) out.push({ argv: [], prog: '', env: {}, stdin: undefined, redirs: [], scoped: true, nested: true, mode, tooDeep: true });
-  return out;
+  const top = readings === null;
+  if (top) readings = budgetFor(text);
+  try {
+    const out = [];
+    const entry = (costly) => ({ argv: [], prog: '', env: {}, stdin: undefined, redirs: [], scoped: true, nested: true, mode, tooDeep: true, ...(costly ? { costly } : {}) });
+    // A blank text past the depth runs nothing; past the budget the entry is left even for a blank one, since the rest
+    // of the line then goes unread.
+    const deep = (costly) => { if (costly || String(text).trim()) out.push(entry(costly)); };
+    // Past the reading depth (eval, bash -c and other bodies nested 7 deep; a $( ) is read at any depth), or past the
+    // budget of readings for one text (then also `costly`), the text is not read: one entry says so, `tooDeep`, which a
+    // guard refuses (git-guardrails' guard.mjs does) as a command whose act and folder cannot be told. Every reading
+    // is charged, those past the depth limit too, and once the budget is spent the reading stops everywhere.
+    const wasSpent = readings.spent === true;
+    readings.chars -= String(text).length;
+    if (readings.spent || readings.left-- <= 0 || readings.chars < 0) { readings.spent = true; deep(true); }
+    else if (depth > MAX_DEPTH) deep(false);
+    else parse(String(text), 0, { mode, depth, out, close: false, memo: { text: String(text), at: null } });
+    // The reading the budget ran out in (a heredoc's search for its end can spend it mid-parse) and the outermost
+    // reading each answer with the entry that refuses, whatever path spent it.
+    if ((top || !wasSpent) && readings.spent && !out.some((c) => c.costly)) out.push(entry(true));
+    return out;
+  } finally {
+    if (top) readings = null;
+  }
+}
+
+// The nested readings one text may cost. A word-`{ ` is read twice (a word and the group it may open), so k of them
+// cost a number of readings that grows roughly as the seventh power of k (502 at k = 10); the most any of 12,231 real commands
+// took was 30 (2026-11-28). Each reading also costs its length: ten groups stay under the count but each re-reads the
+// rest of the line, so the characters read are charged too, against the larger of MIN_CHARS and CHARS_PER_CHAR times
+// the line. The most any real command read was 7,423 characters, and at most 2.9 times its own length.
+const MAX_READINGS = 1000;
+const MIN_CHARS = 50_000;
+const CHARS_PER_CHAR = 4;
+let readings = null;
+const budgetFor = (text) => ({ left: MAX_READINGS, chars: Math.max(MIN_CHARS, CHARS_PER_CHAR * String(text).length) });
+
+/**
+ * Runs `fn` under one budget for the line `text`: every `commands()` call inside it, of `text` or of a text read out of
+ * it (a launched program's words), is charged to that budget instead of starting its own. Called inside a budget
+ * already running, it joins that one and `text` sets nothing. { value, spent }.
+ */
+export function oneBudget(text, fn) {
+  const top = readings === null;
+  if (top) readings = budgetFor(text);
+  try {
+    const value = fn();
+    return { value, spent: readings.spent === true };
+  } finally {
+    if (top) readings = null;
+  }
+}
+
+/**
+ * Inside `oneBudget`, adds `chars` to what the line may read, for a caller that reads a text out of the line on purpose
+ * (a launched program's words, then its body): the line keeps the allowance it has without that text.
+ */
+export function credit(chars) {
+  if (readings && !readings.spent) readings.chars += chars;
 }
 
 /** Reads `text` from `i` into `out`; with `close`, stops after the `)` that closes a `$(` and returns the index after it. */
@@ -187,7 +239,8 @@ function parse(text, i, { mode, depth, out, close, heredocs: pending, arith: inA
     defines: name.toLowerCase(), op, list, ...(depth > 0 ? { nested: true } : {}), ...(group > 0 ? { grouped: true } : {}) });
   const define = (name) => { mark(name); w = null; drops = null; words = []; alts = []; };
 
-  while (i < n) {
+  // A spent budget stops the reading here too: the entry that says so is already in `out`.
+  while (i < n && !readings.spent) {
     const c = text[i];
     if (c === '\n') {
       endCommand();
@@ -204,19 +257,49 @@ function parse(text, i, { mode, depth, out, close, heredocs: pending, arith: inA
           j = e < 0 ? n : e + 1;
           if ((dash ? line.replace(/^\t+/, '') : line) === tag) { end = j; bodyEnd = from; break; }
         }
+        // The scan for the terminator is charged too: each unclosed heredoc scans the rest of the text, and every
+        // re-reading scans it again. A spent budget stops here; the entry that refuses is left by the outermost reading.
+        readings.chars -= j - i;
+        if (readings.chars < 0) { readings.spent = true; break; }
         // No terminator: bash reads the rest as the body. The rest is still read, as commands that move no folder.
         if (end < 0) { lost = true; continue; }
         // An unquoted delimiter: bash expands the body, so its `$( )` and backtick spans run.
         if (!quoted && sh) {
           const body = text.slice(i, bodyEnd);
-          subsIn(body);
-          // In order, so an escaped backtick (a literal one here) never pairs with the next real one.
-          for (let k = 0; k < body.length; k++) {
+          const bodyMemo = { text: body, at: null }; // one paren table for the whole body
+          const spansRead = new Set(); // where the structured walk opened a backtick span; the raw pass skips those
+          // In order, so an escaped backtick (a literal one here) never pairs with the next real one, and a `$( )` is
+          // read as the code it is: its quotes, comments and heredocs may hold a backtick that opens nothing.
+          for (let k = 0; k < body.length && !readings.spent; k++) {
+            if (body[k] === '\\') { k++; continue; }
+            if (body[k] === '$' && body[k + 1] === '$') { k++; continue; } // `$$` is the process id: its `(` is text
+            if (body[k] === '$' && body[k + 1] === '(') {
+              k = parse(body, k + 2, { mode, depth: depth + 1, out, close: true, heredocs: [], arith: arithmetic(bodyMemo, k + 1) > 0, memo: bodyMemo }) - 1;
+              continue;
+            }
+            if (body[k] !== '`') continue;
+            const s = backtickSpan(body, k);
+            if (!s) break;
+            spansRead.add(k);
+            nested(s.body);
+            k = s.end;
+          }
+          // And the raw readings, kept from before the walk above. Where the reader ends a `$( )` or a quote where bash does not
+          // (`$'\''`, a `case` pattern's `)`, `${x:-)}`), the walk above can miss a span or a `$( )` after it; these find
+          // it from the raw text. They can only refuse more. Every `$(` is read from where it starts, as it was before that walk, and
+          // what each reading scans is charged to the budget. None is skipped for a `\` or a `$` before it: which of those
+          // bash runs depends on backslashes before the `$` run and on whether a backtick span holds it.
+          for (let k = body.indexOf('$('); k >= 0 && !readings.spent; k = body.indexOf('$(', k + 2)) {
+            const e = parse(body, k + 2, { mode, depth: depth + 1, out, close: true, heredocs: [], memo: bodyMemo });
+            readings.chars -= e - k;
+            if (readings.chars < 0) readings.spent = true;
+          }
+          for (let k = 0; k < body.length && !readings.spent; k++) {
             if (body[k] === '\\') { k++; continue; }
             if (body[k] !== '`') continue;
             const s = backtickSpan(body, k);
             if (!s) break;
-            nested(s.body);
+            if (!spansRead.has(k)) nested(s.body);
             k = s.end;
           }
         }

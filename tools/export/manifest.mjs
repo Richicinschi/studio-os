@@ -74,6 +74,18 @@ export function validateManifest(m) {
     if (it.status === 'private' && it.pack !== 'none') errors.push(`${key}: a private item has pack "none"`);
     if (it.kind === 'practice' && it.status !== 'shipped') errors.push(`${key}: a practice ships in the kit (status "shipped")`);
     if (isMenuItem(it) && !it.module) errors.push(`${key}: a menu item names its module`);
+    if (it.withheld !== undefined) {
+      // The build matches each path as written against the paths it walks, so only one spelling is allowed:
+      // segments joined by /, none empty, . or .., and never the skill's SKILL.md or the SOURCE.md the build writes.
+      const okPath = (p) => typeof p === 'string' && !p.includes('\\') && !['SKILL.md', 'SOURCE.md'].includes(p)
+        && p.split('/').every((s) => s && s !== '.' && s !== '..');
+      if (it.kind !== 'skill' || it.status !== 'shipped') errors.push(`${key}: withheld is only for a shipped skill`);
+      else if (!Array.isArray(it.withheld)) errors.push(`${key}: withheld is a list of paths inside the skill folder`);
+      else {
+        const bad = it.withheld.filter((p) => !okPath(p));
+        if (bad.length) errors.push(`${key}: withheld paths must be inside the skill folder, joined by /, with no empty, . or .. part, and not SKILL.md or SOURCE.md: ${bad.map((p) => JSON.stringify(p)).join(', ')}`);
+      }
+    }
   }
   return errors;
 }

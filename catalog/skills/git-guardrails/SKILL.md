@@ -5,7 +5,7 @@ description: >-
 metadata:
   category: engineering
   author: Richicinschi
-  version: 2.1.0
+  version: 2.3.0
   domain: git safety hook for Claude Code
 ---
 # Git guardrails
@@ -95,6 +95,17 @@ depth. A command nested deeper is refused whatever it runs, git or not:
 `BLOCKED: '<command>' is nested deeper than the guard reads. You are not authorised to run this;
 ask the user.`
 
+Some words are read twice: a `{ ` after another word (`git branch { -D x`) is read as a word of its
+command and as the group it may open, and each such reading reads the rest of the line again. One
+command line may cost at most 1,000 readings, its own included, and they may read at most four
+times the line's length in all, its own reading included (at least 50,000 characters); a heredoc's
+search for its end line counts too. Past either limit the reading stops and the line is refused,
+whatever it runs. The `BLOCKED` line then says `takes more readings than the guard
+allows`, or that it is nested deeper than the guard reads when the reader reached that limit first.
+Ordinary commands use at most a few dozen readings and read under three times their length. Each
+such group is also a level of depth, so a few of them nested in one command are refused as nested
+too deep before the budget runs out.
+
 `"onFailure": "block"` in the settings entry (step 3) covers what the script cannot: a mistyped
 path, a missing `node`, or a timeout. `onFailure` requires Claude Code v2.1.295 or later (hooks
 reference, https://code.claude.com/docs/en/hooks, read 2026-11-18). Without it, a hook that fails
@@ -112,13 +123,17 @@ It reads the command line, not what git will do. These pass:
   one defined with `-c alias.*` on the same line (`git -c alias.wipe='reset --hard' wipe`).
 - `--pathspec-from-file`: the pathspecs in the file are not read.
 - A shell or PowerShell fed its commands on stdin: that text is read as data, not as commands.
+- A command started through a launcher, such as Windows' `start`, Windows Terminal's `wt` or
+  PowerShell's `Start-Process`: the guard does not read what the launched program is given.
 - Text quoted as `$'...'`: what it holds, and where it ends, are not read as bash reads them, so a
   command after it can be missed.
-- Some rare heredoc and arithmetic shapes: the reader can misjudge where a heredoc body or a
-  backtick span in it ends, so a command after it can be missed.
-- A command line with many `{ ` words after other words can take long enough to read that the hook
-  times out. With `"onFailure": "block"` (step 3) the timeout refuses the command; without it, the
-  command runs.
+- Some rare heredoc and arithmetic shapes: the reader can misjudge where a heredoc body, a
+  backtick span in it, or a `$( )` ends (a `case` pattern's `)`, a default such as `${x:-)}`), so
+  a command after it can be missed.
+- Some long command lines, such as a PowerShell here-string with thousands of unclosed `$(` in
+  it, take seconds to read within the budget, and a much longer one can take long enough that the
+  hook times out. With `"onFailure": "block"` (step 3) a timeout refuses the command; without it,
+  the command runs.
 - Scripts that call git (`./cleanup.sh`), and `gh` and other tools that change a repository
   without git, such as `gh api -X DELETE repos/o/r/git/refs/heads/x`.
 - `reset --merge` and `reset --keep`.
@@ -139,6 +154,9 @@ It also refuses some harmless commands, on purpose:
 - Any word naming `GIT_CONFIG_KEY_<n>=core.hooksPath`, even inside `echo` or `grep`.
 - `:(top,glob)*`, which names the top-level files only (it still discards every one of them).
 - Any command nested more than six levels deep, such as `eval` seven times around `echo hi`.
+- A command line past the reading budget, such as 1,001 empty backtick pairs before `echo hi`
+  (`takes more readings than the guard allows`), or thousands of unclosed heredocs before a long
+  text.
 
 ## Install
 

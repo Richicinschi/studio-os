@@ -124,6 +124,44 @@ test('a scan rated other than SAFE with no findings says "no findings" and links
   } finally { done(); }
 });
 
+test('a withheld file of a shipped skill is left out of the catalog and the item\'s files; the rest of the folder ships', () => {
+  const { hub, out, done } = setup();
+  try {
+    const scripts = path.join(hub, '.claude/skills/alpha/scripts');
+    mkdirSync(scripts, { recursive: true });
+    writeFileSync(path.join(scripts, 'kept.mjs'), 'export const kept = 1;\n');
+    writeFileSync(path.join(scripts, 'held.mjs'), 'export const held = 1;\n');
+    writeFileSync(path.join(hub, '.claude/skills/alpha/held.mjs'), 'export const sameName = 1;\n');
+    mkdirSync(path.join(hub, '.claude/skills/alpha/private'), { recursive: true });
+    writeFileSync(path.join(hub, '.claude/skills/alpha/private/a.mjs'), 'export const a = 1;\n');
+    const m = { ...manifest, items: manifest.items.map((i) => (i.id === 'alpha' ? { ...i, withheld: ['scripts/held.mjs', 'private'] } : i)) };
+    const r = buildKit({ hub, out, manifest: m, owner });
+    assert.ok(existsSync(path.join(out, 'catalog/skills/alpha/scripts/kept.mjs')));
+    assert.ok(!existsSync(path.join(out, 'catalog/skills/alpha/scripts/held.mjs')));
+    assert.ok(r.itemFiles['skill:alpha'].includes('catalog/skills/alpha/scripts/kept.mjs'));
+    assert.ok(!r.itemFiles['skill:alpha'].includes('catalog/skills/alpha/scripts/held.mjs'));
+    assert.ok(!r.written.includes('catalog/skills/alpha/scripts/held.mjs'));
+    // Matched by its whole path, not its name: a file of the same name elsewhere in the skill ships.
+    assert.ok(r.itemFiles['skill:alpha'].includes('catalog/skills/alpha/held.mjs'));
+    // A folder on the list stays in the hub with everything in it.
+    assert.ok(!existsSync(path.join(out, 'catalog/skills/alpha/private')));
+  } finally { done(); }
+});
+
+test('a withheld path that matches nothing the build walks stops it, naming the item and the path', () => {
+  const { hub, out, done } = setup();
+  try {
+    const scripts = path.join(hub, '.claude/skills/alpha/scripts');
+    mkdirSync(scripts, { recursive: true });
+    writeFileSync(path.join(scripts, 'held.mjs'), 'export const held = 1;\n');
+    for (const p of ['scripts/gone.mjs', 'Scripts/Held.mjs']) {
+      const m = { ...manifest, items: manifest.items.map((i) => (i.id === 'alpha' ? { ...i, withheld: [p] } : i)) };
+      const esc = p.replace(/[./]/g, (c) => `\\${c}`);
+      assert.throws(() => buildKit({ hub, out, manifest: m, owner }), new RegExp(`skill:alpha: withheld path matched nothing in the hub skill: ${esc}`), p);
+    }
+  } finally { done(); }
+});
+
 test('an unclassified hub skill stops the build', () => {
   const { hub, out, done } = setup();
   try {

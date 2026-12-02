@@ -45,6 +45,31 @@ test('validateManifest names every rule a bad item breaks', () => {
   assert.equal(errors.filter((e) => e.startsWith('external:tool')).length, 0);
 });
 
+test('withheld is a list of skill-relative paths, allowed only on a shipped skill', () => {
+  const item = (id, extra) => ({ id, kind: 'skill', status: 'shipped', pack: 'way-of-working', module: '04-delegation', importance: 'optional', why: 'W.', ...extra });
+  const errors = validateManifest({ items: [
+    item('ok', { withheld: ['scripts/held.mjs', 'top.md'] }),
+    item('linked', { status: 'link-only', withheld: ['a.md'] }),
+    { id: 'ag', kind: 'agent', status: 'shipped', pack: 'way-of-working', module: '08-agents-and-council', importance: 'optional', why: 'W.', withheld: ['a.md'] },
+    item('up', { withheld: ['scripts/../../x.mjs'] }),
+    item('abs', { withheld: ['/scripts/x.mjs'] }),
+    item('back', { withheld: ['scripts\\x.mjs'] }),
+    item('empty', { withheld: [''] }),
+    item('notlist', { withheld: 'scripts/x.mjs' }),
+    item('dot', { withheld: ['./scripts/x.mjs'] }),
+    item('dotmid', { withheld: ['scripts/./x.mjs'] }),
+    item('double', { withheld: ['scripts//x.mjs'] }),
+    item('trail', { withheld: ['scripts/x.mjs/'] }),
+    item('skillmd', { withheld: ['SKILL.md'] }),
+    item('sourcemd', { withheld: ['SOURCE.md'] }),
+  ] });
+  const of = (key) => errors.filter((e) => e.startsWith(`${key}:`) && e.includes('withheld'));
+  assert.equal(of('skill:ok').length, 0);
+  for (const key of ['skill:linked', 'agent:ag', 'skill:up', 'skill:abs', 'skill:back', 'skill:empty', 'skill:notlist',
+    'skill:dot', 'skill:dotmid', 'skill:double', 'skill:trail', 'skill:skillmd', 'skill:sourcemd']) assert.equal(of(key).length, 1, key);
+  assert.match(of('skill:dot')[0], /\.\/scripts\/x\.mjs/);
+});
+
 test('every menu item needs importance and why, and a practice needs loads and files; the report lists every offending id', () => {
   const ok = { importance: 'recommended', why: 'Fixes a problem most adopters have.' };
   const errors = validateManifest({ items: [

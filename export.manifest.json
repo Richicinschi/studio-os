@@ -1,6 +1,6 @@
 {
   "kit": "studio-os",
-  "version": "3.6.0",
+  "version": "3.7.0",
   "items": [
     {
       "id": "advisor-council-for-big-decisions",
@@ -70,6 +70,13 @@
       "importance": "recommended",
       "why": "Building starts before anyone says what \"done\" means; this turns an idea into a design you approve first.",
       "changes": "Written in the studio; studio-specific steps are marked in the module page."
+    },
+    {
+      "id": "cards-as-questions",
+      "kind": "skill",
+      "status": "private",
+      "pack": "none",
+      "note": "Part of the studio's own decision desk, which stays out of the kit."
     },
     {
       "id": "claim-auditor",
@@ -880,7 +887,10 @@
       "module": "04-delegation",
       "importance": "optional",
       "why": "Runs a plan's independent tasks through subagents, with one review at the end, while the main thread keeps deciding.",
-      "changes": "Written in the studio; studio-specific steps are marked in the module page."
+      "changes": "Written in the studio; studio-specific steps are marked in the module page.",
+      "withheld": [
+        "scripts/approved-check.mjs"
+      ]
     },
     {
       "id": "success-criteria-first",

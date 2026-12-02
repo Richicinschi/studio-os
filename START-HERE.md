@@ -14,22 +14,82 @@ It is not an installer. Nothing here changes your setup on its own: you adopt it
 
 **How long it takes (estimates).** Reading this page: about 10 minutes. The adoption has two parts. Deciding takes about an hour: Claude looks at your setup, asks you questions one at a time, and writes a spec and a plan. Installing the plan's first wave, at most about 8 items, and seeing it work comes after, and takes longer when steps wait on you. The drill does both in one sitting when you have the time; if you stop after the plan, a second sitting installs the first wave.
 
-**The short path.** To see one result first, say "Start with continuity" instead of "Start the adoption" ([Your first session](#your-first-session), step 4). It takes the scanner, then two items, a front door (the file every session reads first) and a handoff note (written at the end of a session), and ends when a fresh session answers "where did we stop?" from your files. One trial took 7 minutes to that answer, measured, with an agent answering at once and the scanner already installed; plan about 20 minutes (an estimate) to read each reply and approve or run the short checks Claude asks for (six in the trial), and add the scanner's install if you do not have it yet ([docs/trials.md](docs/trials.md), run 10). The full adoption can follow any time, and keeps what the short path decided. To take one item on its own, ask for it by name: the kit's `vet-and-adopt` scans it and walks you through its card.
+**The short path.** To see one result first, say "Start with continuity" instead of "Start the adoption" ([Your first session](#your-first-session), step 4). It takes the scanner, then two items, a front door (the file every session reads first) and a handoff note (written at the end of a session), and ends when a fresh session answers "where did we stop?" from your files. One trial took 7 minutes to that answer, measured, with an agent answering at once and the scanner already installed; plan about 20 minutes (an estimate) to read each reply and approve or run the short checks Claude asks for (six in the trial), and add the scanner's install if you do not have it yet ([docs/trials.md](docs/trials.md), run 10). The guided adoption can follow any time, and keeps what the short path decided. To take one item on its own, ask for it by name: the kit's `vet-and-adopt` scans it and walks you through its card.
 
 **What the adoption reads (estimates).** Claude reads the kit's files as each phase starts, not all at once, so the room it uses grows phase by phase. Tokens are the kit's estimate, bytes divided by 4 ([Words used in this kit](#words-used-in-this-kit)); the export works these out again for every release, and a test holds this table to them.
 
 | When | What Claude reads then | Tokens, about |
 |---|---|---|
-| Before the first question | the drill's own rules, `ADOPT.md`, and the audit's steps (the first question asks whether it may look at your setup) | 7,700 |
-| Phase 1, Audit | on your yes, the menu and every card's Detect check in one file | 46,100 |
-| Phase 2, Decide | the catalog's index, the modules' questions and the choices template | 8,600 |
-| Phase 3, Spec and plan | the spec and plan templates | 1,700 |
-| Phase 4, Install | `vet-and-adopt` and the decisions template | 6,200 |
-| Phase 5, Verify | the handover template | 1,200 |
+| Before the first question | the drill's own rules, `ADOPT.md`, and the audit's steps (the first question asks whether it may look at your setup) | 8,000 |
+| Phase 1, Audit | on your yes, the menu and every card's Detect check in one file | 46,900 |
+| Phase 2, Decide | the rules for questions about your work, the catalog's index, the modules' questions and the choices template | 9,300 |
+| Phase 3, Spec and plan | the spec and plan templates | 1,800 |
+| Phase 4, Install | `vet-and-adopt` and the decisions template | 6,300 |
+| Phase 5, Verify | the handover template | 1,300 |
 
 Not counted in the table: the card of each item Claude asks about or installs, read in phases 2 to 5 (the median card is about 2,600 tokens); the menu, read in phase 2 instead when you said no to the audit (about 13,500); what the audit and the Detect checks print; what Claude reads in your setup; and Claude Code's own instructions and tools.
 
 **What you leave with.** At the end of the first wave: those items installed and checked, and a new session in your setup answering "where did we stop?" from your own files, not from the chat. If you stop after the plan: three files in your setup's `adoption/` folder (what your setup holds today, what you chose, and the plan), with nothing installed yet.
+
+## If you only use claude.ai
+
+A free claude.ai account is enough to start, and nothing is installed: the free plan has no Claude Code and at most five Projects ([docs/facts.md](docs/facts.md), "Claude Code: plans, account, attribution and where session content goes" and "claude.ai: Projects"). Two words first. A Project is a folder for chats on one subject, with its own instructions and its own files. Those files are the Project knowledge, and they are used in every chat of the Project. A handoff note is a short text from the end of one chat (what was done, decided and left open, and the first step for next time), so that the next chat goes on from it. This is a complete first rung:
+
+1. On claude.ai, choose Projects, then "+ New Project". Make one for one part of your work or life.
+2. Copy this text, write your own words wherever it has `<...>`, then paste it under "Set project instructions" and choose "Save instructions":
+
+   ```text
+   You are working with me on <the subject>. Before you answer, read the Project knowledge, starting with the newest file named handoff-YYYY-MM-DD.md.
+
+   - Who I am: <two lines about you>
+   - Ask me first: <what Claude must ask before it does it>
+   - Never: <what Claude must never do>
+
+   When I say "handoff", write a note in this shape so I can add it to the Project knowledge as handoff-<today>.md:
+   Done · Decided · Open · Next session starts with
+   ```
+
+   It is the kit's template, [templates/claude-ai/PROJECT-INSTRUCTIONS.md](templates/claude-ai/PROJECT-INSTRUCTIONS.md), with the prompts in plain words. Put in no passwords, no account numbers, and nothing your company or school does not let out.
+3. Chat inside the Project. When you stop, say "handoff": Claude writes the note. Copy it into a program that edits text, such as Notepad on Windows or TextEdit on a Mac, and save it as plain text, not as a Word document, in a file named `handoff-`, the date and `.md` (for example `handoff-2027-01-15.md`). Then add that file to the Project knowledge, with the "+" button on the right side of the Project's page.
+4. Next day, start a new chat in the Project and ask "where did we stop?". It worked when the answer names the note and its first step.
+
+The kit's trials have not tried this path in a browser ([docs/trials.md](docs/trials.md)). The rest of this section is for later.
+
+What carries over: modules 01, 02, 03 and 07 as practices, a Project's instructions from `templates/claude-ai/PROJECT-INSTRUCTIONS.md`, and skills through the upload described in `docs/facts.md` ("claude.ai: custom skills and the built-in document skills").
+
+What does not: the git hooks, subagents (agents Claude Code starts for one task) and the scanner need Claude Code or a terminal on your own computer. So does vetting a skill: a skill you upload on claude.ai has not been scanned unless someone ran the scanner on it first.
+
+To run the drill without Claude Code, you still need the kit's files: clone it as in [Your first session](#your-first-session), step 1, on any computer with Git, or download it from its GitHub page. Then make a Project, add `ADOPT.md`, `catalog/FEATURES.md`, `catalog/INDEX.md`, every `modules/*/README.md` page, the cards you are interested in from `cards/`, the `SKILL.md` files from `.claude/skills/`, and the drill's other files, every `.md` file in `.claude/skills/drill-to-adopt/phases/` and `.claude/skills/drill-to-adopt/modes/`, to its knowledge, and ask Claude to follow `drill-to-adopt`. You do not need `catalog/DETECT.md`: only the audit reads it, and the audit looks at a folder on your computer, which a Project cannot do, so answer no when the drill asks to look around your setup folder. It writes the spec and the plan as text for you to keep in the Project.
+
+### Domains on claude.ai
+
+A domain is a set of skills for one kind of job, such as audio and video or a panel for big decisions; the [feature menu](catalog/FEATURES.md) lists the ones this kit ships, with what each costs. To use one on claude.ai:
+
+1. Pick the domains that fit your work. `drill-to-adopt` asks which ones fit; "none of these" is a valid answer.
+2. In the kit folder, on a computer with Node.js, build each one's zip: `node tools/upload-bundle.mjs <domain-id> --out <a folder of your choice>`. It writes `<domain-id>.zip` with the domain's entry and its skills, and no agents, because agents need Claude Code.
+3. Upload each zip as a skill, as in [docs/facts.md](docs/facts.md), "claude.ai: custom skills and the built-in document skills": Customize > Skills > "+" > "+ Create skill" > "Upload a skill". Custom skills need code execution turned on.
+
+A skill that needs a program on your computer (`ffmpeg` for video, for example) says so, and its "Without local tools" section says what it does on claude.ai instead. A zip you built from the kit has not been scanned on your machine: scan it first if you can ([SkillSpector](cards/skillspector.md)).
+
+## If you copy and paste between a chat and your editor
+
+Nothing is installed. It works in any chat, and in any program that edits text, such as Notepad on Windows or TextEdit on a Mac:
+
+1. Make one text file, `about-me.md`: what you do, what you are working on now, what Claude must never do, and what it must ask you first. Ten lines are enough. Save it as plain text, not as a Word document; the ending of its name does not matter here. Put in no passwords, no account numbers, and nothing your company or school does not let out.
+2. Start each new chat by pasting that file, then your question and the piece of text or code it is about.
+3. When you stop, ask: "Write a handoff note: Done, Decided, Open, Next session starts with." A handoff note says where you stopped. Save the answer beside the first file, in the same way, as `handoff-`, the date and `.md`.
+4. Next day, in a new chat, paste both and ask "where did we stop?". It worked when the answer names the first step in your note.
+
+When you want Claude to read the files itself, so that you stop pasting, that is Claude Code. It needs a paid plan or the API, because the free claude.ai plan does not include it: set it up as [Prepare](#prepare) says, then say "Start with a context check-up".
+
+## First wins without code
+
+Four to start from, each with the one item that carries it. Each can be done in Claude Code, where its card's commands run, or as text in a Project on claude.ai ([the steps are above](#if-you-only-use-claudeai)): there, write the same file as plain text and add it to the Project knowledge. Account numbers, passwords and other people's private details stay out of it.
+
+- **A study plan.** The exam dates, what you know already and your hours a week; each new chat goes on from the plan: [the claude.ai Project](cards/claude-ai-project.md).
+- **A club newsletter.** The club's facts, its tone and its deadlines in one file Claude reads first, so you stop explaining the club: [the front door](cards/front-door.md).
+- **A house move.** What is booked, what is open and what comes next, written down at the end of each chat: [the handoff note](cards/handoff.md).
+- **Household paperwork.** One line for each choice (which insurer, why, until when), so you do not decide it twice: [the decision log](cards/decision-log.md).
 
 ## What it fixes
 
@@ -55,7 +115,7 @@ The adoption is run by the kit's own skill `drill-to-adopt`, called "the drill" 
 **Before: Prepare** (you, about 10 minutes on your own computer, an estimate; longer if your IT team installs the tools): install Claude Code and Git, get the kit, and say "Start the adoption". Nothing in your setup is read or touched yet.
 
 1. **Audit** (Claude, read-only, only on your yes): it looks at what your setup already has, estimates what loads into every session today, and lists what the kit covers, partly covers or misses. It never opens secrets or data files; step 5 of [Your first session](#your-first-session) says what counts as one. Writes `adoption/inventory.md`.
-2. **Decide** (you answer, one question at a time): your work and your company's data rules first; then what you already have and how it relates to the kit; then the feature menu, where you tick whole modules or single items, each flagged with its importance for your kind of work and its context cost; then a few questions about the items you ticked, including how big each should be. Each question has a recommended option. "Not sure" always takes it, except where you are asked to approve a change to your files: there "Not sure" is not a yes, and nothing changes. "Skip for now" appears only where it means something different: the question stays open for a later wave or run. Writes `adoption/features.md`.
+2. **Decide** (you answer, one question at a time): your company's data rules and your work first; then what you already have and how it relates to the kit; then the feature menu, where you tick whole modules or single items, each flagged with its importance for your kind of work and its context cost; then a few questions about the items you ticked, including how big each should be. Each question has a recommended option. "Not sure" always takes it, except where you are asked to approve a change to your files: there "Not sure" is not a yes, and nothing changes. "Skip for now" appears only where it means something different: the question stays open for a later wave or run. Writes `adoption/features.md`.
 3. **Spec and plan** (Claude writes, you approve): what you chose and how it fits your work, then one plan row per item, in waves. The first wave holds at most about 8 items; the rest wait for a later wave, and nothing you chose is dropped. Writes `adoption/spec.md` and `adoption/plan.md`.
 4. **Install** (the first wave, row by row, each on your yes): row 1 is always the scanner, SkillSpector, so it arrives right before the first thing it checks. If your setup folder is empty or new, row 2 builds it from the kit's templates (`setup-workspace`). If you already have skills or plugins that were never scanned, a row scans them, read-only. Then `handoff`, so your next session starts where this one stopped. Then each item is scanned, you decide, and it goes into your setup, written in your words for your tools. Once the basics are in, Claude asks you to open a second terminal, start Claude Code in your setup, and ask the question you came with, so you see it work. Writes `adoption/decisions.md`.
 5. **Verify** (at the end of the first wave, in the same sitting, and again after each later wave): every item is shown working; a fresh session, started in your setup folder, is asked "where did we stop?" and must answer from your files; and what loads into every session is estimated again. Writes `adoption/handover.md`: what you have now, what still waits on you, and how to resume tomorrow.
@@ -129,31 +189,7 @@ Plan about an hour for deciding, and more time for installing the first wave (es
 
    Expected: a new folder, `studio-os`, inside the folder you were in. The kit is public, so you need no GitHub account for this.
 
-   **Optional: check that your copy is the signed release.** The kit runs in your Claude Code session before anything in it is scanned, so it is worth knowing that what you cloned is what was published. Import the release key, then check the newest commit in the kit folder. In Git Bash, macOS and Linux (macOS and Linux need `gpg`; where it comes from: [docs/facts.md](docs/facts.md), "Git: signed commits and identity per folder"):
-
-   ```bash
-   cd "$HOME/studio-os"
-   curl -fsSL https://github.com/Richicinschi.gpg | gpg --import
-   git verify-commit HEAD
-   ```
-
-   In Windows PowerShell, with the `gpg` that comes with Git for Windows, found from `git` wherever Git is installed:
-
-   ```powershell
-   cd "$HOME/studio-os"
-   $gpg = Join-Path (Split-Path (Split-Path (Split-Path (git --exec-path)))) 'usr\bin\gpg.exe'
-   Invoke-RestMethod https://github.com/Richicinschi.gpg | & $gpg --import
-   git verify-commit HEAD
-   ```
-
-   Expected: the import prints `Total number processed: 3`, and the check prints, among its lines:
-
-   ```text
-   gpg: Good signature from "<uid>" [unknown]
-   Primary key fingerprint: 991E 1809 86B7 7CE9 9299  3AEB 2E92 6BA8 8C6D 6423
-   ```
-
-   `<uid>` stands for the key's name and email. The fingerprint must match [SECURITY.md](SECURITY.md#checking-that-your-copy-is-the-release), "Checking that your copy is the release", character for character: that address holds three keys of the same account, and only this one signs the kit. The warning that the key "is not certified with a trusted signature" is expected; it says you have not vouched for the key in gpg yourself, and the fingerprint check stands in for that. If you have marked the key as trusted, gpg leaves out the "Primary key fingerprint" line, and its "using RSA key" line shows the same fingerprint without spaces. `Can't check signature: No public key` means the key is not imported; no output at all means the commit is not signed. Another fingerprint, or no signature, means your copy is not the release: clone it again with the command above before going on. The check counts only in a clone you made yourself with that command: a copy you received any other way (a zip, a folder someone shared) is cloned again, not checked, because its `.git` folder chooses the program that checks it. A clone of a release tag is checked as SECURITY.md says, and so are `[expired]` after 2027-05-20, `BAD signature` and a revoked key. These forms assume git uses its own `gpg`. If `git config --get gpg.program` prints a program in your own clone, that setting comes from your own git configuration (a fresh clone brings none), so import the key with that program instead.
+   Optional: [Check that your copy is the release](#check-that-your-copy-is-the-release) says how to make sure that what you cloned is what was published.
 2. **Choose where your setup lives.** Your setup holds your Claude files: the front door (the one instruction file every session reads first), memory, handoff notes and your `adoption/` record. The `adoption/` folder holds what the audit found, your data rules, your spec and plan, and which protections are installed or still waiting, with a list of every file each install wrote. Anyone who can read your setup can read it, and so can anyone who can read a git remote it is pushed to: right after your data rules, the drill asks whether to keep it out of git. Where your setup lives decides where you start Claude Code for daily work:
    - **in your work repository:** you start Claude Code in that repository, and it reads your setup there. Your company may not allow these files in a shared repository; [module 11](modules/11-workspace-layout/README.md) has a way to keep them local.
    - **in a folder of its own,** such as `~/claude-setup` (`~` is your home folder): nothing goes into your work repository. For daily work you start Claude Code in this folder and add the folder you work in with `--add-dir`. That order matters: Claude Code reads instruction files from the folder it starts in and the folders above it, and from a folder added with `--add-dir` only when a setting is on ([docs/facts.md](docs/facts.md), "Claude Code: where skills, agents and instruction files load from" and "Claude Code: context commands, subagents, extra folders").
@@ -168,7 +204,7 @@ Plan about an hour for deciding, and more time for installing the first wave (es
    ```
 
    **The first start.** Claude Code may ask you to sign in, and whether you trust the files in this folder. Sign in with the account your plan is on; on a company plan, the one your admin set up. The kit folder holds text files and the kit's three skills, and trusting it is what lets the adoption run. Then Claude Code waits for your first message. These first screens are not described in `docs/facts.md`; if you see something else, read it before you answer.
-4. **Say "Start the adoption."** Expected: Claude loads `drill-to-adopt`, and its first reply is one question: may it look around your setup folder, read-only, with the choices yes, no, or only one subfolder you name. That question tells you the drill is running. If Claude replies with anything else, say "Use the drill-to-adopt skill." For the short path, say "Start with continuity" instead: Claude says in one message what the path takes, then asks one question at a time, as below, about the scanner, the front door and the handoff note only, and ends with the fresh session of step 9.
+4. **Say "Start the adoption."** Expected: Claude loads `drill-to-adopt`, and its first reply is one question: may it look around your setup folder, read-only, with the choices yes, no, or only one subfolder you name. That question tells you the drill is running. If Claude replies with anything else, say "Use the drill-to-adopt skill." Steps 5 to 10 are for "Start the adoption", the guided adoption. If you are new to this, say "Start with a context check-up" instead: Claude says in one message what it does, asks about your company's or school's rules, then your work, and ends with one front door, the file it reads first. If you already built a setup, say "Compare my setup with the kit": it asks the same first question, and then shows same, partly or missing for each practice. For the short path, say "Start with continuity" instead: Claude says in one message what the path takes, then asks one question at a time, as below, about the scanner, the front door and the handoff note only, and ends with the fresh session of step 9.
 5. **Before you answer the audit question.** The drill runs a script from the kit, `tools/audit.mjs`, that reads only manifests (files such as `package.json`, `pyproject.toml` or `requirements.txt` that list what a project uses), your existing Claude files and hooks, and git's state, and prints names only, never values. It never opens secrets (`.env` files, keys, anything named credential or secret) or data files (`.csv`, `.parquet`, `.xlsx`, `.db`, `.sqlite`, data folders), and never reads a notebook's contents, because output cells can hold data. Everything else, SQL files and notebooks included, it only counts by type. The script keeps those rules, and a test checks it ([SECURITY.md](SECURITY.md#enforced-by-code)). Claude itself still reads your user-level Claude folder, and later steps may read your instruction files; that, and that Claude opens none of the files the script reads, is a rule Claude follows, not a lock: Claude Code can read and edit every file in a folder you add ([docs/facts.md](docs/facts.md), "Claude Code: context commands, subagents, extra folders"). If a folder holds anything you must not expose, answer with one subfolder that holds none of it, or answer no; no is fine.
 6. **Answer one question at a time.** Besides the choices, you can type `skip` (move on and leave this one open), `why` (Claude explains the question), `coverage` (a checklist of what is covered so far), `draft` (Claude writes the spec now from what you have) or `stop`. The feature menu comes as one question: you pick from lists of choices, or, when Claude Code does not offer its multiple-choice tool, you answer a numbered checklist with the numbers you want ([docs/facts.md](docs/facts.md), "Claude Code: measuring context and asking multiple choice").
 7. **Approve the spec, then the plan.** Both land in your setup's `adoption/` folder; nothing is installed before your explicit yes. If you need to stop today, this is the place.
@@ -185,7 +221,7 @@ cd "$HOME/studio-os"
 claude --add-dir "$HOME/claude-setup"
 ```
 
-Then say the same sentence: "Start the adoption." Claude reads your `adoption/` folder, the newest note first, and says in one line where it picks up. "Update my adoption" is for a new kit version ([When the kit changes](#when-the-kit-changes)), not for picking up.
+Then say the sentence you started with: "Start the adoption", or "Start with a context check-up" for a check-up you stopped. Claude reads your `adoption/` folder, the newest note first, and says in one line where it picks up. A check-up asks again for each yes it needs. "Update my adoption" is for a new kit version ([When the kit changes](#when-the-kit-changes)), not for picking up.
 
 ## Daily work after the adoption
 
@@ -202,27 +238,37 @@ The kit folder is only for the adoption, its updates, and taking one more item l
 
 Your plan hands you each of these at its row, on your yes, so you do not need them to start; Node.js is the exception, recommended for the audit ([Prepare](#prepare)). They are on their own page, [docs/install-reference.md](docs/install-reference.md), so you can read them first or run them by hand: [Install task 1: the scanner](docs/install-reference.md#install-task-1-the-scanner), [Tools some items need](docs/install-reference.md#tools-some-items-need) (Node.js and gitleaks).
 
-## If you only use claude.ai
+## Check that your copy is the release
 
-What carries over: modules 01, 02, 03 and 07 as practices, a Project's instructions from `templates/claude-ai/PROJECT-INSTRUCTIONS.md`, and skills through the upload described in `docs/facts.md` ("claude.ai: custom skills and the built-in document skills").
+Optional, for a careful adopter. The kit runs in your Claude Code session before anything in it is scanned, so it is worth knowing that what you cloned is what was published. Import the release key, then check the newest commit in the kit folder. In Git Bash, macOS and Linux (macOS and Linux need `gpg`; where it comes from: [docs/facts.md](docs/facts.md), "Git: signed commits and identity per folder"):
 
-What does not: the git hooks, subagents (agents Claude Code starts for one task) and the scanner need Claude Code or a terminal on your own computer. So does vetting a skill: a skill you upload on claude.ai has not been scanned unless someone ran the scanner on it first.
+```bash
+cd "$HOME/studio-os"
+curl -fsSL https://github.com/Richicinschi.gpg | gpg --import
+git verify-commit HEAD
+```
 
-To run the drill without Claude Code, you still need the kit's files: clone it as in step 1 on any computer with Git, or download it from its GitHub page. Then make a Project, add `ADOPT.md`, `catalog/FEATURES.md`, `catalog/INDEX.md`, every `modules/*/README.md` page, the cards you are interested in from `cards/`, the `SKILL.md` files from `.claude/skills/`, and the drill's other files, every `.md` file in `.claude/skills/drill-to-adopt/phases/` and `.claude/skills/drill-to-adopt/modes/`, to its knowledge, and ask Claude to follow `drill-to-adopt`. You do not need `catalog/DETECT.md`: only the audit reads it, and the audit looks at a folder on your computer, which a Project cannot do, so answer no when the drill asks to look around your setup folder. It writes the spec and the plan as text for you to keep in the Project.
+In Windows PowerShell, with the `gpg` that comes with Git for Windows, found from `git` wherever Git is installed:
 
-### Domains on claude.ai
+```powershell
+cd "$HOME/studio-os"
+$gpg = Join-Path (Split-Path (Split-Path (Split-Path (git --exec-path)))) 'usr\bin\gpg.exe'
+Invoke-RestMethod https://github.com/Richicinschi.gpg | & $gpg --import
+git verify-commit HEAD
+```
 
-A domain is a set of skills for one kind of job, such as audio and video or a panel for big decisions; the [feature menu](catalog/FEATURES.md) lists the ones this kit ships, with what each costs. To use one on claude.ai:
+Expected: the import prints `Total number processed: 3`, and the check prints, among its lines:
 
-1. Pick the domains that fit your work. `drill-to-adopt` asks which ones fit; "none of these" is a valid answer.
-2. In the kit folder, on a computer with Node.js, build each one's zip: `node tools/upload-bundle.mjs <domain-id> --out <a folder of your choice>`. It writes `<domain-id>.zip` with the domain's entry and its skills, and no agents, because agents need Claude Code.
-3. Upload each zip as a skill, as in [docs/facts.md](docs/facts.md), "claude.ai: custom skills and the built-in document skills": Customize > Skills > "+" > "+ Create skill" > "Upload a skill". Custom skills need code execution turned on.
+```text
+gpg: Good signature from "<uid>" [unknown]
+Primary key fingerprint: 991E 1809 86B7 7CE9 9299  3AEB 2E92 6BA8 8C6D 6423
+```
 
-A skill that needs a program on your computer (`ffmpeg` for video, for example) says so, and its "Without local tools" section says what it does on claude.ai instead. A zip you built from the kit has not been scanned on your machine: scan it first if you can ([SkillSpector](cards/skillspector.md)).
+`<uid>` stands for the key's name and email. The fingerprint must match [SECURITY.md](SECURITY.md#checking-that-your-copy-is-the-release), "Checking that your copy is the release", character for character: that address holds three keys of the same account, and only this one signs the kit. The warning that the key "is not certified with a trusted signature" is expected; it says you have not vouched for the key in gpg yourself, and the fingerprint check stands in for that. If you have marked the key as trusted, gpg leaves out the "Primary key fingerprint" line, and its "using RSA key" line shows the same fingerprint without spaces. `Can't check signature: No public key` means the key is not imported; no output at all means the commit is not signed. Another fingerprint, or no signature, means your copy is not the release: clone it again with the command in [Your first session](#your-first-session), step 1, before going on. The check counts only in a clone you made yourself that way: a copy you received any other way (a zip, a folder someone shared) is cloned again, not checked, because its `.git` folder chooses the program that checks it. A clone of a release tag is checked as SECURITY.md says, and so are `[expired]` after 2027-05-20, `BAD signature` and a revoked key. These forms assume git uses its own `gpg`. If `git config --get gpg.program` prints a program in your own clone, that setting comes from your own git configuration (a fresh clone brings none), so import the key with that program instead.
 
 ## When the kit changes
 
-Pull the kit (`git pull` in its folder), check it with `git verify-commit HEAD` in the same folder (the key stays imported; step 1 says what a pass shows), read the top of `CHANGELOG.md`, open Claude Code in it as in step 3, and say "Update my adoption." The drill reads your `adoption/` folder and asks only about what is new or changed.
+Pull the kit (`git pull` in its folder), check it with `git verify-commit HEAD` in the same folder (the key stays imported; [Check that your copy is the release](#check-that-your-copy-is-the-release) says what a pass shows), read the top of `CHANGELOG.md`, open Claude Code in it as in step 3, and say "Update my adoption." The drill reads your `adoption/` folder and asks only about what is new or changed.
 
 ## What is in this repo
 

@@ -12,7 +12,7 @@ tokens:
 ## Why
 
 - **The problem:** a change checked only by the session that wrote it gets one view, and a big change deserves someone whose whole job is to find what is wrong with it. Reviewing inline also fills the main thread with the whole diff.
-- **The reason:** this skill hands the change to a reviewer subagent with a brief it fills in: what was built, what it should do, the first and last commit of the range, and the draft PR body when a pull request follows. The reviewer gets that brief, never your session's history, reads the diff in its own context, and returns strengths, issues by severity with file and line, and a verdict on whether it is ready to merge. Then you fix, defer or push back, point by point.
+- **The reason:** this skill asks Claude to hand the change to a reviewer subagent with a brief it fills in: what was built, what it should do, the first and last commit of the range, and the draft PR body when a pull request follows. The reviewer is to get that brief, never your session's history, read the diff in its own context, and return strengths, issues by severity with file and line, and a verdict on whether it is ready to merge. Then you fix, defer or push back, point by point.
 - **The cost of skipping it:** in the studio, a run passed every check and would have deleted about 190 pages; reading the change, not the checks, is what caught it ([the green run](../examples/green-run-that-would-have-deleted.md)).
 - **The principle:** [evidence before claims](../PRINCIPLES.md#evidence-before-claims). A change is not called ready to merge until a reviewer that did not write it has read the diff and given a verdict.
 
@@ -46,7 +46,7 @@ The menu marks the item **have** when a skill of this name exists at either leve
 
 ## Needs
 
-- Claude Code: the skill starts a subagent. Whether claude.ai's chat app has subagents is an open question ([docs/facts.md](../docs/facts.md), "Claude Code: where skills, agents and instruction files load from"), so this card has no claude.ai route.
+- Claude Code: the skill asks Claude to start a subagent. Whether claude.ai's chat app has subagents is an open question ([docs/facts.md](../docs/facts.md), "Claude Code: where skills, agents and instruction files load from"), so this card has no claude.ai route.
 - Git, from START-HERE's "Prepare".
 - A reviewer: the [linus-reviewer](linus-reviewer.md) agent, your own reviewer agent, or a general-purpose subagent. Claude Code has a built-in one, `general-purpose`, in interactive sessions, unless a deny rule or a setting removes it ([docs/facts.md](../docs/facts.md), "Claude Code: where skills, agents and instruction files load from"); ask Claude in a session whether it has one before you choose it.
 - SkillSpector v2.13.6 for the scan, row 1 of your plan ([SkillSpector](skillspector.md)). The install, pinned by its full commit, is the same on every system, once uv is installed: `! uv tool install --python 3.13 git+https://github.com/NVIDIA/skillspector.git@e2674da339b0bddc6e565d059c0577c6d9cd25da`. On Windows, run `$env:PYTHONUTF8=1` in PowerShell before a scan.

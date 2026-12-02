@@ -54,6 +54,9 @@ references:
   - https://support.claude.com/en/articles/9517075-what-are-projects
   - https://support.claude.com/en/articles/11817273-how-does-claude-s-memory-work
   - https://support.claude.com/en/articles/12512180-using-skills-in-claude
+  - https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile
+  - https://support.microsoft.com/en-us/windows/use-voice-typing-to-talk-instead-of-type-on-your-pc-fec94565-c4bd-329d-e59a-af033fa5689f
+  - https://support.apple.com/guide/mac-help/use-dictation-mh40584/mac
   - https://code.claude.com/docs/en/tools-reference
   - https://code.claude.com/docs/en/headless
   - https://github.com/git/git/blob/master/Documentation/RelNotes/2.34.0.adoc
@@ -684,6 +687,12 @@ PYTHONUTF8=1 skillspector scan <path or git URL> --no-llm
 - A custom connector (a remote MCP server by its URL) can be added on Free, Pro, Max, Ultra, Team and Enterprise; Free allows one. On Free, Pro, Max and Ultra: Customize > Connectors > Add custom connector, enter the MCP server URL (and OAuth details if needed), Add. "Custom connectors allow connections to unverified services." (checked 2026-11-02, [source](https://claude.com/docs/connectors/custom/add-unlisted))
 - On Team and Enterprise, an Owner adds a connector for the organization (Organization settings > Connectors > Add), and members then connect with their own account; on Team, a member without permission sees Request. (checked 2026-11-02, [source](https://claude.com/docs/connectors/getting-started), [source](https://claude.com/docs/connectors/directory))
 - claude.ai connectors also appear in Claude Code, under `/mcp`, when you sign in with a claude.ai subscription. (checked 2026-11-02, [source](https://code.claude.com/docs/en/mcp))
+
+## Dictation: talking instead of typing
+
+- Windows: on Windows 11, "Press Windows key+H on a hardware keyboard" (written Win+H) starts voice typing; "you'll need to be connected to the internet, have a working microphone, and have your cursor in a text box." On Windows 10, the same keys with a text field selected open the dictation toolbar. (read 2026-12-01, [source](https://support.microsoft.com/en-us/windows/use-voice-typing-to-talk-instead-of-type-on-your-pc-fec94565-c4bd-329d-e59a-af033fa5689f))
+- Mac: "With Dictation, you can speak to enter text anywhere you can type it." It is turned on under System Settings > Keyboard > Dictation, and started with the Microphone key, its shortcut, or Edit > Start Dictation. (read 2026-12-01, [source](https://support.apple.com/guide/mac-help/use-dictation-mh40584/mac))
+- The Claude app on a phone (iOS or Android): "Tap the microphone icon on the right side of the chat input field." It is on every plan, Free included. (read 2026-12-01, [source](https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile))
 
 ## GitHub: archiving a repository
 

@@ -12,7 +12,7 @@ tokens:
 ## Why
 
 - **The problem:** a review is a second view, and a second view can be wrong. Taken on trust, a wrong suggestion breaks code that worked; argued away, a right one is lost. The usual failure is agreeing out loud before checking anything.
-- **The reason:** this skill gives Claude a fixed way to take feedback: read all of it, restate each point, check it against the code, then fix it, one item at a time with a test each, or push back with a technical reason. An unclear item stops everything until it is clarified, because items are often related.
+- **The reason:** this skill gives Claude a fixed way to take feedback: read all of it, restate each point, check it against the code, then fix it, one item at a time with a test each, or push back with a technical reason. The skill asks Claude to stop everything on an unclear item until it is clarified, because items are often related.
 - **The cost of skipping it:** each review point is acted on as written, so a suggestion that is wrong for your codebase goes in, or a correct one is lost in an argument. The kit has no story of its own for this item.
 - **The principle:** [push back once, then do it](../PRINCIPLES.md#push-back-once-then-do-it). When a review point is wrong, Claude says so once, with the evidence, and then does what you decide.
 

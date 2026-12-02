@@ -12,7 +12,7 @@ tokens:
 ## Why
 
 - **The problem:** one branch per task leaves many branches and worktrees behind. Telling the finished ones from live work is where work gets lost: a branch whose remote is gone may still hold commits that were never pushed, and a branch that was squash-merged (folded into one commit on the main branch) looks unmerged to git.
-- **The reason:** this skill sorts branches into merged, superseded and active, with evidence for each, shows you the whole analysis, then the exact delete commands, and deletes only after your yes at both of those gates. It never touches the protected branches, and it refuses to remove a worktree with uncommitted changes unless you accept the loss.
+- **The reason:** this skill asks Claude to sort branches into merged, superseded and active, with evidence for each, show you the whole analysis, then the exact delete commands, and delete only after your yes at both of those gates. It asks that the protected branches are never touched, and that a worktree with uncommitted changes is not removed unless you accept the loss.
 - **The cost of skipping it:** the kit holds no story of a branch lost this way. Skipping it means stale branches stay, or get deleted by age or by name, which can take the only copy of work that was never pushed.
 - **The principle:** [one task, one branch, one PR, full history](../PRINCIPLES.md#one-task-one-branch-one-pr-full-history). A branch per task stays cheap only if the finished ones can be cleared without losing an unfinished one.
 
@@ -79,7 +79,7 @@ If it deletes anything before your answer, or starts when you did not type its n
 
 - **With git-guardrails, its force deletions are blocked.** Squash-merged and superseded branches need `git branch -D`, which the guard refuses. Claude shows the exact commands at its second gate; you run the `-D` lines yourself, in your own terminal.
 - **It talks to your remote.** Its first phase runs `git fetch --prune`, which contacts your server. What `--prune` removes is not in docs/facts.md as of 2026-11-02; read `git help fetch` before the first run if that matters to you.
-- **Protected means four names.** It never touches `main`, `master`, `develop` or `release/*`; a long-lived branch with another name, such as `production`, can be offered for deletion until you add it.
+- **Protected means four names.** It asks Claude never to touch `main`, `master`, `develop` or `release/*`; a long-lived branch with another name, such as `production`, can be offered for deletion until you add it.
 - **Squash merges are found through PR numbers.** It looks for `#123`-style numbers in the default branch's log; where merge messages carry none, more branches land in "needs review".
 - **Bash only, as shipped.** On Windows without Git for Windows, Claude has PowerShell, and the commands do not run as written.
 - **One yes covers the list it was given.** It asks twice, the second time with the exact commands; read that list, since your yes covers what is on it ([module 06](../modules/06-git-and-guardrails/README.md#the-mechanism)).

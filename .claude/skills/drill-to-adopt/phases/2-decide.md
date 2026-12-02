@@ -8,15 +8,14 @@ resumed here). Read an item's card, `cards/<id>.md`, right before you ask about 
 
 With an inventory, confirm what it shows in one question instead of asking each point open: list what
 you inferred (profiles, operating system, tools), then "Right? Yes (Recommended) / Some is wrong: tell
-me which". Their work is the exception, always asked open first.
+me which". Their work is the exception, always asked open, before that confirmation.
 
-1. **Their work, in their words:** "What is your work, and what should Claude help you with?", with
-   what the audit suggested as a starting point. Then the one confirmation above; they may add a
-   profile. The confirmed profiles and their own terms go into the spec.
-2. **Their data rules**, before any question or option says where anything could be stored, one
+1. **Their data rules**, before any question or option says where anything could be stored, one
    question each: what may leave the company; whether the account they use Claude with may see work
    data; whether a repository on a work machine may have a remote, and where. On each, the strictest
-   reading is the recommended option, so Not sure takes it, and the spec says so.
+   reading is the recommended option, so Not sure takes it, and the spec says so. No file they name
+   opens before these answers. One their rules keep out, or they cannot place, stays closed after: what
+   Claude reads is sent to Anthropic.
 
    Then, once, the `adoption/` folder, unless their setup is claude.ai only (settled before the first
    question). Say what it holds: what the audit found, their data rules, their spec, and which
@@ -38,9 +37,12 @@ me which". Their work is the exception, always asked open first.
    - When `git -C <setup> ls-files adoption` prints a name, the folder is already committed: hand
      over `git -C <setup> rm -r --cached adoption` as a step only they run, and say that earlier
      commits still hold it.
+2. **Their work, in their words** (`.claude/skills/drill-to-adopt/phases/work-questions.md`): "What is
+   your work, and what should Claude help you with?", with what the audit suggested as a starting point. Then the one confirmation above; they may add a
+   profile. The confirmed profiles and their own terms go into the spec.
 3. **Where they use Claude:** claude.ai, Claude Code, or both. Then their plan, as its own question.
    The operating system comes from the audit; ask only when it is missing.
-4. **What goes wrong today:** what they lose between sessions or chats. The proposed set and wave 1
+4. **What goes wrong today** (`phases/work-questions.md`): what they lose between sessions or chats. The proposed set and wave 1
    answer this problem.
 5. **What else they have** beyond what the audit saw: claude.ai Projects, saved prompts, notes or work
    in other folders. Read the files they point you to (never data files) and list what you found.
@@ -73,6 +75,10 @@ an `ml` adopter, for example) is not offered.
 the front door and memory, and the two or three items that answer the problem they named in round 1.
 Every other item starts unticked with its importance shown: "recommended" is a label, not a tick. If
 they untick `handoff`, say once what they lose (the next session starts from zero), and respect it.
+
+**General profile, no code.** When the confirmed profile is general, propose a first win that needs no
+code: the front door for one part of their life, the handoff note, and on claude.ai the Project (its
+card's light size).
 
 From `catalog/features.json`, show the menu in two levels. Never list every item at once.
 

@@ -74,8 +74,8 @@ Nothing beyond Claude Code.
 ## Check
 
 1. **Claude:** reads every skill name in the router and looks for its folder at both levels. Expected: every name is found.
-2. In a new session, asking "which skill should I use to `<a task one of your skills covers>`?" makes Claude use the router and name that skill.
-3. With the start-up hook: **you:** type `/hooks`; it lists the `SessionStart` entry and the file it comes from. In a new session, asking "what do your session-start rules say about skills?" makes Claude repeat your first rule.
+2. In a new session, asking "which skill should I use to `<a task one of your skills covers>`?" should make Claude use the router and name that skill.
+3. With the start-up hook: **you:** type `/hooks`; it lists the `SessionStart` entry and the file it comes from. In a new session, asking "what do your session-start rules say about skills?" should make Claude repeat your first rule.
 
 A name with no folder, or an answer that names another skill or none, means the item is not done: the plan row stays unticked until the router's line is fixed. With the hook, an entry missing from `/hooks`, or a new session that does not know your first rule, means the hook did not run: the row stays unticked too.
 

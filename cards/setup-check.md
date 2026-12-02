@@ -38,7 +38,7 @@ The menu marks the item **have** when a plan with ticked rows exists and your ki
 
 ## Needs
 
-- Claude Code, and the kit folder at a version whose `drill-to-adopt` has setup-check mode. An older copy is updated with `git pull` in the kit's folder, then checked with `git verify-commit HEAD` there ([START-HERE](../START-HERE.md#your-first-session), "Your first session", step 1, says what a pass shows).
+- Claude Code, and the kit folder at a version whose `drill-to-adopt` has setup-check mode. An older copy is updated with `git pull` in the kit's folder, then checked with `git verify-commit HEAD` there ([START-HERE](../START-HERE.md#check-that-your-copy-is-the-release), "Check that your copy is the release", says what a pass shows).
 - `adoption/plan.md` with ticked rows.
 - What each row's check needs: the tools in that item's Needs part, such as Node.js, git or SkillSpector. A tool missing today is itself a finding.
 

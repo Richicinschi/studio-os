@@ -12,7 +12,7 @@ tokens:
 ## Why
 
 - **The problem:** a hard bug or a slowdown invites guessing: read the code, form a theory, change something, look again. Each miss leaves a change behind, and after three misses nobody knows which change did what. Jumping to a theory before anything can show the bug is the exact failure this skill is built to prevent.
-- **The reason:** before any theory, the skill builds one command that goes red on this bug (a feedback loop), shrinks the case until every part of it matters, ranks three to five theories that each predict something testable, probes one variable at a time, writes the regression test before the fix, and removes its own debug lines at the end. "Fixed" then means the command that was red is green.
+- **The reason:** before any theory, the skill asks Claude to build one command that goes red on this bug (a feedback loop), shrink the case until every part of it matters, rank three to five theories that each predict something testable, probe one variable at a time, write the regression test before the fix, and remove the debug lines it added at the end. "Fixed" then means the command that was red is green.
 - **The cost of skipping it:** a check that cannot go red proves nothing. The studio had a run pass every one of its checks while the change it made would have deleted about 190 pages ([the green run](../examples/green-run-that-would-have-deleted.md)).
 - **The principle:** [evidence before claims](../PRINCIPLES.md#evidence-before-claims). No fix is proposed until a red command, a minimal case and a confirmed theory exist, and the report says which theory turned out right.
 

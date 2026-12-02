@@ -19,8 +19,10 @@ wave:
    totals, what they skipped and why, and what to do when the kit changes.
 5. **Write the receipt,** at the end of the adoption's first wave, and again after a later wave on
    their ask: `node tools/installed.mjs receipt <setup>` from the kit's folder prints it from
-   `adoption/installed.json`. Save it as `adoption/receipt.md`, adding one line of your own, "Messages
-   in the first sitting: about N (Claude's count)"; when an earlier `adoption/receipt.md` has that
+   `adoption/installed.json`. Save it as `adoption/receipt.md`, adding two lines of your own: "Messages
+   in the first sitting: about N (Claude's count)", and "Follow-up questions in the first sitting: N
+   (counted)", where N is what `grep -cE '^- (look|dig):' "<setup>/adoption/features.md"` prints, 0
+   without the file: a count, never an answer. And when an earlier `adoption/receipt.md` has either
    line, carry it over as it is. It names kit items, counts and a duration only, never a path, a
    name, a date or an item from outside the kit; keep it so. Show it to them, then ask once: "Would
    you send it to the kit as an adoption report? A form on GitHub takes the receipt as it is, and

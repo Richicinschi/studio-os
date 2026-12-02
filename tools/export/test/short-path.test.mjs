@@ -40,9 +40,9 @@ test('the README names the short path before its first table, and shows the prot
   const readme = read('README.md');
   const at = (s) => { const i = readme.indexOf(s); assert.ok(i >= 0, s); return i; };
   assert.ok(at(`"${PHRASE}"`) < at('| **Audit** |'));
-  assert.ok(at('| **Audit** |') < at('## Three ways in'));
-  assert.ok(at('## Three ways in') < at('## Why'));
-  assert.ok(at('## Three ways in') < at('## What the protocol can install'));
+  assert.ok(at('| **Audit** |') < at('## Ways in'));
+  assert.ok(at('## Ways in') < at('## Why'));
+  assert.ok(at('## Ways in') < at('## What the protocol can install'));
 });
 
 test('the short path\'s time and number of checks on the entry pages are the ones run 10 recorded', () => {

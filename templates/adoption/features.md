@@ -22,3 +22,7 @@ Items taken from a module you did not tick, each on its own line, in the same fo
 ## Not in this version
 
 - <title> (heavy): <why>
+
+## Follow-ups
+
+<!-- One line per look or dig, such as "- dig: their work". Topics only: never the answer, a path or a name. -->

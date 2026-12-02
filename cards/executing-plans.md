@@ -12,7 +12,7 @@ tokens:
 ## Why
 
 - **The problem:** a written plan still has to survive the session that carries it out. A long job outgrows one context, the conversation is compacted, and a session that has lost its place repeats work or skips it.
-- **The reason:** executing-plans has Claude carry out the plan itself, task by task, in the session you start it in (a fresh one is best). Each task starts from a brief cut from the plan, follows its test-first steps, and is recorded in a ledger, a progress file in a git-ignored folder, only when its tests pass. After a compaction Claude trusts the ledger and `git log` over its own memory. One fresh reviewer reads the whole branch at the end.
+- **The reason:** executing-plans asks Claude to carry out the plan itself, task by task, in the session you start it in (a fresh one is best). Each task is to start from a brief cut from the plan, follow its test-first steps, and be recorded in a ledger, a progress file in a git-ignored folder, only when its tests pass. After a compaction the skill asks Claude to trust the ledger and `git log` over its own memory. It asks for one fresh reviewer to read the whole branch at the end.
 - **The cost of skipping it:** the kit holds no story of its own for this. The skill's authors name the failure it prevents: after a compaction, a session that lost its place re-implements tasks whose commits already exist.
 - **The principle:** [written state over chat history](../PRINCIPLES.md#written-state-over-chat-history). The ledger, not the conversation, says which tasks are done.
 
@@ -89,7 +89,7 @@ If either check fails, the item is not done: the plan row stays unticked. An err
 
 ## Watch out
 
-- **It does not stop to check in.** It runs every task without asking "should I continue?". Four things stop it: an irreversible or destructive act, a security-sensitive one, a side effect outside the worktree such as a merge, a push to a shared branch or a publish, and a plan so broken that every way forward is a guess. Everything else it decides, records as a `Ruling:` line, and lists for you at the end under "Rulings I made". Read that list.
+- **It asks Claude not to stop to check in.** It asks Claude to run every task without asking "should I continue?". It names four things that stop the run: an irreversible or destructive act, a security-sensitive one, a side effect outside the worktree such as a merge, a push to a shared branch or a publish, and a plan so broken that every way forward is a guess. It asks Claude to decide everything else, record each decision as a `Ruling:` line, and list them for you at the end under "Rulings I made". Read that list.
 - **Not on your main branch.** It works in an isolated worktree and does not start on `main` or `master` without your explicit yes.
 - **Windows needs Git Bash** for the scripts. Claude Code uses it for its shell tool when Git for Windows is installed, and PowerShell otherwise (docs/facts.md).
 - **The workspace is git-ignored,** ledger included, so a command that deletes ignored files deletes it too. `git clean -fdx` is meant to be one (its `-x`); what each `git clean` flag removes is not in docs/facts.md as of 2026-11-02, so read `git clean -h` before you run one. Recover the state from `git log`.

@@ -78,8 +78,8 @@
     "score": 0,
     "recommendation": "SAFE",
     "version": "v2.13.6",
-    "date": "2026-11-26",
-    "itemHash": "70443b803876bbf9",
+    "date": "2026-12-02",
+    "itemHash": "7597a074ff4d16c6",
     "findings": []
   },
   "git-cleanup": {
@@ -94,8 +94,8 @@
     "score": 100,
     "recommendation": "DO_NOT_INSTALL",
     "version": "v2.13.6",
-    "date": "2026-11-28",
-    "itemHash": "aa442803e525f03b",
+    "date": "2026-12-02",
+    "itemHash": "6894042d37a25513",
     "findings": [
       {
         "rule": "AE1",
@@ -112,61 +112,61 @@
       {
         "rule": "TM1",
         "file": "SKILL.md",
-        "line": 137,
+        "line": 152,
         "severity": "HIGH"
       },
       {
         "rule": "AS1",
         "file": "SKILL.md",
-        "line": 146,
+        "line": 164,
         "severity": "HIGH"
       },
       {
         "rule": "AE1",
         "file": "SKILL.md",
-        "line": 165,
+        "line": 183,
         "severity": "HIGH"
       },
       {
         "rule": "AE1",
         "file": "SKILL.md",
-        "line": 165,
+        "line": 183,
         "severity": "HIGH"
       },
       {
         "rule": "AE1",
         "file": "SKILL.md",
-        "line": 166,
+        "line": 184,
         "severity": "HIGH"
       },
       {
         "rule": "AS1",
         "file": "SKILL.md",
-        "line": 191,
+        "line": 209,
         "severity": "HIGH"
       },
       {
         "rule": "AE1",
         "file": "SKILL.md",
-        "line": 207,
+        "line": 225,
         "severity": "HIGH"
       },
       {
         "rule": "AE1",
         "file": "SKILL.md",
-        "line": 208,
+        "line": 226,
         "severity": "HIGH"
       },
       {
         "rule": "TM1",
         "file": "SKILL.md",
-        "line": 217,
+        "line": 235,
         "severity": "HIGH"
       },
       {
         "rule": "TM1",
         "file": "SKILL.md",
-        "line": 223,
+        "line": 241,
         "severity": "HIGH"
       },
       {
@@ -238,7 +238,7 @@
       {
         "rule": "TM1",
         "file": "scripts/cases.json",
-        "line": 198,
+        "line": 215,
         "severity": "HIGH"
       }
     ]
@@ -332,8 +332,8 @@
     "score": 0,
     "recommendation": "SAFE",
     "version": "v2.13.6",
-    "date": "2026-11-26",
-    "itemHash": "91969f5ffb77a475",
+    "date": "2026-12-01",
+    "itemHash": "3722eccf26a90034",
     "findings": []
   },
   "setup-workspace": {

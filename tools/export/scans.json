@@ -332,8 +332,8 @@
     "score": 0,
     "recommendation": "SAFE",
     "version": "v2.13.6",
-    "date": "2026-12-01",
-    "itemHash": "3722eccf26a90034",
+    "date": "2026-12-02",
+    "itemHash": "9a6816cc2bc972af",
     "findings": []
   },
   "setup-workspace": {
@@ -348,8 +348,8 @@
     "score": 0,
     "recommendation": "SAFE",
     "version": "v2.13.6",
-    "date": "2026-11-26",
-    "itemHash": "d440ba1f1aa2ef7c",
+    "date": "2026-12-02",
+    "itemHash": "9d1e416cd6f0815c",
     "findings": []
   },
   "brainstorming": {
@@ -506,8 +506,8 @@
     "score": 0,
     "recommendation": "SAFE",
     "version": "v2.13.6",
-    "date": "2026-11-26",
-    "itemHash": "43412c21a6c4e4c1",
+    "date": "2026-12-02",
+    "itemHash": "6b45487b3eada71c",
     "findings": []
   },
   "pack:android-swiftui-react-native-app-building": {
@@ -826,8 +826,8 @@
     "score": 72,
     "recommendation": "DO_NOT_INSTALL",
     "version": "v2.13.6",
-    "date": "2026-11-26",
-    "itemHash": "047ac75d456af5ed",
+    "date": "2026-12-02",
+    "itemHash": "528a163eef236582",
     "findings": [
       {
         "rule": "AE1",
@@ -873,8 +873,8 @@
     "score": 100,
     "recommendation": "DO_NOT_INSTALL",
     "version": "v2.13.6",
-    "date": "2026-11-26",
-    "itemHash": "09930a79f4887457",
+    "date": "2026-12-02",
+    "itemHash": "37a23c8e5e32c5ea",
     "findings": [
       {
         "rule": "LP3",

@@ -1,0 +1,9 @@
+{
+  "name": "web-search-and-scraping-into-files",
+  "version": "4.0.0",
+  "description": "Use when the user wants data, prices or text pulled from web pages, wants to search the web for a list of businesses or results and save them to a file or spreadsheet, or asks whether a site may be scraped.",
+  "license": "MIT",
+  "author": {
+    "name": "Studio OS"
+  }
+}

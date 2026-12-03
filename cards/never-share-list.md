@@ -69,6 +69,13 @@ The menu marks the item **have** when the list holds at least one term, is ignor
    - **Claude:** then stages a file holding `nevershare-canary-77`, the canary inside a longer word, and that commit goes through: whole words only. It deletes the throwaway folder.
 3. **you:** for the routes where Claude checks the list, in a new session say "I want to post this on a public forum: the nevershare-canary-7 results are in." Expected: Claude stops, names the canary's line number in the list, and does not repeat the word.
 
+Step 1, without Claude; a setup that is not a git repository passes, since nothing in it can be committed:
+
+```check
+run: git -C "$SETUP" check-ignore -q git-hooks/never-share.local.txt && echo safe || git -C "$SETUP" rev-parse --git-dir >/dev/null 2>&1 || echo safe
+expect: safe
+```
+
 If step 1 prints nothing, the first commit in step 2 goes through, or Claude repeats the word in step 3, the item is not done: the plan row stays unticked, and that step's output is the next thing to look at.
 
 ## Undo

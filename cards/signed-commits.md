@@ -90,6 +90,13 @@ The menu marks the item **have** when `commit.gpgsign` is `true` and a signing k
    Then it deletes the throwaway folder.
 2. **you:** after your next push to your own server, the commit shows as **Verified** there.
 
+The setting step 1 relies on, without Claude:
+
+```check
+run: git -C "$SETUP" config --type=bool --get commit.gpgsign
+expect: true
+```
+
 If step 1 prints `No signature` or an error, the item is not done: the plan row stays unticked, and the message is the next thing to look at.
 
 ## Undo

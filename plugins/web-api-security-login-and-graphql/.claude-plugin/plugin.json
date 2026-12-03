@@ -1,0 +1,9 @@
+{
+  "name": "web-api-security-login-and-graphql",
+  "version": "4.0.0",
+  "description": "Use when the user designs or reviews a web API or OpenAPI file, checks a server's headers and security, adds sign-in, roles or password resets, or builds or fixes a GraphQL API.",
+  "license": "MIT",
+  "author": {
+    "name": "Studio OS"
+  }
+}

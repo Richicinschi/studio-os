@@ -1,0 +1,9 @@
+{
+  "name": "games-design-prototype-playtest-assets",
+  "version": "4.0.0",
+  "description": "Use when the user is making a game in any engine: designing the idea, building a first playable, testing it by playing, making art, laying out screens, balancing numbers, porting their own game, or setting up a game folder.",
+  "license": "MIT",
+  "author": {
+    "name": "Studio OS"
+  }
+}

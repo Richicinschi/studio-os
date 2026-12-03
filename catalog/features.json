@@ -1,6 +1,6 @@
 {
   "kit": "studio-os",
-  "version": "3.7.0",
+  "version": "4.0.0",
   "heavyTokens": 1000,
   "modules": [
     {
@@ -33,7 +33,7 @@
           "onDemandTokens": 1595,
           "heavy": false,
           "card": "cards/handoff.md",
-          "hash": "856f20025674cc11"
+          "hash": "f4fbc0ebd4ab4e67"
         },
         {
           "id": "memory-index",
@@ -49,7 +49,7 @@
           "files": [
             "templates/memory/MEMORY.md"
           ],
-          "hash": "bb53c582179e1c25"
+          "hash": "4befdb37dea7b9c0"
         },
         {
           "id": "session-end-check",
@@ -169,7 +169,7 @@
           "onDemandTokens": 3517,
           "heavy": false,
           "card": "cards/brainstorming.md",
-          "hash": "087ddc8be29ec045"
+          "hash": "812b427b40bacc48"
         },
         {
           "id": "setup-check",
@@ -197,7 +197,7 @@
           "onDemandTokens": 2528,
           "heavy": false,
           "card": "cards/writing-plans.md",
-          "hash": "6670a51b9a4851c8"
+          "hash": "55a7a08909667144"
         },
         {
           "id": "coding-guidelines",
@@ -230,7 +230,7 @@
           "onDemandTokens": 1749,
           "heavy": false,
           "card": "cards/drill-to-plan.md",
-          "hash": "7de1b2689dfa3fb9"
+          "hash": "76e949ff5fbe960b"
         },
         {
           "id": "executing-plans",
@@ -242,7 +242,7 @@
           "onDemandTokens": 4127,
           "heavy": false,
           "card": "cards/executing-plans.md",
-          "hash": "bcf872f7be797fc6"
+          "hash": "96df581cb684d047"
         },
         {
           "id": "verification-before-completion",
@@ -259,7 +259,7 @@
           "onDemandTokens": 1087,
           "heavy": false,
           "card": "cards/verification-before-completion.md",
-          "hash": "348a37d5004ad971"
+          "hash": "b3bcbdec80b32903"
         },
         {
           "id": "verify-before-push",
@@ -298,7 +298,7 @@
           "onDemandTokens": 1463,
           "heavy": false,
           "card": "cards/dispatching-parallel-agents.md",
-          "hash": "24c0e549c7160561"
+          "hash": "8ae77d65713aa4b8"
         },
         {
           "id": "improve",
@@ -310,7 +310,7 @@
           "onDemandTokens": 3173,
           "heavy": false,
           "card": "cards/improve.md",
-          "hash": "1cc42de485a355db"
+          "hash": "eb09d81c18e8e577"
         },
         {
           "id": "long-jobs-in-containers",
@@ -341,7 +341,7 @@
           "onDemandTokens": 4155,
           "heavy": false,
           "card": "cards/subagent-driven-development.md",
-          "hash": "1bbafc582e2a8c76"
+          "hash": "b813da5cc7cf290d"
         }
       ]
     },
@@ -360,7 +360,7 @@
           "onDemandTokens": null,
           "heavy": false,
           "card": "cards/skillspector.md",
-          "hash": "fa15d6c053a3e899"
+          "hash": "74426d59634d425c"
         },
         {
           "id": "writing-great-skills",
@@ -372,7 +372,7 @@
           "onDemandTokens": 2045,
           "heavy": false,
           "card": "cards/writing-great-skills.md",
-          "hash": "69b682804e7f5b54"
+          "hash": "78e4853d45fe6c81"
         },
         {
           "id": "using-agent-skills",
@@ -384,7 +384,7 @@
           "onDemandTokens": 994,
           "heavy": false,
           "card": "cards/using-agent-skills.md",
-          "hash": "4a55ec585743b6e2"
+          "hash": "599f1fcb30f88d09"
         }
       ]
     },
@@ -402,7 +402,7 @@
           "onDemandTokens": 3610,
           "heavy": false,
           "card": "cards/git-guardrails.md",
-          "hash": "668a2b765214149a"
+          "hash": "df24006b4d94bdc5"
         },
         {
           "id": "git-hooks",
@@ -418,7 +418,7 @@
           "files": [
             "templates/git-hooks"
           ],
-          "hash": "a2f7afacff91e6a1"
+          "hash": "d99c3ef028f3d453"
         },
         {
           "id": "sensitive-file-deny-rules",
@@ -472,7 +472,7 @@
           "onDemandTokens": 2316,
           "heavy": false,
           "card": "cards/finishing-a-development-branch.md",
-          "hash": "715d9b696db93343"
+          "hash": "9c350cbe54f2700a"
         },
         {
           "id": "git-cleanup",
@@ -489,7 +489,7 @@
           "onDemandTokens": 2575,
           "heavy": false,
           "card": "cards/git-cleanup.md",
-          "hash": "b244e60de015d89e"
+          "hash": "4b744d0316d87ca2"
         },
         {
           "id": "git-identity-per-folder",
@@ -573,7 +573,7 @@
           "files": [
             "templates/git-hooks/check-staged.mjs"
           ],
-          "hash": "ad86ca919f45a1da"
+          "hash": "482c1e17f4744533"
         },
         {
           "id": "rules-audit",
@@ -615,7 +615,7 @@
           "files": [
             "cards/signed-commits.md"
           ],
-          "hash": "57f30b917fa6addc"
+          "hash": "e391378464dcac7e"
         },
         {
           "id": "using-git-worktrees",
@@ -632,7 +632,7 @@
           "onDemandTokens": 1670,
           "heavy": false,
           "card": "cards/using-git-worktrees.md",
-          "hash": "8c13e058b7557c52"
+          "hash": "1fdacb42e102f17b"
         },
         {
           "id": "worktrees",
@@ -741,7 +741,7 @@
           "onDemandTokens": 317,
           "heavy": false,
           "card": "cards/bob-builder.md",
-          "hash": "ed2a06a9ccaa1610"
+          "hash": "7c3708180b0785bb"
         },
         {
           "id": "linus-reviewer",
@@ -758,7 +758,7 @@
           "onDemandTokens": 354,
           "heavy": false,
           "card": "cards/linus-reviewer.md",
-          "hash": "c0b732cd7b95ad12"
+          "hash": "cd6bfed786e1b95a"
         },
         {
           "id": "receiving-code-review",
@@ -775,7 +775,7 @@
           "onDemandTokens": 1533,
           "heavy": false,
           "card": "cards/receiving-code-review.md",
-          "hash": "bc13525bbc246f17"
+          "hash": "92c0fe42ccb6025c"
         },
         {
           "id": "requesting-code-review",
@@ -792,7 +792,7 @@
           "onDemandTokens": 913,
           "heavy": false,
           "card": "cards/requesting-code-review.md",
-          "hash": "cbe96efb18738fce"
+          "hash": "395e7548290c89a9"
         },
         {
           "id": "sherlock-researcher",
@@ -804,7 +804,7 @@
           "onDemandTokens": 320,
           "heavy": false,
           "card": "cards/sherlock-researcher.md",
-          "hash": "7640aa89f17df78f"
+          "hash": "28d8e25e6a381ee8"
         }
       ]
     },
@@ -826,7 +826,7 @@
           "onDemandTokens": 1035,
           "heavy": false,
           "card": "cards/claim-auditor.md",
-          "hash": "fa3c743406466e7d"
+          "hash": "8520bdd815901709"
         },
         {
           "id": "diagnosing-bugs",
@@ -843,7 +843,7 @@
           "onDemandTokens": 2563,
           "heavy": false,
           "card": "cards/diagnosing-bugs.md",
-          "hash": "09517107696d1348"
+          "hash": "e9f9dbcc97f59621"
         },
         {
           "id": "drawio-diagrams",
@@ -855,7 +855,7 @@
           "onDemandTokens": 2263,
           "heavy": false,
           "card": "cards/drawio-diagrams.md",
-          "hash": "6955e71c0c45fc0b"
+          "hash": "a3f50152399c6b02"
         },
         {
           "id": "tdd",
@@ -872,7 +872,7 @@
           "onDemandTokens": 1969,
           "heavy": false,
           "card": "cards/tdd.md",
-          "hash": "a441b92d80888b2d"
+          "hash": "538d7d801e4aff92"
         }
       ]
     },
@@ -1061,7 +1061,7 @@
       "alwaysOnTokens": 49,
       "indexTokens": 171,
       "card": "cards/pack-advisor-council-for-big-decisions.md",
-      "hash": "c734d574708bbf1d"
+      "hash": "8511eb975ab9bcaf"
     },
     {
       "id": "android-swiftui-react-native-app-building",
@@ -1077,7 +1077,7 @@
       "alwaysOnTokens": 57,
       "indexTokens": 330,
       "card": "cards/pack-android-swiftui-react-native-app-building.md",
-      "hash": "a3026f9f36287bdf"
+      "hash": "46c7b4d2b6a9760e"
     },
     {
       "id": "app-legal-privacy-terms-store-review",
@@ -1105,7 +1105,7 @@
       "alwaysOnTokens": 53,
       "indexTokens": 1171,
       "card": "cards/pack-app-legal-privacy-terms-store-review.md",
-      "hash": "ccf0b55907d36b00"
+      "hash": "f0c7b5bd3ff884a4"
     },
     {
       "id": "audio-video-media",
@@ -1133,7 +1133,7 @@
       "alwaysOnTokens": 69,
       "indexTokens": 1119,
       "card": "cards/pack-audio-video-media.md",
-      "hash": "07f3bf8e7a35ce60"
+      "hash": "d9f9db25d5854c5e"
     },
     {
       "id": "dependency-supply-chain-risk-checks",
@@ -1147,7 +1147,7 @@
       "alwaysOnTokens": 43,
       "indexTokens": 170,
       "card": "cards/pack-dependency-supply-chain-risk-checks.md",
-      "hash": "360df815b23442f7"
+      "hash": "97cc15bb24ab3368"
     },
     {
       "id": "design-ui-logos-slides-posters",
@@ -1181,7 +1181,7 @@
       "alwaysOnTokens": 97,
       "indexTokens": 1384,
       "card": "cards/pack-design-ui-logos-slides-posters.md",
-      "hash": "166610446e06407e"
+      "hash": "86109e968310712f"
     },
     {
       "id": "django-flask-laravel-shops-and-chat",
@@ -1197,7 +1197,7 @@
       "alwaysOnTokens": 45,
       "indexTokens": 274,
       "card": "cards/pack-django-flask-laravel-shops-and-chat.md",
-      "hash": "6abc57aeac0756b2"
+      "hash": "b6f16e77f90468b6"
     },
     {
       "id": "engineering-testing-performance-code-design",
@@ -1213,7 +1213,7 @@
       "alwaysOnTokens": 34,
       "indexTokens": 305,
       "card": "cards/pack-engineering-testing-performance-code-design.md",
-      "hash": "b9aa8cc4b9ae1b8a"
+      "hash": "cca841a869a67355"
     },
     {
       "id": "games-design-prototype-playtest-assets",
@@ -1234,7 +1234,7 @@
       "alwaysOnTokens": 56,
       "indexTokens": 658,
       "card": "cards/pack-games-design-prototype-playtest-assets.md",
-      "hash": "efc62acb33c62da3"
+      "hash": "d907114510b320dc"
     },
     {
       "id": "godot-camera-shaders-particles-export",
@@ -1257,7 +1257,7 @@
       "alwaysOnTokens": 58,
       "indexTokens": 854,
       "card": "cards/pack-godot-camera-shaders-particles-export.md",
-      "hash": "0f4333c171f3ddf7"
+      "hash": "b38c6bd2a6e750c8"
     },
     {
       "id": "learning-lessons-explanations-practice",
@@ -1271,7 +1271,7 @@
       "alwaysOnTokens": 30,
       "indexTokens": 132,
       "card": "cards/pack-learning-lessons-explanations-practice.md",
-      "hash": "d73e7fc93bccf7d8"
+      "hash": "91b5ace772809118"
     },
     {
       "id": "marketing-copy-emails-seo-signups",
@@ -1300,7 +1300,7 @@
       "alwaysOnTokens": 57,
       "indexTokens": 1074,
       "card": "cards/pack-marketing-copy-emails-seo-signups.md",
-      "hash": "15440c53b85ab264"
+      "hash": "e00fe7bec061b71c"
     },
     {
       "id": "marketing-plans-offers-pricing-launches",
@@ -1329,7 +1329,7 @@
       "alwaysOnTokens": 50,
       "indexTokens": 1011,
       "card": "cards/pack-marketing-plans-offers-pricing-launches.md",
-      "hash": "f56675f295ac0cd9"
+      "hash": "e34d41dae509cb75"
     },
     {
       "id": "mobile-apps-flutter-firebase",
@@ -1360,7 +1360,7 @@
       "alwaysOnTokens": 49,
       "indexTokens": 1253,
       "card": "cards/pack-mobile-apps-flutter-firebase.md",
-      "hash": "c474b071e18821c7"
+      "hash": "44e07fe5d6338f95"
     },
     {
       "id": "phone-app-testing-release-and-agents",
@@ -1381,7 +1381,7 @@
       "alwaysOnTokens": 57,
       "indexTokens": 650,
       "card": "cards/pack-phone-app-testing-release-and-agents.md",
-      "hash": "e67d5d30da114e3e"
+      "hash": "8ebe23b291af20a2"
     },
     {
       "id": "python-backend-fastapi-docker-agents",
@@ -1398,7 +1398,7 @@
       "alwaysOnTokens": 36,
       "indexTokens": 398,
       "card": "cards/pack-python-backend-fastapi-docker-agents.md",
-      "hash": "33ada5fa209d5cbe"
+      "hash": "5a278d241907a413"
     },
     {
       "id": "stock-research-backtests-trading-safety",
@@ -1421,7 +1421,7 @@
       "alwaysOnTokens": 58,
       "indexTokens": 780,
       "card": "cards/pack-stock-research-backtests-trading-safety.md",
-      "hash": "191b8578b507a5cf"
+      "hash": "bd405ebb07348d3b"
     },
     {
       "id": "unity-editor-scripts-prefabs-builds",
@@ -1440,7 +1440,7 @@
       "alwaysOnTokens": 48,
       "indexTokens": 497,
       "card": "cards/pack-unity-editor-scripts-prefabs-builds.md",
-      "hash": "697d169e0c60761a"
+      "hash": "66f74348f843745a"
     },
     {
       "id": "web-api-security-login-and-graphql",
@@ -1457,7 +1457,7 @@
       "alwaysOnTokens": 45,
       "indexTokens": 310,
       "card": "cards/pack-web-api-security-login-and-graphql.md",
-      "hash": "058e98d60da8a954"
+      "hash": "4820382c4872942d"
     },
     {
       "id": "web-astro-cloudflare-gsap-performance",
@@ -1480,7 +1480,7 @@
       "alwaysOnTokens": 59,
       "indexTokens": 735,
       "card": "cards/pack-web-astro-cloudflare-gsap-performance.md",
-      "hash": "394358f38ce28a7a"
+      "hash": "5eae48419b500055"
     },
     {
       "id": "web-search-and-scraping-into-files",
@@ -1494,7 +1494,7 @@
       "alwaysOnTokens": 52,
       "indexTokens": 196,
       "card": "cards/pack-web-search-and-scraping-into-files.md",
-      "hash": "c17216fe1f56671e"
+      "hash": "8aafcb01bf9465c0"
     }
   ],
   "later": [

@@ -70,6 +70,14 @@ The menu marks the item **have** when a skill of this name exists at either leve
 2. **you:** in a new session, inside a repository with one small finished commit, say "request a code review of my last commit". Expected: Claude works out the first and last commit of the range, starts the reviewer subagent with the filled-in brief, and returns strengths, issues by Critical, Important and Minor with file and line, and "Ready to merge?" answered Yes, No or With fixes.
 3. **you:** afterwards, the repository is as it was: same branch, nothing changed in the working tree.
 
+For ADOPT and ADAPT, `tools/check-setup.mjs` counts the installed copy's `name:` and `description:` lines:
+
+```check
+when: ADOPT ADAPT
+run: grep -cE '^(name: requesting-code-review[[:space:]]*|description: .+)$' "$(installed requesting-code-review/SKILL.md)"
+expect: 2
+```
+
 If Claude reviews the diff in the main thread, or reports that the reviewer it names does not exist, the item is not done: the plan row stays unticked, and the reviewer name in step 3 of "How to ask" is the first thing to look at.
 
 ## Undo

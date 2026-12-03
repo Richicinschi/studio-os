@@ -79,6 +79,14 @@ Nothing beyond Claude Code.
 
 A name with no folder, or an answer that names another skill or none, means the item is not done: the plan row stays unticked until the router's line is fixed. With the hook, an entry missing from `/hooks`, or a new session that does not know your first rule, means the hook did not run: the row stays unticked too.
 
+For ADOPT and ADAPT, `tools/check-setup.mjs` counts the installed copy's `name:` and `description:` lines:
+
+```check
+when: ADOPT ADAPT
+run: grep -cE '^(name: using-agent-skills[[:space:]]*|description: .+)$' "$(installed using-agent-skills/SKILL.md)"
+expect: 2
+```
+
 ## Undo
 
 - **Claude:** deletes the router's folder; for FOLD, it removes the lines it added. The skills it routes to are untouched. It marks the row in `adoption/decisions.md` as undone.

@@ -1,0 +1,9 @@
+{
+  "name": "web-astro-cloudflare-gsap-performance",
+  "version": "4.0.0",
+  "description": "Use for websites and Cloudflare Workers: Astro pages, deploying or reviewing a Worker (wrangler), GSAP animation (tweens, easing, scroll, timelines), site structure, structured data, speed, local business sites. Open before starting.",
+  "license": "MIT",
+  "author": {
+    "name": "Studio OS"
+  }
+}

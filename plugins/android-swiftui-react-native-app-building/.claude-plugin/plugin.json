@@ -1,0 +1,9 @@
+{
+  "name": "android-swiftui-react-native-app-building",
+  "version": "4.0.0",
+  "description": "Use when the user builds, reviews or looks over an Android app with Compose, an iPhone app or SwiftUI screen (including whether Apple will accept it), or a React Native or Expo app, or fixes a Play Store or App Store rejection.",
+  "license": "MIT",
+  "author": {
+    "name": "Studio OS"
+  }
+}

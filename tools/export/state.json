@@ -1,54 +1,54 @@
 {
-  "version": "3.7.0",
-  "date": "2026-12-02",
-  "hubCommit": "7f876fed0aceeec2665d1514b6bab8d2203b9be8",
+  "version": "4.0.0",
+  "date": "2026-12-03",
+  "hubCommit": "b0cbbc15538cf1b6206eba0b176b1ec6d4c8fd09",
   "hashes": "verdict+findings+cards",
   "items": {
-    "agent:bob-builder": "eb31c6a6950e4e2d",
-    "skill:brainstorming": "1ea84153fe582f5e",
-    "skill:claim-auditor": "17e2e38fd801d043",
-    "skill:diagnosing-bugs": "42a8b3adc4256b2b",
-    "skill:dispatching-parallel-agents": "13b6de8dc7a22ad0",
-    "skill:drawio-diagrams": "863ec7fb305c428f",
-    "skill:drill-to-plan": "8049978fe3dd8571",
-    "skill:executing-plans": "1925592d5f09e275",
-    "skill:finishing-a-development-branch": "40e9f93acc6e3d1c",
-    "skill:git-cleanup": "eb602c8eaf9745b9",
-    "skill:git-guardrails": "57134022bacd7863",
-    "skill:handoff": "31e88899c0d56b72",
-    "skill:improve": "409628eafbc1cf3c",
-    "agent:linus-reviewer": "f8f683f9b670710d",
-    "skill:receiving-code-review": "3876c80dfa3d6d84",
-    "skill:requesting-code-review": "b4cfd3f42c9134aa",
-    "agent:sherlock-researcher": "fb0f37839d33a155",
-    "skill:subagent-driven-development": "c2ab47cc63ebd26e",
-    "skill:tdd": "9721992f95e5bda8",
-    "skill:using-agent-skills": "38160eb1225d5a96",
-    "skill:using-git-worktrees": "5857f0546b63148d",
-    "skill:verification-before-completion": "7ffe100f30547aa8",
-    "skill:writing-great-skills": "58d2aad6f1fe5f7d",
-    "skill:writing-plans": "fdc61fdbc0410d74",
-    "pack:advisor-council-for-big-decisions": "6ae2e0f0561a9f97",
-    "pack:android-swiftui-react-native-app-building": "63a362244cd2ed19",
-    "pack:app-legal-privacy-terms-store-review": "1fc2074ec89c9b5b",
-    "pack:audio-video-media": "ef24c1ecbebf10d1",
-    "pack:dependency-supply-chain-risk-checks": "0c813ff841b9d453",
-    "pack:design-ui-logos-slides-posters": "ffbc5e6568b662f0",
-    "pack:django-flask-laravel-shops-and-chat": "57e344e116b25fcf",
-    "pack:engineering-testing-performance-code-design": "e86a2728cb8eecb4",
-    "pack:games-design-prototype-playtest-assets": "a13eec03b1f3a044",
-    "pack:godot-camera-shaders-particles-export": "ee9bf6d36b6669ec",
-    "pack:learning-lessons-explanations-practice": "09fd17df9460c9ac",
-    "pack:marketing-copy-emails-seo-signups": "ae8723291b7cacef",
-    "pack:marketing-plans-offers-pricing-launches": "34de5457aaac8c50",
-    "pack:mobile-apps-flutter-firebase": "e304c56c0008e5b3",
-    "pack:phone-app-testing-release-and-agents": "f98493caf4655804",
-    "pack:python-backend-fastapi-docker-agents": "ae8b223b7f2d5006",
-    "pack:stock-research-backtests-trading-safety": "b0bd2a50e9de16c2",
-    "pack:unity-editor-scripts-prefabs-builds": "4210b2556251cd02",
-    "pack:web-api-security-login-and-graphql": "7221724fcc877264",
-    "pack:web-astro-cloudflare-gsap-performance": "10aacab2ecbd7229",
-    "pack:web-search-and-scraping-into-files": "6a94b6b038e3d23f",
+    "agent:bob-builder": "59c5b2656ea4dea2",
+    "skill:brainstorming": "cea51329db457c9f",
+    "skill:claim-auditor": "16181ff6af2e95b0",
+    "skill:diagnosing-bugs": "bd31c9f991a9f1d5",
+    "skill:dispatching-parallel-agents": "2bf571d90396b315",
+    "skill:drawio-diagrams": "20f535d4136984db",
+    "skill:drill-to-plan": "8ebc23da9e9a32d9",
+    "skill:executing-plans": "ee1dff6d5ae719f0",
+    "skill:finishing-a-development-branch": "d478b967922ea3df",
+    "skill:git-cleanup": "b0e1d3d6c453d26d",
+    "skill:git-guardrails": "1ce9ae9889db637a",
+    "skill:handoff": "f842b2671a9cb24f",
+    "skill:improve": "86f53ab803ce26bd",
+    "agent:linus-reviewer": "993bc9e5844ad1ce",
+    "skill:receiving-code-review": "fcb82abee55cbe87",
+    "skill:requesting-code-review": "4e1cef9f398bcac4",
+    "agent:sherlock-researcher": "0cb7ee6c0ab6c269",
+    "skill:subagent-driven-development": "bcc4d1813b4ea92e",
+    "skill:tdd": "ba5df23ba03e59ad",
+    "skill:using-agent-skills": "5f958816d4370814",
+    "skill:using-git-worktrees": "0daf1ffca56c8337",
+    "skill:verification-before-completion": "0fcf6361f2432bb5",
+    "skill:writing-great-skills": "5f7ad8ee94eeedeb",
+    "skill:writing-plans": "0546810d82a4c8d9",
+    "pack:advisor-council-for-big-decisions": "4f30976e42222021",
+    "pack:android-swiftui-react-native-app-building": "48bd1b1ab332fb3c",
+    "pack:app-legal-privacy-terms-store-review": "ebca1414045a9ca6",
+    "pack:audio-video-media": "d82eb239f9d567ec",
+    "pack:dependency-supply-chain-risk-checks": "3b4565cdcecba813",
+    "pack:design-ui-logos-slides-posters": "f333575821dcf2dc",
+    "pack:django-flask-laravel-shops-and-chat": "95a4d90d870c2622",
+    "pack:engineering-testing-performance-code-design": "f5a3f6ce92dafe13",
+    "pack:games-design-prototype-playtest-assets": "cc5c4446dd04558e",
+    "pack:godot-camera-shaders-particles-export": "9850381c7200ec9f",
+    "pack:learning-lessons-explanations-practice": "9acd581d31d1abb6",
+    "pack:marketing-copy-emails-seo-signups": "b28cacd2e4e32460",
+    "pack:marketing-plans-offers-pricing-launches": "bb1b79b81e3d7584",
+    "pack:mobile-apps-flutter-firebase": "4781c8bb370394d3",
+    "pack:phone-app-testing-release-and-agents": "476d67501fb511d2",
+    "pack:python-backend-fastapi-docker-agents": "707f59cf9e83941e",
+    "pack:stock-research-backtests-trading-safety": "16596503df66d8f9",
+    "pack:unity-editor-scripts-prefabs-builds": "ffe6cdf4e805a4a8",
+    "pack:web-api-security-login-and-graphql": "c890f96378e00840",
+    "pack:web-astro-cloudflare-gsap-performance": "bdfae073780a19fc",
+    "pack:web-search-and-scraping-into-files": "c16537a84792c646",
     "practice:baseline-before-claim": "a6ed48407328aa8e",
     "practice:claude-ai-project": "650e39062bed9862",
     "practice:coding-guidelines": "7f6238931fe3ae37",
@@ -56,7 +56,7 @@
     "practice:context-habits": "8f49c6068aea0d2c",
     "practice:decision-log": "9e2137be9d63fc02",
     "practice:front-door": "025ff3f2c3201883",
-    "practice:git-hooks": "a2f7afacff91e6a1",
+    "practice:git-hooks": "d99c3ef028f3d453",
     "practice:git-identity-per-folder": "5e7a12941cc156a8",
     "practice:grant-ledger": "fe1966a38b57ed82",
     "practice:identity-relationship": "f46e498be222aa40",
@@ -65,10 +65,10 @@
     "practice:identity-user": "86645a8667648139",
     "practice:long-jobs-in-containers": "2787fc094e7310ed",
     "practice:mcp-least-access": "a4b8bb7f793e2009",
-    "practice:memory-index": "bb53c582179e1c25",
+    "practice:memory-index": "4befdb37dea7b9c0",
     "practice:merge-commit-only": "9c4de3f2bc02166e",
     "practice:negative-results": "9ad5bbf18d421b45",
-    "practice:never-share-list": "ad86ca919f45a1da",
+    "practice:never-share-list": "482c1e17f4744533",
     "practice:project-registry": "0a7377b00da26dcd",
     "practice:real-data-seed": "5a7b4f89a2c88f08",
     "practice:rules-audit": "0dc01fb01790ede7",
@@ -78,11 +78,97 @@
     "practice:session-end-check": "6214ae41e2428561",
     "practice:session-start-status": "65b1fa9cd4c51112",
     "practice:setup-check": "1eacbc4bb928ab94",
-    "practice:signed-commits": "57f30b917fa6addc",
-    "external:skillspector": "fa15d6c053a3e899",
+    "practice:signed-commits": "e391378464dcac7e",
+    "external:skillspector": "74426d59634d425c",
     "practice:success-criteria-first": "7e25975538d2e704",
     "practice:vault": "24604b62acadbc1a",
     "practice:verify-before-push": "69a5d5050bf57247",
     "practice:worktrees": "4eef49520f638de5"
+  },
+  "plugins": {
+    "advisor-council-for-big-decisions": {
+      "version": "4.0.0",
+      "hash": "075478c1db686aca"
+    },
+    "android-swiftui-react-native-app-building": {
+      "version": "4.0.0",
+      "hash": "c34ec1c21f9026eb"
+    },
+    "app-legal-privacy-terms-store-review": {
+      "version": "4.0.0",
+      "hash": "a45456685fb1b1eb"
+    },
+    "audio-video-media": {
+      "version": "4.0.0",
+      "hash": "4aa66aa37e685124"
+    },
+    "dependency-supply-chain-risk-checks": {
+      "version": "4.0.0",
+      "hash": "54d98624d3a9a513"
+    },
+    "design-ui-logos-slides-posters": {
+      "version": "4.0.0",
+      "hash": "2bf65dcb6b1fd75f"
+    },
+    "django-flask-laravel-shops-and-chat": {
+      "version": "4.0.0",
+      "hash": "5026758ef3433ea1"
+    },
+    "engineering-testing-performance-code-design": {
+      "version": "4.0.0",
+      "hash": "a0f6163ebdc656ba"
+    },
+    "games-design-prototype-playtest-assets": {
+      "version": "4.0.0",
+      "hash": "7ffa4bda1deb87ec"
+    },
+    "godot-camera-shaders-particles-export": {
+      "version": "4.0.0",
+      "hash": "6e8a934f3a7d4f64"
+    },
+    "learning-lessons-explanations-practice": {
+      "version": "4.0.0",
+      "hash": "7cfe244a141b7f47"
+    },
+    "marketing-copy-emails-seo-signups": {
+      "version": "4.0.0",
+      "hash": "bb8eaba7fe01750c"
+    },
+    "marketing-plans-offers-pricing-launches": {
+      "version": "4.0.0",
+      "hash": "87b0c810b881aebd"
+    },
+    "mobile-apps-flutter-firebase": {
+      "version": "4.0.0",
+      "hash": "72fb99c606c560c1"
+    },
+    "phone-app-testing-release-and-agents": {
+      "version": "4.0.0",
+      "hash": "30ff66d4de42a1f3"
+    },
+    "python-backend-fastapi-docker-agents": {
+      "version": "4.0.0",
+      "hash": "1597319482a4ac19"
+    },
+    "stock-research-backtests-trading-safety": {
+      "version": "4.0.0",
+      "hash": "77190da8aa316852"
+    },
+    "unity-editor-scripts-prefabs-builds": {
+      "version": "4.0.0",
+      "hash": "4e4518c758f7aa29"
+    },
+    "web-api-security-login-and-graphql": {
+      "version": "4.0.0",
+      "hash": "65d90f60701bda81"
+    },
+    "web-astro-cloudflare-gsap-performance": {
+      "version": "4.0.0",
+      "hash": "a2905422359ff625"
+    },
+    "web-search-and-scraping-into-files": {
+      "version": "4.0.0",
+      "hash": "567b0cfe34971f7b"
+    }
   }
 }

@@ -1,0 +1,9 @@
+{
+  "name": "stock-research-backtests-trading-safety",
+  "version": "4.0.0",
+  "description": "Use when the user researches a company or stock, values it, asks if a trading result is skill or luck, backtests a rule, paper trades, sets trading limits, finds market data, asks what markets say about an event, or tracks spending.",
+  "license": "MIT",
+  "author": {
+    "name": "Studio OS"
+  }
+}

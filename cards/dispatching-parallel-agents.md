@@ -60,6 +60,14 @@ The menu marks the item **have** when a `dispatching-parallel-agents` skill exis
 1. The file is in place: `test -f <scope>/dispatching-parallel-agents/SKILL.md && echo present` prints `present`.
 2. **you:** in a new session, give Claude three independent questions about different parts of your project, and say they are independent: "find where X is computed, where Y is validated and where Z is logged". Claude sends three subagents in a single response, so they start together, and answers from their three summaries.
 
+For ADOPT and ADAPT, `tools/check-setup.mjs` counts the installed copy's `name:` and `description:` lines:
+
+```check
+when: ADOPT ADAPT
+run: grep -cE '^(name: dispatching-parallel-agents[[:space:]]*|description: .+)$' "$(installed dispatching-parallel-agents/SKILL.md)"
+expect: 2
+```
+
 If Claude works through the parts one after another in its own thread, the item is not done: the plan row stays unticked.
 
 ## Undo

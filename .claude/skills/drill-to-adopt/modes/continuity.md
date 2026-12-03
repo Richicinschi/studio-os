@@ -16,7 +16,8 @@ their yes before any read and any write, `vet-and-adopt` for each item.
    asks no data rules, so keep it out is the recommended option; Not sure writes nothing, and the
    question comes back in a full run. Then write what it found to `adoption/inventory.md` under
    "Continuity path".
-3. **The scanner**, by `cards/skillspector.md`. When the pinned version is already there, skip its
+3. **The scanner**, by `cards/skillspector.md`. Ask its install question whatever Detect found, also when its checks could not run,
+   and never choose an option for them: the by-hand option is theirs to pick. When the pinned version is already there, skip its
    install, never the rest: its check, its scan-first question and its row. The scan-first line goes
    into the front door that step 4 writes.
 4. **The front door**, by `cards/front-door.md` at the light size, with no size question: ask what

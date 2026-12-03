@@ -81,6 +81,14 @@ The menu marks the item **have** when a skill named `drawio-diagrams` exists, or
 2. Expected: a `.drawio` file, with the local SVG beside it when you kept that delivery, both named by full path; and the structure check run on it, `uv run --no-project python <skill folder>/scripts/validate.py <name>.drawio` (without `uv`, `python3`, or `py -3` on Windows, in place of `uv run --no-project python`, or the Python command you set), ending in a line that starts with `0 error(s)`. Warnings may remain.
 3. **you:** open the diagram the way you chose in question 2 (the SVG in a browser, for the default). Expected: the three parts and their arrows, readable, and the same parts as the `.drawio` shows in draw.io.
 
+For ADOPT and ADAPT, `tools/check-setup.mjs` counts the installed copy's `name:` and `description:` lines:
+
+```check
+when: ADOPT ADAPT
+run: grep -cE '^(name: drawio-diagrams[[:space:]]*|description: .+)$' "$(installed drawio-diagrams/SKILL.md)"
+expect: 2
+```
+
 If the check reports errors, or the diagram does not open, the item is not done: the plan row stays unticked.
 
 ## Undo

@@ -1,0 +1,9 @@
+{
+  "name": "dependency-supply-chain-risk-checks",
+  "version": "4.0.0",
+  "description": "Use when the user wants the packages a project depends on checked for supply-chain risk: single maintainers, abandoned or takeover-prone libraries, past vulnerabilities.",
+  "license": "MIT",
+  "author": {
+    "name": "Studio OS"
+  }
+}

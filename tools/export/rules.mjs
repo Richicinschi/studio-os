@@ -116,7 +116,7 @@ export const findStudioMarkers = (text) => text.split(/\r?\n/)
 // Words that only make sense inside the studio: its hub, its numbered rules and gates, its one machine,
 // the owner's yes. Matched as whole words ("Hard rules" counts, "G60" and "PG6" do not), the words in any
 // case and G1 to G8 in capitals only ("g6" is not a gate), one finding per marker per line, and only in
-// files under catalog/: the cards, modules and docs speak to the maintainer and may say "the hub". A false
+// files under catalog/ and plugins/: the cards, modules and docs speak to the maintainer and may say "the hub". A false
 // hit goes on MARKERS_ALLOW, never out of this list.
 const MARKERS = [
   ...['the hub', 'this machine', 'his yes'].map((m) => ({ m, re: new RegExp(`\\b${m.replace(' ', '\\s+')}\\b`, 'i') })),
@@ -125,7 +125,7 @@ const MARKERS = [
 ];
 
 export function findMarkers(text, file) {
-  if (!String(file).replace(/\\/g, '/').startsWith('catalog/')) return [];
+  if (!/^(?:catalog|plugins)\//.test(String(file).replace(/\\/g, '/'))) return [];
   return text.split(/\r?\n/).flatMap((line, i) => MARKERS.filter(({ re }) => re.test(line))
     .map(({ m }) => ({ line: i + 1, reason: `studio marker "${m}"` })));
 }

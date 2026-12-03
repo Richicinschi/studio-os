@@ -1,0 +1,9 @@
+{
+  "name": "learning-lessons-explanations-practice",
+  "version": "4.0.0",
+  "description": "Use when the user wants to learn something from zero: lesson by lesson teaching, patterns and practice, before any test.",
+  "license": "MIT",
+  "author": {
+    "name": "Studio OS"
+  }
+}

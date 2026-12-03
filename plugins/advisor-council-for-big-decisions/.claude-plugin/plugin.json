@@ -1,0 +1,9 @@
+{
+  "name": "advisor-council-for-big-decisions",
+  "version": "4.0.0",
+  "description": "Use when the user faces a real fork and wants a panel of different viewpoints: founder, skeptic, designer, architect, counsel, treasurer, user advocate and operator, with one synthesised answer.",
+  "license": "MIT",
+  "author": {
+    "name": "Studio OS"
+  }
+}

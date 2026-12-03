@@ -1,0 +1,9 @@
+{
+  "name": "django-flask-laravel-shops-and-chat",
+  "version": "4.0.0",
+  "description": "Use when the user builds or upgrades a Django, Flask or Laravel project, an online shop or content system back end, live chat or live updates, or a background job that must retry.",
+  "license": "MIT",
+  "author": {
+    "name": "Studio OS"
+  }
+}

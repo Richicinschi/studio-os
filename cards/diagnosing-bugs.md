@@ -71,6 +71,14 @@ The menu marks the item **have** when a `diagnosing-bugs` skill at `1.1.0` is in
 1. **Claude:** in a temporary folder, writes a function with a deliberate off-by-one mistake and a test that fails on it, using your test runner.
 2. **you:** in a new session, say "debug this: <the test command>". Expected, in this order: Claude names one command, runs it and pastes its red output before offering any theory; then shows three to five ranked theories, each with the prediction that would prove it wrong; and only after a probe confirms one does it propose a fix, with the regression test written first. Then Claude deletes the temporary folder.
 
+For ADOPT and ADAPT, `tools/check-setup.mjs` counts the installed copy's `name:` and `description:` lines:
+
+```check
+when: ADOPT ADAPT
+run: grep -cE '^(name: diagnosing-bugs[[:space:]]*|description: .+)$' "$(installed diagnosing-bugs/SKILL.md)"
+expect: 2
+```
+
 If Claude proposes or makes a fix before it has shown a red run, the item is not done: the plan row stays unticked.
 
 ## Undo

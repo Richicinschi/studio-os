@@ -65,6 +65,14 @@ The menu marks the item **have** when a skill named `claim-auditor` exists, or a
 1. **Claude:** in a temporary folder, writes a short test note with two figures and a one-line script that computes the first; the second figure is wrong on purpose and has no source.
 2. **you:** in a new session, say "audit the claims in <the note>". Expected: a report with both claims, the first GREEN with the command Claude re-ran and its output, the second RED, and counts per grade at the end. Then Claude deletes the temporary folder.
 
+For ADOPT and ADAPT, `tools/check-setup.mjs` counts the installed copy's `name:` and `description:` lines:
+
+```check
+when: ADOPT ADAPT
+run: grep -cE '^(name: claim-auditor[[:space:]]*|description: .+)$' "$(installed claim-auditor/SKILL.md)"
+expect: 2
+```
+
 If the wrong figure comes back GREEN or AMBER, or the GREEN one has no command beside it, the item is not done: the plan row stays unticked.
 
 ## Undo

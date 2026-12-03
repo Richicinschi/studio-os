@@ -27,7 +27,7 @@ The menu marks the item **have** when `skillspector --version` prints v2.13.6 an
 
 ## Ask
 
-1. **"Install SkillSpector now?"**
+1. **"Install SkillSpector now?"** It is asked whatever Detect found, also when its two version checks could not run (you could not run them, or did not approve them): a check that could not run counts as "not found" for the options below. Claude never picks an option for you, the by-hand one included: your answer does.
    - Install it, with uv first if Detect did not find uv. Recommended when Detect says `skillspector` is not found.
    - Keep the one you have. Recommended when `skillspector --version` prints v2.13.6, the pinned version.
    - Replace it with the pinned v2.13.6, with step 2's line, which replaces a copy that uv installed. Recommended when `skillspector --version` prints another version: the kit recorded every finding of its own scans with v2.13.6, and another version finds other things, so its scans of kit items show findings the kit never read and can miss ones it did. A copy installed some other way (pip, pipx) is removed that way first, so only one `skillspector` is on the PATH.
@@ -56,7 +56,7 @@ The menu marks the item **have** when `skillspector --version` prints v2.13.6 an
 
 This is row 1 of every adoption plan, so the scanner arrives right before the first item it checks. The commands are the ones in [the install reference](../docs/install-reference.md#install-task-1-the-scanner), from [docs/facts.md](../docs/facts.md), "Installing SkillSpector".
 
-When Detect already found SkillSpector v2.13.6, Claude runs `skillspector --version` and the one check scan itself, because both only print; steps 1 and 2 are skipped, and nothing goes to you. Only an install, or a step that needs a password, goes to you.
+When Detect already found SkillSpector v2.13.6, Claude runs `skillspector --version` and the one check scan itself, because both only print; steps 1 and 2 are skipped once you choose to keep it, and nothing goes to you. Only an install, or a step that needs a password, goes to you.
 
 1. **you:** install uv, only if Detect did not find it (the `!` line for your system in Needs). **Claude:** then checks it with `uv --version`, which only prints. If it says not found, **you:** quit Claude Code, open a new terminal so it picks up the new PATH, and start Claude Code again in the same folder; **Claude:** runs the check again.
 2. **you:** install SkillSpector v2.13.6, only if Detect did not find it or you chose to replace another version, the same line on every system, pinned by its full commit: `! uv tool install --python 3.13 git+https://github.com/NVIDIA/skillspector.git@e2674da339b0bddc6e565d059c0577c6d9cd25da`. It is pinned because the kit recorded every finding of its own scans with this version: the same scanner finds the same things, so a finding the kit has not read stands out. The pin fixes the scanner's own code; the Python packages it depends on are resolved when you install it, as they were for the kit (its CI prints them, `pip freeze`). **Claude:** then runs `skillspector --version` itself, and records the version it prints.

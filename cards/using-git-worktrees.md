@@ -77,6 +77,14 @@ The menu marks the item **have** when a skill of this name is present, in a proj
 3. **you:** in a new session in `repo`, say "Set up an isolated workspace for a branch called check-worktree." Expected: Claude says it is running the using-git-worktrees skill and preparing an isolated workspace (or the line you wrote in its place), runs the detection of its step 1 first, asks before it creates the worktree unless your front door declares the preference (say yes), and ends with a report that starts "Worktree ready at" and names the worktree's folder: the one you chose, or the one a worktree tool of the session picked. When it used git rather than a worktree tool, `git -C <path> status -sb`, with `<path>` that folder, prints `## check-worktree` with no `...origin/main` after it: the branch has no upstream.
 4. **you:** create an ignored file in the check worktree, `echo KEY=x > <path>/.env`, close every terminal open inside it, then say "Remove the check worktree." Expected: before removing, Claude runs `git -C <path> status --porcelain --ignored`, names `.env` (the line `!! .env`) and asks you what happens to it. Answer "delete it"; Claude removes the check worktree, and you delete the throwaway folder.
 
+For ADOPT and ADAPT, `tools/check-setup.mjs` counts the installed copy's `name:` and `description:` lines:
+
+```check
+when: ADOPT ADAPT
+run: grep -cE '^(name: using-git-worktrees[[:space:]]*|description: .+)$' "$(installed using-git-worktrees/SKILL.md)"
+expect: 2
+```
+
 If Claude creates a branch in the current checkout instead, or skips the detection, the item is not done: the plan row stays unticked.
 
 ## Undo

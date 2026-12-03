@@ -97,6 +97,13 @@ Which steps each size takes: **light** 1, 2, 5 to 7 and 10; **standard** 1, 3 to
    Expected after step 7: an `ok` line naming the first memory's file, and no `no file` or `no line` line. With the vault, a line that points into it prints `ok vault/MEMORY-VAULT.md`, with its `#section` if it names one, and a file whose line moved there prints `in the vault`. Equal counts are not enough: an index line that links `staging-vpn.md` and a file named `staging-needs-vpn.md` count 1 and 1, and this prints both as missing. At light, instead: `grep -c 'NOTES.md' AGENTS.md` prints `1` or more.
 2. **you:** in a new session in your setup folder, ask a question that only the first memory answers. Expected: Claude opens that memory file (you see it read `memory/<file>.md`) and answers from it. At light, Claude answers from `NOTES.md`, which it read at the start, without opening any other file.
 
+Step 5's line in the front door, without Claude:
+
+```check
+run: grep -qE 'memory/MEMORY\.md|NOTES\.md' "$(frontdoor)" && echo yes
+expect: yes
+```
+
 If step 1 prints a `no file` or `no line` line, or Claude answers without opening the file, or opens every memory file to find it, the item is not done: the plan row stays unticked. The usual causes are a front door that does not load the index, or a hook that does not say when to open the file.
 
 ## Undo

@@ -75,6 +75,14 @@ The menu marks the item **have** when an agent file named `linus-reviewer`, or t
 2. **you:** in a new session, inside a repository with one small finished commit, say "use the <name> agent to review my last commit". Expected: Claude starts that subagent, and its report lists findings by file and line, each with a severity and a fix (or says it found none and what it checked), and ends with **APPROVE** or **CHANGES REQUESTED**.
 3. **you:** afterwards, the repository is as it was: same branch, nothing changed in the working tree.
 
+For ADOPT, which keeps the kit's name, `tools/check-setup.mjs` counts the installed copy's `name:` and `description:` lines:
+
+```check
+when: ADOPT
+run: grep -cE '^(name: linus-reviewer[[:space:]]*|description: .+)$' "$(installed linus-reviewer.md)"
+expect: 2
+```
+
 If Claude reviews in the main thread, the report has no verdict, or the review changed your checkout, the item is not done: the plan row stays unticked, and the file's tools line and description are the first things to look at.
 
 ## Undo

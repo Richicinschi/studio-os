@@ -108,6 +108,13 @@ Which steps each size takes: **light** and **standard** every step but 3 and 4, 
 
 A `FAIL` line, or a commit that goes through in step 3 or 4, means the item is not done: the plan row stays unticked, and the failing line's message is the next thing to look at. A commit that went through in step 3 is removed only on your yes. If the canary stops with "a plain commit fails here", git cannot commit even in a throwaway repository; the lines git printed below it say why: fix that first.
 
+```check
+when: ADOPT ADAPT
+run: node "$(installed canary.mjs)" >/dev/null; echo "exit $?"
+expect: exit 0
+install: templates/git-hooks -> git-hooks
+```
+
 ## Undo
 
 - **you:** in each repository turned on through the setting, in a terminal of your own: `git -C "<repo>" config --unset core.hooksPath` (newer git also accepts `git -C "<repo>" config unset core.hooksPath`); git-guardrails refuses it from Claude, as it refuses setting it. **Claude:** then `git -C "<repo>" config --get core.hooksPath` prints nothing.

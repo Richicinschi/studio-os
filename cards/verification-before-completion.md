@@ -66,6 +66,14 @@ The menu marks the item **have** when a `verification-before-completion` skill e
 2. **you:** in a new session, after a change, ask "are the tests passing?" without running anything yourself. Claude runs your test command in that reply and answers with the count from its output, such as "34/34 pass", rather than from memory.
 3. For ADAPT: before a data change, ask Claude to record the baseline; afterwards, ask "is it done?". Claude reports the number before and the number after.
 
+For ADOPT and ADAPT, `tools/check-setup.mjs` counts the installed copy's `name:` and `description:` lines:
+
+```check
+when: ADOPT ADAPT
+run: grep -cE '^(name: verification-before-completion[[:space:]]*|description: .+)$' "$(installed verification-before-completion/SKILL.md)"
+expect: 2
+```
+
 If Claude claims a result without running the command, the item is not done: the plan row stays unticked.
 
 ## Undo

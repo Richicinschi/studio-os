@@ -66,3 +66,32 @@ test('every fact on the kit\'s own facts page has a date, and every fast: entry 
   const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
   assert.deepEqual(lintFacts('docs/facts.md', readFileSync(path.join(root, 'docs/facts.md'), 'utf8')), []);
 });
+
+test('the plugin facts the v4 packaging rests on are recorded and dated', () => {
+  const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+  const facts = factsOf(readFileSync(path.join(root, 'docs/facts.md'), 'utf8'));
+  const plugins = facts.filter((f) => f.section === 'Claude Code: installed plugins and their skills');
+  const dated = (f) => f.date >= '2026-12-02' && /checked 2026-|observed/i.test(f.text) && /Claude Code 2\.1\.\d+/.test(f.text);
+  const needed = [
+    ['the entry as <plugin>:<id>', /`advisor-council-for-big-decisions:advisor-council-for-big-decisions`/],
+    ['the stub as <plugin>:<stub>', /`advisor-council-for-big-decisions:council`/],
+    ['--keep-data and keptData', /--keep-data[\s\S]*keptData|keptData[\s\S]*--keep-data/],
+    ['the directory refuses no README and no licence', /README_MISSING[\s\S]*LICENSE_MISSING/],
+    ['claude plugin details: Always-on', /claude plugin details[\s\S]*Always-on/],
+    ['eval publishes unless --no-publish', /claude plugin eval[\s\S]*publish[\s\S]*--no-publish/],
+    ['eval init --bare writes a template, no interview', /init --bare[\s\S]*no interview/],
+    ['what --runs counts under --ablation with-without', /--runs[\s\S]*per arm[\s\S]*with-without|with-without[\s\S]*--runs[\s\S]*per arm/],
+    ['whether eval has --json', /claude plugin eval` has `--json/],
+  ];
+  for (const [what, re] of needed) {
+    const f = plugins.find((x) => re.test(x.text));
+    assert.ok(f, `docs/facts.md, "Claude Code: installed plugins and their skills": no fact for ${what}`);
+    assert.ok(dated(f), `docs/facts.md:${f.line}: the fact for ${what} names no Claude Code version or no "checked 2026-" / "observed"`);
+  }
+  const anywhere = [
+    ['a setup-token token reaches a headless run as CLAUDE_CODE_OAUTH_TOKEN', /claude setup-token[\s\S]*CLAUDE_CODE_OAUTH_TOKEN/],
+    ['which skills and agents a session with its own CLAUDE_CONFIG_DIR still loads', /CLAUDE_CONFIG_DIR[\s\S]*skills[\s\S]*agents[\s\S]*synced[\s\S]*does not sync/],
+  ];
+  for (const [what, re] of anywhere) assert.ok(facts.some((f) => re.test(f.text) && /\]\(https:/.test(f.text) && f.date >= '2026-12-02'),
+    `docs/facts.md: no fact, sourced and checked 2026-12-02 or later, for ${what}`);
+});

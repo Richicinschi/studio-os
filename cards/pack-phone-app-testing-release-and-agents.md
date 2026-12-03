@@ -56,12 +56,32 @@ The menu marks the domain **have** when the pack's folder exists; **partly** whe
 4. **you:** install `adb` or `jadx` if Detect did not find the one you need. A command that installs software is handed to you to type; Claude does not run it.
 5. **Claude:** records the decision, the scope, the tools found and the undo in `adoption/decisions.md`.
 
+**Or as a Claude Code plugin**, in place of step 3. The plugin is the whole domain as it is: ADOPT, never ADAPT, with no agents, about 57 tokens every session (estimate: the entry's description; names are not counted, and plugin step 3's `claude plugin details` gives Claude Code's own figure), for every project (`--scope user`), whatever you answered to "Where?". In a plugin every name starts with `phone-app-testing-release-and-agents:`. If this domain is already in your skills folder as a copy, take the copy out first (its Undo): both would load, under two names. A plugin from a folder loads from that folder at every session start, so it is installed from a snapshot in your setup holding the files checked before your scan, never from the kit folder itself, where a later `git pull` would change it unscanned.
+
+1. **Claude:** before the scan in step 1, runs `claude plugin marketplace list --json`: a `my-studio-os` whose `path` is not `<setup>/adoption/plugins` stops the route here (uninstall each `<name>@my-studio-os` that `claude plugin list --json` shows, then `claude plugin marketplace remove my-studio-os`). Then `node tools/plugin-snapshot.mjs . <setup> phone-app-testing-release-and-agents`, shown to you: it checks the kit's plugin file by file against the pack (the entry with its skills), refuses any other file and any `plugin.json` key that could load more, and prints a hash.
+2. **Claude:** after step 2, on your yes, runs it again with `--yes --expect <that hash>`: it writes the snapshot only if the files are still those it checked before your scan. A refusal or an error stops the route, with nothing installed.
+3. **Claude:** runs `claude plugin marketplace add <setup>/adoption/plugins` if it is not there yet, `claude plugin install phone-app-testing-release-and-agents@my-studio-os --scope user` on your yes, and `claude plugin details phone-app-testing-release-and-agents@my-studio-os`, shown to you: 1 skill (the entry) and 0 agents, no hooks, no MCP servers, no LSP servers. Anything else stops the route.
+4. **Claude:** runs `claude plugin list --json > <setup>/adoption/plugins/list.json` in the setup, adds the row to `adoption/decisions.md` and records it: `node tools/installed.mjs record <setup> pack-phone-app-testing-release-and-agents ADOPT --plugin phone-app-testing-release-and-agents@my-studio-os --plugin-version <its version in list.json> --scope user`; then `node tools/installed.mjs check <setup> pack-phone-app-testing-release-and-agents --plugins-json <setup>/adoption/plugins/list.json`: anything but "it loads from its snapshot folder" stops the route, through the Undo. The plugin loads in a new session, or after `/reload-plugins`.
+
+**If a first install stops after plugin step 2, before step 4's record** (an update stops through the Undo): Claude runs `claude plugin uninstall phone-app-testing-release-and-agents@my-studio-os --scope user --keep-data` if it was installed, then `node tools/plugin-snapshot.mjs --remove <setup> phone-app-testing-release-and-agents --yes`, and adds a row to `adoption/decisions.md` saying why.
+
+**To update the plugin:** `git pull` in the kit folder first, then plugin step 1, steps 1 to 2 (a new scan first) and plugin step 2; then `claude plugin marketplace update my-studio-os` and plugin steps 3 (from `claude plugin details`) and 4 again.
+
 ## Check
 
 1. The files exist at the paths you chose, including the eight skill files under `skills/`.
+
+   Without Claude, on either route, a copy or the plugin, the entry's `name:` and `description:` lines:
+
+   ```check
+   run: grep -cE '^(name: phone-app-testing-release-and-agents[[:space:]]*|description: .+)$' "$(entry phone-app-testing-release-and-agents/SKILL.md skills/phone-app-testing-release-and-agents/SKILL.md)"
+   expect: 2
+   ```
+
 2. **you:** in a new session, say "I am about to upload my app to Google Play, check it first". Expected: Claude opens the pack's entry, picks the release-check skill, reads it in full, and answers with a verdict (ready, ready with fixes, or not ready) that lists failed checks and the checks it could not do. It does not upload or submit anything.
 3. On claude.ai, upload the pack's zip first ([START-HERE](../START-HERE.md), "If you only use claude.ai"); the same request works there, with the limits the skill states.
 4. If Claude reviews the app without opening the pack, or hands over a verdict with no list of unchecked items, the item is not done: the plan row stays unticked, and the folder name is the first thing to look at.
+- **As a plugin:** plugin step 4's list and check, with the same answer; the rest of the Check is the same.
 
 ## Undo
 
@@ -69,6 +89,7 @@ The menu marks the domain **have** when the pack's folder exists; **partly** whe
 - **you:** remove the zip from claude.ai's skill settings.
 - **you:** if you used the settings skill, its undo list (kept in a session file beside your work) is the record of what was switched off; re-enable those items from it.
 - **Claude:** adds a row to `adoption/decisions.md` saying it was removed.
+- **If it came in as a plugin:** `node tools/installed.mjs undo <setup> pack-phone-app-testing-release-and-agents` shows what goes and prints the command; run `claude plugin uninstall phone-app-testing-release-and-agents@my-studio-os --scope user --keep-data`, then `claude plugin list --json > <setup>/adoption/plugins/list.json` and `node tools/installed.mjs undo <setup> pack-phone-app-testing-release-and-agents --yes --plugins-json <setup>/adoption/plugins/list.json`, then `node tools/plugin-snapshot.mjs --remove <setup> phone-app-testing-release-and-agents --yes`, and add the row to `adoption/decisions.md`. When no kit plugin is left, `claude plugin marketplace remove my-studio-os`, and the snapshot folder can go.
 
 ## Watch out
 

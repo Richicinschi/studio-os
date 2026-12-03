@@ -26,9 +26,10 @@ import { descriptionOverlaps, shippedDescriptions, knownOverlaps, pairName } fro
 import { phaseLoads } from './phase-loads.mjs';
 import { changedFiles, gateWhy, groupFiles, pagePath, parseWhy, releaseFilesPage } from './release-files.mjs';
 import { lintKit } from './lint-content.mjs';
+import { buildPlugins } from './plugins.mjs';
 
 // What the build produces; only these move from the staging copy into the kit.
-const GENERATED = ['catalog', 'docs/THIRD_PARTY_NOTICES.md'];
+const GENERATED = ['catalog', 'docs/THIRD_PARTY_NOTICES.md', 'plugins', '.claude-plugin'];
 
 const defaultGit = (dir, args) => execFileSync('git', ['-C', dir, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 
@@ -127,6 +128,10 @@ export function runExport({ root, hub, release, notes = [], whys = [], noGitleak
     for (const it of manifest.items.filter((i) => i.kind === 'pack' && i.status === 'shipped')) log(`pack ${it.id}: ships`);
     let built;
     try { built = buildKit({ hub, out: stage, manifest, scans, triage, owner, rewrites: [...localRewrites, ...rewrites] }); } catch (e) { log(`export: ${e.message}`); return 1; }
+    // Each domain as a plugin, built from the staged catalog so every gate reads it; versions from the last release.
+    let plugins;
+    try { plugins = buildPlugins(stage, { release, last: lastState?.plugins || {} }); } catch (e) { log(`export: ${e.message}`); return 1; }
+    built.written.push(...plugins.plugins.flatMap((p) => p.files), ...(plugins.plugins.length ? ['.claude-plugin/marketplace.json'] : []));
 
     const checks = {
       secrets: [...gateSecrets(stage), ...(noGitleaks ? [] : gitleaks(stage))],
@@ -169,7 +174,7 @@ export function runExport({ root, hub, release, notes = [], whys = [], noGitleak
 
     for (const g of GENERATED) {
       rmSync(path.join(root, g), { recursive: true, force: true });
-      cpSync(path.join(stage, g), path.join(root, g), { recursive: true });
+      if (existsSync(path.join(stage, g))) cpSync(path.join(stage, g), path.join(root, g), { recursive: true });
     }
     // The kit's checkout has core.fileMode=false, so a script is executable only by its mode in the index.
     const scripts = shebangFiles(root, GENERATED);
@@ -200,7 +205,8 @@ export function runExport({ root, hub, release, notes = [], whys = [], noGitleak
       const page = pagePath(release);
       const pageNote = lastState?.version ? [`Every file this release changed, under its item: [${page}](${page}).`] : [];
       prependChangelog(path.join(root, 'CHANGELOG.md'), changelogSection(release, today, diff, [...notes, ...pageNote], { removed: manifest.removed || [], shippedPacks: manifest.items.filter((it) => it.kind === 'pack' && it.status === 'shipped').map((it) => it.id) }));
-      writeFileSync(local('state.json'), `${JSON.stringify({ version: release, date: today, hubCommit: hubGit(hub, ['rev-parse', 'HEAD']), ...state }, null, 2)}\n`);
+      writeFileSync(local('state.json'), `${JSON.stringify({ version: release, date: today, hubCommit: hubGit(hub, ['rev-parse', 'HEAD']), ...state,
+        plugins: Object.fromEntries(plugins.plugins.map((p) => [p.id, { version: p.version, hash: p.hash }])) }, null, 2)}\n`);
       log(`released v${release}: ${diff.added.length} added, ${diff.changed.length} changed, ${diff.removed.length} removed`);
       // Every changed file under its item (public issue #66), from the last release's tag to this tree.
       if (lastState?.version) {

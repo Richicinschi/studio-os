@@ -1,0 +1,9 @@
+{
+  "name": "app-legal-privacy-terms-store-review",
+  "version": "4.0.0",
+  "description": "Use when the user needs a privacy policy or terms of service for an app drafted or reviewed, or a legal check before Apple or Google store submission. An automated review, not legal advice: a lawyer signs off.",
+  "license": "MIT",
+  "author": {
+    "name": "Studio OS"
+  }
+}

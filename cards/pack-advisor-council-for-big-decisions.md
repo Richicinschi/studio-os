@@ -60,16 +60,37 @@ The menu marks the domain **have** when the pack's folder and the `council` skil
 2. **Claude:** copies the entry `SKILL.md` and the `skills/` folder to `<where>/skills/advisor-council-for-big-decisions/`; `stubs/council/SKILL.md` to `<where>/skills/council/SKILL.md`; and the seats you chose from `agents/` to `<where>/agents/`. It shows the list first and saves on your yes.
 3. **Claude:** records the decision, the seats, the scope and the undo in `adoption/decisions.md`.
 
+**Or as a Claude Code plugin**, in place of step 2. The plugin is the whole domain as it is: ADOPT, never ADAPT, with all 8 of its agents, about 538 tokens every session (estimate: the entry's and each agent's description; a stub you start by name adds none, as its description stays out of context, though `plugin details` counts it; names are not counted, and plugin step 3's `claude plugin details` gives Claude Code's own figure), for every project (`--scope user`), whatever you answered to "Where?". In a plugin every name starts with `advisor-council-for-big-decisions:`, so you type `/advisor-council-for-big-decisions:council`. If this domain is already in your skills folder as a copy, take the copy out first (its Undo): both would load, under two names. A plugin from a folder loads from that folder at every session start, so it is installed from a snapshot in your setup holding the files checked before your scan, never from the kit folder itself, where a later `git pull` would change it unscanned.
+
+1. **Claude:** before the scan in step 1, runs `claude plugin marketplace list --json`: a `my-studio-os` whose `path` is not `<setup>/adoption/plugins` stops the route here (uninstall each `<name>@my-studio-os` that `claude plugin list --json` shows, then `claude plugin marketplace remove my-studio-os`). Then `node tools/plugin-snapshot.mjs . <setup> advisor-council-for-big-decisions`, shown to you: it checks the kit's plugin file by file against the pack (the entry with its skills, 1 stub and 8 agents), refuses any other file and any `plugin.json` key that could load more, and prints a hash.
+2. **Claude:** after step 1, on your yes, runs it again with `--yes --expect <that hash>`: it writes the snapshot only if the files are still those it checked before your scan. A refusal or an error stops the route, with nothing installed.
+3. **Claude:** runs `claude plugin marketplace add <setup>/adoption/plugins` if it is not there yet, `claude plugin install advisor-council-for-big-decisions@my-studio-os --scope user` on your yes, and `claude plugin details advisor-council-for-big-decisions@my-studio-os`, shown to you: 2 skills (the entry and its stub) and 8 agents, no hooks, no MCP servers, no LSP servers. Anything else stops the route.
+4. **Claude:** runs `claude plugin list --json > <setup>/adoption/plugins/list.json` in the setup, adds the row to `adoption/decisions.md` and records it: `node tools/installed.mjs record <setup> pack-advisor-council-for-big-decisions ADOPT --plugin advisor-council-for-big-decisions@my-studio-os --plugin-version <its version in list.json> --scope user`; then `node tools/installed.mjs check <setup> pack-advisor-council-for-big-decisions --plugins-json <setup>/adoption/plugins/list.json`: anything but "it loads from its snapshot folder" stops the route, through the Undo. The plugin loads in a new session, or after `/reload-plugins`.
+
+**If a first install stops after plugin step 2, before step 4's record** (an update stops through the Undo): Claude runs `claude plugin uninstall advisor-council-for-big-decisions@my-studio-os --scope user --keep-data` if it was installed, then `node tools/plugin-snapshot.mjs --remove <setup> advisor-council-for-big-decisions --yes`, and adds a row to `adoption/decisions.md` saying why.
+
+**To update the plugin:** `git pull` in the kit folder first, then plugin step 1, step 1 (a new scan) and plugin step 2; then `claude plugin marketplace update my-studio-os` and plugin steps 3 (from `claude plugin details`) and 4 again.
+
 ## Check
 
 1. The files exist at the paths you chose, and each seat file you took is in `agents/`.
+
+   Without Claude, on either route, a copy or the plugin, the entry's `name:` and `description:` lines:
+
+   ```check
+   run: grep -cE '^(name: advisor-council-for-big-decisions[[:space:]]*|description: .+)$' "$(entry advisor-council-for-big-decisions/SKILL.md skills/advisor-council-for-big-decisions/SKILL.md)"
+   expect: 2
+   ```
+
 2. **you:** in a new session, say "convene the council on: should I <a small real decision>". Expected: Claude names the seats it picked and the ones it left out, starts the picked seats, and returns one line per seat, the conflicts, a recommendation, and the decision handed back to you.
 3. If the answer comes in one voice without starting any seat, or names a seat you did not take, the item is not done: the plan row stays unticked, and the seat list is the first thing to look at.
+- **As a plugin:** plugin step 4's list and check, with the same answer; the rest of the Check is the same.
 
 ## Undo
 
 - **Claude:** deletes `advisor-council-for-big-decisions` and `council` from `skills/` and the seat files it copied from `agents/`.
 - **Claude:** adds a row to `adoption/decisions.md` saying it was removed.
+- **If it came in as a plugin:** `node tools/installed.mjs undo <setup> pack-advisor-council-for-big-decisions` shows what goes and prints the command; run `claude plugin uninstall advisor-council-for-big-decisions@my-studio-os --scope user --keep-data`, then `claude plugin list --json > <setup>/adoption/plugins/list.json` and `node tools/installed.mjs undo <setup> pack-advisor-council-for-big-decisions --yes --plugins-json <setup>/adoption/plugins/list.json`, then `node tools/plugin-snapshot.mjs --remove <setup> advisor-council-for-big-decisions --yes`, and add the row to `adoption/decisions.md`. When no kit plugin is left, `claude plugin marketplace remove my-studio-os`, and the snapshot folder can go.
 
 ## Watch out
 

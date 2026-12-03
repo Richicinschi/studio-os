@@ -22,11 +22,13 @@ const LAST_SCAN = /^(- \*\*Last scan:\*\* \S+ \(risk [^)]*\)).*$/m;
 // With `findings`, the changelog also keeps the number of findings ("; N finding(s)", "; no findings", or
 // none written, which is 0), so new findings under the same verdict and score make the item a change too.
 const findingCount = (line) => line.match(/; (\d+) findings?\b/)?.[1] ?? (/; not triaged yet/.test(line) ? '?' : '0');
+// A "Last scan" line reduced to its verdict, risk and number of findings: a re-scan that finds the same is no change.
+export const scanLineAsChange = (text) => text.replace(LAST_SCAN, (line, kept) => `${kept}; findings: ${findingCount(line)}`);
 function hashable(f, buf, scanNeutral, findings) {
   if (!f.endsWith('/SOURCE.md')) return buf;
   const text = buf.toString('utf8');
   if (scanNeutral) return Buffer.from(text.replace(/^- \*\*Last scan:\*\*.*$/m, '- **Last scan:**'));
-  return Buffer.from(text.replace(LAST_SCAN, (line, kept) => (findings ? `${kept}; findings: ${findingCount(line)}` : kept)));
+  return Buffer.from(findings ? scanLineAsChange(text) : text.replace(LAST_SCAN, (line, kept) => kept));
 }
 
 // The hash of one item: `files` are paths relative to `root`, with / between their parts.

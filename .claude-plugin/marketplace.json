@@ -1,0 +1,114 @@
+{
+  "name": "studio-os",
+  "owner": {
+    "name": "Studio OS"
+  },
+  "description": "The domains of Studio OS, one Claude Code plugin each. Never add it from this folder: a domain card installs its plugin from a snapshot that tools/plugin-snapshot.mjs writes after your scan.",
+  "plugins": [
+    {
+      "name": "advisor-council-for-big-decisions",
+      "source": "./plugins/advisor-council-for-big-decisions",
+      "description": "Use when the user faces a real fork and wants a panel of different viewpoints: founder, skeptic, designer, architect, counsel, treasurer, user advocate and operator, with one synthesised answer."
+    },
+    {
+      "name": "android-swiftui-react-native-app-building",
+      "source": "./plugins/android-swiftui-react-native-app-building",
+      "description": "Use when the user builds, reviews or looks over an Android app with Compose, an iPhone app or SwiftUI screen (including whether Apple will accept it), or a React Native or Expo app, or fixes a Play Store or App Store rejection."
+    },
+    {
+      "name": "app-legal-privacy-terms-store-review",
+      "source": "./plugins/app-legal-privacy-terms-store-review",
+      "description": "Use when the user needs a privacy policy or terms of service for an app drafted or reviewed, or a legal check before Apple or Google store submission. An automated review, not legal advice: a lawyer signs off."
+    },
+    {
+      "name": "audio-video-media",
+      "source": "./plugins/audio-video-media",
+      "description": "Use when the user brings a video, audio or recording, or asks to understand, clip, clean up, transcribe, subtitle or shrink one, to make a narrated, launch, AI-generated or story video, or to post media. Open this before replying, even to ask for the file or other details."
+    },
+    {
+      "name": "dependency-supply-chain-risk-checks",
+      "source": "./plugins/dependency-supply-chain-risk-checks",
+      "description": "Use when the user wants the packages a project depends on checked for supply-chain risk: single maintainers, abandoned or takeover-prone libraries, past vulnerabilities."
+    },
+    {
+      "name": "design-ui-logos-slides-posters",
+      "source": "./plugins/design-ui-logos-slides-posters",
+      "description": "Use when the user asks for a logo, poster, business card, presentation or slides, a chart or report or which chart type and colours to use, a style guide, a page from a Figma file, a look and feel, a polish of a bland screen, an app illustration, an animation, motion or scroll effect, a newsletter for email, or an accessibility check. Open this before replying, even to ask questions."
+    },
+    {
+      "name": "django-flask-laravel-shops-and-chat",
+      "source": "./plugins/django-flask-laravel-shops-and-chat",
+      "description": "Use when the user builds or upgrades a Django, Flask or Laravel project, an online shop or content system back end, live chat or live updates, or a background job that must retry."
+    },
+    {
+      "name": "engineering-testing-performance-code-design",
+      "source": "./plugins/engineering-testing-performance-code-design",
+      "description": "Use when the user tests a web page in a real browser, speeds up slow code or pages, or wants help shaping the structure of a codebase."
+    },
+    {
+      "name": "games-design-prototype-playtest-assets",
+      "source": "./plugins/games-design-prototype-playtest-assets",
+      "description": "Use when the user is making a game in any engine: designing the idea, building a first playable, testing it by playing, making art, laying out screens, balancing numbers, porting their own game, or setting up a game folder."
+    },
+    {
+      "name": "godot-camera-shaders-particles-export",
+      "source": "./plugins/godot-camera-shaders-particles-export",
+      "description": "Use when the user works on a Godot game: GDScript errors and typed code, scenes and nodes, running or testing a change, menus and saves, editor tools, cameras, shaders, particles, tweening, exporting builds, or auditing a project."
+    },
+    {
+      "name": "learning-lessons-explanations-practice",
+      "source": "./plugins/learning-lessons-explanations-practice",
+      "description": "Use when the user wants to learn something from zero: lesson by lesson teaching, patterns and practice, before any test."
+    },
+    {
+      "name": "marketing-copy-emails-seo-signups",
+      "source": "./plugins/marketing-copy-emails-seo-signups",
+      "description": "Use when the user wants web or sales copy edited or written, emails and cold outreach, search optimisation, a signup, onboarding, paywall or churn fix, page conversion, an A/B test, analytics set-up or app-store optimisation."
+    },
+    {
+      "name": "marketing-plans-offers-pricing-launches",
+      "source": "./plugins/marketing-plans-offers-pricing-launches",
+      "description": "Use when the user wants a marketing plan or ideas, an offer or pricing, a product launch, a referral or PR push, a competitor study, customer interviews or surveys, ads, or social and community posts."
+    },
+    {
+      "name": "mobile-apps-flutter-firebase",
+      "source": "./plugins/mobile-apps-flutter-firebase",
+      "description": "Use when the user builds a Flutter app or uses Firebase: screens and layouts, tests, JSON, routing, translations, sign-in, databases, remote settings, crash reports, hosting and security rules."
+    },
+    {
+      "name": "phone-app-testing-release-and-agents",
+      "source": "./plugins/phone-app-testing-release-and-agents",
+      "description": "Use when the user tries an app on a phone or emulator, checks a screen or an APK build, prepares a store release, reads crash reports, adds animation or widgets, lets an AI agent use a phone, or changes phone settings with adb."
+    },
+    {
+      "name": "python-backend-fastapi-docker-agents",
+      "source": "./plugins/python-backend-fastapi-docker-agents",
+      "description": "Use when the user sets up a Python project, builds a FastAPI service, hardens a Docker image, or builds an AI agent in Python with Pydantic AI."
+    },
+    {
+      "name": "stock-research-backtests-trading-safety",
+      "source": "./plugins/stock-research-backtests-trading-safety",
+      "description": "Use when the user researches a company or stock, values it, asks if a trading result is skill or luck, backtests a rule, paper trades, sets trading limits, finds market data, asks what markets say about an event, or tracks spending."
+    },
+    {
+      "name": "unity-editor-scripts-prefabs-builds",
+      "source": "./plugins/unity-editor-scripts-prefabs-builds",
+      "description": "Use when the user builds a Unity game: C# scripts, scenes and prefabs, running and testing in the editor, profiling, importing assets, multiplayer basics, and building for PC, Android or iOS."
+    },
+    {
+      "name": "web-api-security-login-and-graphql",
+      "source": "./plugins/web-api-security-login-and-graphql",
+      "description": "Use when the user designs or reviews a web API or OpenAPI file, checks a server's headers and security, adds sign-in, roles or password resets, or builds or fixes a GraphQL API."
+    },
+    {
+      "name": "web-astro-cloudflare-gsap-performance",
+      "source": "./plugins/web-astro-cloudflare-gsap-performance",
+      "description": "Use for websites and Cloudflare Workers: Astro pages, deploying or reviewing a Worker (wrangler), GSAP animation (tweens, easing, scroll, timelines), site structure, structured data, speed, local business sites. Open before starting."
+    },
+    {
+      "name": "web-search-and-scraping-into-files",
+      "source": "./plugins/web-search-and-scraping-into-files",
+      "description": "Use when the user wants data, prices or text pulled from web pages, wants to search the web for a list of businesses or results and save them to a file or spreadsheet, or asks whether a site may be scraped."
+    }
+  ]
+}

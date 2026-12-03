@@ -9,7 +9,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseFrontmatter, startedByName } from './frontmatter.mjs';
-import { shebangFiles } from './gates.mjs';
+import { packScripts } from './plugins.mjs';
 
 export const TOLERANCE = 0.1;
 const tokens = (bytes) => Math.ceil(bytes / 4);
@@ -238,8 +238,9 @@ export function checkPackScripts(root, cardId) {
   if (!existsSync(dir)) return [`cards/${cardId}.md: the kit ships no catalog/packs/${id}/`];
   const card = readFileSync(path.join(root, 'cards', `${cardId}.md`), 'utf8');
   const rel = `catalog/packs/${id}`;
-  const scripts = new Set([...filesUnder(dir).filter((r) => /\.(?:mjs|cjs|js|py|sh)$/.test(r)).map((r) => `${rel}/${r}`), ...shebangFiles(root, [rel])]);
-  return [...scripts].sort().filter((r) => !namedIn(card, path.posix.basename(r)))
+  // The same list the plugin README gives (plugins.mjs, "What it runs").
+  const scripts = packScripts(root, id).map((r) => `${rel}/${r}`);
+  return scripts.filter((r) => !namedIn(card, path.posix.basename(r)))
     .map((r) => `cards/${cardId}.md: does not name the script ${r} the domain ships`);
 }
 

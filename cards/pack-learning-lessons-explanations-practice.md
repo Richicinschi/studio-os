@@ -61,17 +61,38 @@ The pack has no agents.
 3. **Claude:** copies the entry `SKILL.md` and the `skills/` folder to `<where>/skills/learning-lessons-explanations-practice/`, and, on a yes to question 3, `catalog/packs/learning-lessons-explanations-practice/stubs/teach/SKILL.md` to `<where>/skills/teach/SKILL.md`. It shows the list first and saves on your yes.
 4. **Claude:** records the decision, the scope and the undo in `adoption/decisions.md`.
 
+**Or as a Claude Code plugin**, in place of step 3. The plugin is the whole domain as it is: ADOPT, never ADAPT, with no agents, about 30 tokens every session (estimate: the entry's description; a stub you start by name adds none, as its description stays out of context, though `plugin details` counts it; names are not counted, and plugin step 3's `claude plugin details` gives Claude Code's own figure), for every project (`--scope user`), whatever you answered to "Where?". In a plugin every name starts with `learning-lessons-explanations-practice:`, so you type `/learning-lessons-explanations-practice:teach`. If this domain is already in your skills folder as a copy, take the copy out first (its Undo): both would load, under two names. A plugin from a folder loads from that folder at every session start, so it is installed from a snapshot in your setup holding the files checked before your scan, never from the kit folder itself, where a later `git pull` would change it unscanned.
+
+1. **Claude:** before the scan in step 1, runs `claude plugin marketplace list --json`: a `my-studio-os` whose `path` is not `<setup>/adoption/plugins` stops the route here (uninstall each `<name>@my-studio-os` that `claude plugin list --json` shows, then `claude plugin marketplace remove my-studio-os`). Then `node tools/plugin-snapshot.mjs . <setup> learning-lessons-explanations-practice`, shown to you: it checks the kit's plugin file by file against the pack (the entry with its skills, 1 stub), refuses any other file and any `plugin.json` key that could load more, and prints a hash.
+2. **Claude:** after step 2, on your yes, runs it again with `--yes --expect <that hash>`: it writes the snapshot only if the files are still those it checked before your scan. A refusal or an error stops the route, with nothing installed.
+3. **Claude:** runs `claude plugin marketplace add <setup>/adoption/plugins` if it is not there yet, `claude plugin install learning-lessons-explanations-practice@my-studio-os --scope user` on your yes, and `claude plugin details learning-lessons-explanations-practice@my-studio-os`, shown to you: 2 skills (the entry and its stub) and 0 agents, no hooks, no MCP servers, no LSP servers. Anything else stops the route.
+4. **Claude:** runs `claude plugin list --json > <setup>/adoption/plugins/list.json` in the setup, adds the row to `adoption/decisions.md` and records it: `node tools/installed.mjs record <setup> pack-learning-lessons-explanations-practice ADOPT --plugin learning-lessons-explanations-practice@my-studio-os --plugin-version <its version in list.json> --scope user`; then `node tools/installed.mjs check <setup> pack-learning-lessons-explanations-practice --plugins-json <setup>/adoption/plugins/list.json`: anything but "it loads from its snapshot folder" stops the route, through the Undo. The plugin loads in a new session, or after `/reload-plugins`.
+
+**If a first install stops after plugin step 2, before step 4's record** (an update stops through the Undo): Claude runs `claude plugin uninstall learning-lessons-explanations-practice@my-studio-os --scope user --keep-data` if it was installed, then `node tools/plugin-snapshot.mjs --remove <setup> learning-lessons-explanations-practice --yes`, and adds a row to `adoption/decisions.md` saying why.
+
+**To update the plugin:** `git pull` in the kit folder first, then plugin step 1, steps 1 to 2 (a new scan first) and plugin step 2; then `claude plugin marketplace update my-studio-os` and plugin steps 3 (from `claude plugin details`) and 4 again.
+
 ## Check
 
 1. The files exist at the paths you chose.
+
+   Without Claude, on either route, a copy or the plugin, the entry's `name:` and `description:` lines:
+
+   ```check
+   run: grep -cE '^(name: learning-lessons-explanations-practice[[:space:]]*|description: .+)$' "$(entry learning-lessons-explanations-practice/SKILL.md skills/learning-lessons-explanations-practice/SKILL.md)"
+   expect: 2
+   ```
+
 2. **you:** in a new, empty folder, say "I want to learn <a subject> from zero". Expected: Claude reads the entry, opens the `teach` skill, asks why you want it (the mission) before it writes a lesson, and says it will look for trusted sources first.
 3. If Claude explains the whole subject in one reply without asking for your mission or creating course files, the item is not done: the plan row stays unticked, and the folder name is the first thing to look at.
+- **As a plugin:** plugin step 4's list and check, with the same answer; the rest of the Check is the same.
 
 ## Undo
 
 - **Claude:** deletes `learning-lessons-explanations-practice` and, if copied, `teach` from `skills/`.
 - **you:** the course files a session wrote into a folder (mission, lessons, records) are yours; delete or keep them.
 - **Claude:** adds a row to `adoption/decisions.md` saying it was removed.
+- **If it came in as a plugin:** `node tools/installed.mjs undo <setup> pack-learning-lessons-explanations-practice` shows what goes and prints the command; run `claude plugin uninstall learning-lessons-explanations-practice@my-studio-os --scope user --keep-data`, then `claude plugin list --json > <setup>/adoption/plugins/list.json` and `node tools/installed.mjs undo <setup> pack-learning-lessons-explanations-practice --yes --plugins-json <setup>/adoption/plugins/list.json`, then `node tools/plugin-snapshot.mjs --remove <setup> learning-lessons-explanations-practice --yes`, and add the row to `adoption/decisions.md`. When no kit plugin is left, `claude plugin marketplace remove my-studio-os`, and the snapshot folder can go.
 
 ## Watch out
 

@@ -58,18 +58,39 @@ The pack has no agents and no stubs, so there are no further questions.
 4. **you:** install `node` and Chrome if Detect did not find them. A command that installs software is handed to you to type; Claude does not run it.
 5. **Claude:** records the decision, the scope, the tools found and the undo in `adoption/decisions.md`.
 
+**Or as a Claude Code plugin**, in place of step 3. The plugin is the whole domain as it is: ADOPT, never ADAPT, with no agents, about 34 tokens every session (estimate: the entry's description; names are not counted, and plugin step 3's `claude plugin details` gives Claude Code's own figure), for every project (`--scope user`), whatever you answered to "Where?". In a plugin every name starts with `engineering-testing-performance-code-design:`. If this domain is already in your skills folder as a copy, take the copy out first (its Undo): both would load, under two names. A plugin from a folder loads from that folder at every session start, so it is installed from a snapshot in your setup holding the files checked before your scan, never from the kit folder itself, where a later `git pull` would change it unscanned.
+
+1. **Claude:** before the scan in step 1, runs `claude plugin marketplace list --json`: a `my-studio-os` whose `path` is not `<setup>/adoption/plugins` stops the route here (uninstall each `<name>@my-studio-os` that `claude plugin list --json` shows, then `claude plugin marketplace remove my-studio-os`). Then `node tools/plugin-snapshot.mjs . <setup> engineering-testing-performance-code-design`, shown to you: it checks the kit's plugin file by file against the pack (the entry with its skills), refuses any other file and any `plugin.json` key that could load more, and prints a hash.
+2. **Claude:** after step 2, on your yes, runs it again with `--yes --expect <that hash>`: it writes the snapshot only if the files are still those it checked before your scan. A refusal or an error stops the route, with nothing installed.
+3. **Claude:** runs `claude plugin marketplace add <setup>/adoption/plugins` if it is not there yet, `claude plugin install engineering-testing-performance-code-design@my-studio-os --scope user` on your yes, and `claude plugin details engineering-testing-performance-code-design@my-studio-os`, shown to you: 1 skill (the entry) and 0 agents, no hooks, no MCP servers, no LSP servers. Anything else stops the route.
+4. **Claude:** runs `claude plugin list --json > <setup>/adoption/plugins/list.json` in the setup, adds the row to `adoption/decisions.md` and records it: `node tools/installed.mjs record <setup> pack-engineering-testing-performance-code-design ADOPT --plugin engineering-testing-performance-code-design@my-studio-os --plugin-version <its version in list.json> --scope user`; then `node tools/installed.mjs check <setup> pack-engineering-testing-performance-code-design --plugins-json <setup>/adoption/plugins/list.json`: anything but "it loads from its snapshot folder" stops the route, through the Undo. The plugin loads in a new session, or after `/reload-plugins`.
+
+**If a first install stops after plugin step 2, before step 4's record** (an update stops through the Undo): Claude runs `claude plugin uninstall engineering-testing-performance-code-design@my-studio-os --scope user --keep-data` if it was installed, then `node tools/plugin-snapshot.mjs --remove <setup> engineering-testing-performance-code-design --yes`, and adds a row to `adoption/decisions.md` saying why.
+
+**To update the plugin:** `git pull` in the kit folder first, then plugin step 1, steps 1 to 2 (a new scan first) and plugin step 2; then `claude plugin marketplace update my-studio-os` and plugin steps 3 (from `claude plugin details`) and 4 again.
+
 ## Check
 
 1. The files exist at the paths you chose.
+
+   Without Claude, on either route, a copy or the plugin, the entry's `name:` and `description:` lines:
+
+   ```check
+   run: grep -cE '^(name: engineering-testing-performance-code-design[[:space:]]*|description: .+)$' "$(entry engineering-testing-performance-code-design/SKILL.md skills/engineering-testing-performance-code-design/SKILL.md)"
+   expect: 2
+   ```
+
 2. **you:** in a new session, say "my page feels slow to load, find out why". Expected: Claude reads the entry, opens the performance skill, says it will measure first, and names the measurement it will take (a Lighthouse audit or a trace) before it changes anything.
 3. For the browser skill: "open my local page and tell me what errors are in the console". Expected: Claude says which DevTools connection it needs; if none is set up, it tells you how and waits for your yes.
 4. If Claude proposes fixes without a measurement, the item is not done: the plan row stays unticked, and the folder name is the first thing to look at.
+- **As a plugin:** plugin step 4's list and check, with the same answer; the rest of the Check is the same.
 
 ## Undo
 
 - **Claude:** deletes the `engineering-testing-performance-code-design` folder from `skills/`.
 - **you:** if you added the DevTools connection, remove its entry from `.mcp.json` or your Claude settings.
 - **Claude:** adds a row to `adoption/decisions.md` saying it was removed.
+- **If it came in as a plugin:** `node tools/installed.mjs undo <setup> pack-engineering-testing-performance-code-design` shows what goes and prints the command; run `claude plugin uninstall engineering-testing-performance-code-design@my-studio-os --scope user --keep-data`, then `claude plugin list --json > <setup>/adoption/plugins/list.json` and `node tools/installed.mjs undo <setup> pack-engineering-testing-performance-code-design --yes --plugins-json <setup>/adoption/plugins/list.json`, then `node tools/plugin-snapshot.mjs --remove <setup> engineering-testing-performance-code-design --yes`, and add the row to `adoption/decisions.md`. When no kit plugin is left, `claude plugin marketplace remove my-studio-os`, and the snapshot folder can go.
 
 ## Watch out
 

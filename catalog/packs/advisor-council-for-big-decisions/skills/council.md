@@ -9,11 +9,12 @@ metadata:
 
 # /council — convene the Studio Council
 
-The Council is the studio's cast of persona-agents (`.claude/agents/`). Board:
+The Council is the studio's cast of persona-agents (`.claude/agents/`, or this domain's plugin). Board:
 `lorn-founder` (Founder) · `midas-treasurer` (Treasurer) · `atlas-operator` (Operator) · `marie-architect` (Architect)
 · `jony-designer` (Designer) · `karen-skeptic` (Skeptic) · `fred-advocate` (User's Advocate) · `saul-counsel`
-(Counsel, on-call). Crew: `sherlock-researcher` (Researcher) · `bob-builder` (Builder) · `linus-reviewer`
-(Reviewer). Each seat is one agent file in `.claude/agents/`, and its `description` names its lens.
+(Counsel, on-call). Installed as a plugin, each Board seat's name starts with `advisor-council-for-big-decisions:`, so `karen-skeptic` is `advisor-council-for-big-decisions:karen-skeptic`; the Crew stays as it is.
+Crew: `sherlock-researcher` (Researcher) · `bob-builder` (Builder) · `linus-reviewer`
+(Reviewer). Each seat is one agent file, in `.claude/agents/` or in this domain's plugin, and its `description` names its lens.
 Convene only the seats that are installed; name any seat you skipped in the brief.
 
 There are two modes: **Quick council** (default — one round, fast) and **Debate** (multi-round, the seats argue it out). Use Quick for most decisions; Debate for the big forks.

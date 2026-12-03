@@ -71,6 +71,14 @@ Nothing beyond Claude Code.
 1. The file exists at the place you chose, `.claude/skills/writing-great-skills/SKILL.md` or `~/.claude/skills/writing-great-skills/SKILL.md`, with `GLOSSARY.md` beside it.
 2. In a new session, saying one of the trigger phrases from its new description together with one of your own skills, for example "improve this skill: `<path to a SKILL.md>`", should make Claude use writing-great-skills before it answers, and the answer uses at least one of the skill's terms: one trigger per branch, a completion criterion, a no-op.
 
+For ADOPT and ADAPT, `tools/check-setup.mjs` counts the installed copy's `name:` and `description:` lines:
+
+```check
+when: ADOPT ADAPT
+run: grep -cE '^(name: writing-great-skills[[:space:]]*|description: .+)$' "$(installed writing-great-skills/SKILL.md)"
+expect: 2
+```
+
 If Claude answers without using the skill, the description's triggers do not match how you ask: the plan row stays unticked, and Claude rewrites the triggers with you.
 
 ## Undo

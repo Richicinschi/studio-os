@@ -70,6 +70,14 @@ The menu marks the item **have** when a `writing-plans` skill exists at either l
 1. The file is in place: `test -f <scope>/writing-plans/SKILL.md && echo present` prints `present`, where `<scope>` is the repository's `.claude/skills` or `~/.claude/skills`.
 2. **you:** in a new session, with an approved spec or design document, say "write the plan for <its path>". Claude starts with "I'm using the writing-plans skill to create the implementation plan.", saves a file in your plan folder whose header names the Goal, Architecture, Tech Stack and Spec, and writes tasks whose steps are `- [ ]` checkboxes, each command followed by an `Expected:` line. It ends by giving you the path and asking you to review the plan.
 
+For ADOPT and ADAPT, `tools/check-setup.mjs` counts the installed copy's `name:` and `description:` lines:
+
+```check
+when: ADOPT ADAPT
+run: grep -cE '^(name: writing-plans[[:space:]]*|description: .+)$' "$(installed writing-plans/SKILL.md)"
+expect: 2
+```
+
 If either check fails, the item is not done: the plan row stays unticked. A skill of the same name in your user folder wins over a project copy (docs/facts.md), so check which copy answered.
 
 ## Undo

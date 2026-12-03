@@ -74,6 +74,14 @@ The menu marks the item **have** when an `improve` skill exists at either level,
 1. The files are in place: `test -f <scope>/improve/SKILL.md && test -d <scope>/improve/references && echo present` prints `present`.
 2. **you:** in a new session, in a repository, say "audit this repo and write plans". Claude starts with recon: your README, your instruction file, the configuration and the exact build and test commands. Then it shows a table of findings ranked by leverage and asks which to turn into plans, before it writes any. Afterwards `git status` shows no change outside `plans/` (or `advisor-plans/`).
 
+For ADOPT and ADAPT, `tools/check-setup.mjs` counts the installed copy's `name:` and `description:` lines:
+
+```check
+when: ADOPT ADAPT
+run: grep -cE '^(name: improve[[:space:]]*|description: .+)$' "$(installed improve/SKILL.md)"
+expect: 2
+```
+
 If Claude edits a source file, or writes plans before you pick findings, the item is not done: the plan row stays unticked.
 
 ## Undo

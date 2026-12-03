@@ -73,6 +73,14 @@ The menu marks the item **have** when a `brainstorming` skill exists at either l
 2. The copy sends nothing out: `grep -c "<img" <scope>/brainstorming/scripts/server.cjs` prints `0`.
 3. **you:** in a new session inside a project, say "let's brainstorm <a small change you want>". Claude reads the relevant files first, then replies with one question about what you want, and ends its message on that question. It writes no file and changes no code.
 
+For ADOPT and ADAPT, `tools/check-setup.mjs` counts the installed copy's `name:` and `description:` lines:
+
+```check
+when: ADOPT ADAPT
+run: grep -cE '^(name: brainstorming[[:space:]]*|description: .+)$' "$(installed brainstorming/SKILL.md)"
+expect: 2
+```
+
 If a check fails, or Claude starts building in check 3, the item is not done: the plan row stays unticked. A skill of the same name in your user folder wins over a project copy (docs/facts.md), so when the answer looks wrong, check which copy answered.
 
 ## Undo

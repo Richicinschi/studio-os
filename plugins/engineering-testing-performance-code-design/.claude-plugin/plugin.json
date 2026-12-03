@@ -1,0 +1,9 @@
+{
+  "name": "engineering-testing-performance-code-design",
+  "version": "4.0.0",
+  "description": "Use when the user tests a web page in a real browser, speeds up slow code or pages, or wants help shaping the structure of a codebase.",
+  "license": "MIT",
+  "author": {
+    "name": "Studio OS"
+  }
+}

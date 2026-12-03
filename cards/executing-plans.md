@@ -79,6 +79,14 @@ The menu marks the item **have** when an `executing-plans` skill exists at eithe
 1. **Claude:** inside one of your repositories, writes a one-task test plan to a temporary file outside it (a heading `### Task 1: check` and one line under it), then runs `bash <scope>/executing-plans/scripts/task-start <that file> 1`. Expected, two lines: `brief: <repo>/.studio-work/sdd/<plan name>/task-1-brief.md` and `base: <the commit id of HEAD>`. `git status` shows nothing new, because the workspace ignores itself. Then Claude deletes the test plan and that workspace folder.
 2. **you:** in a new session, say "execute the plan at <path> inline". Before Task 1, Claude creates `progress.md` in that plan's workspace, whose first line is `# SDD ledger — plan: <path>`.
 
+For ADOPT and ADAPT, `tools/check-setup.mjs` counts the installed copy's `name:` and `description:` lines:
+
+```check
+when: ADOPT ADAPT
+run: grep -cE '^(name: executing-plans[[:space:]]*|description: .+)$' "$(installed executing-plans/SKILL.md)"
+expect: 2
+```
+
 If either check fails, the item is not done: the plan row stays unticked. An error naming `subagent-driven-development/scripts` means the scripts are not where `task-start` looks for them.
 
 ## Undo

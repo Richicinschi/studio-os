@@ -15,7 +15,7 @@
 
 <br>
 
-**Studio OS** is an adoption kit for Claude Code: how one solo studio works with Claude, written down so you can take the parts that fit your own work.
+**sOS** (Studio OS) is an adoption kit for Claude Code: how one solo studio works with Claude, written down so you can take the parts that fit your own work.
 
 It is a protocol, not a collection to copy and not an installer. Your own Claude looks at your setup read-only, fits a menu to your work, installs each item only on your yes, and then proves it worked: a fresh session answers "where did we stop?" from your files. To see that proof first, take the short path, "Start with continuity": the scanner, a front door and a handoff note, in one sitting.
 
@@ -68,6 +68,8 @@ It fits software, data and machine-learning work as well, and leaves out what do
 ## What the protocol can install
 
 Practices (written habits, and the small files and hooks that keep them), core skills, agents, and domains (packs of skills for one kind of job). The [feature menu](catalog/FEATURES.md) lists them with their cost in context.
+
+Each domain also comes as a Claude Code plugin, from your own kit folder: its domain card has `tools/plugin-snapshot.mjs` write it into a snapshot in your setup, a marketplace of its own, after your scan, only if its files are unchanged since a check made before your scan. Never add the kit folder or GitHub as a marketplace: a plugin from a folder loads from it at every session start, so the next pull would change it unscanned.
 
 ## Quick start
 

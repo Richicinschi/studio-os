@@ -43,7 +43,7 @@ export function groupOf(file, manifest) {
   let m;
   if ((m = p.match(/^catalog\/skills\/([^/]+)\//))) return `skill:${m[1]}`;
   if ((m = p.match(/^catalog\/agents\/([^/]+)\.md$/))) return `agent:${m[1]}`;
-  if ((m = p.match(/^catalog\/packs\/([^/]+)\//))) return `pack:${m[1]}`;
+  if ((m = p.match(/^(?:catalog\/packs|plugins)\/([^/]+)\//))) return `pack:${m[1]}`;
   if ((m = p.match(/^cards\/pack-([^/]+)\.md$/))) return `pack:${m[1]}`;
   if ((m = p.match(/^\.claude\/skills\/([^/]+)\//))) return `kit skill:${m[1]}`;
   const items = (manifest?.items || []).filter((it) => it.status !== 'private');

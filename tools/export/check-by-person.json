@@ -1,0 +1,23 @@
+{
+  "baseline-before-claim": "Its rule is in the person's own words, and the check is whether a new session asks for the baseline before calling a result better.",
+  "claude-ai-project": "It lives in a claude.ai Project, outside the setup folder, and the check is the first answer in a new chat there.",
+  "coding-guidelines": "The guidelines go into a file the person chooses and may reword, and the check is whether a new session states its assumptions before it edits.",
+  "context-habits": "The check is whether a fresh session answers where work stopped from the newest handoff note, which only a session can show.",
+  "git-identity-per-folder": "The check compares a company repository's address with the setup's, and only the person knows where that repository is.",
+  "identity-relationship": "The check is how a fresh session answers and whether it asks before an act on the person's list, which only a session can show.",
+  "identity-soul": "The check is a fresh session's answer from SOUL.md and a diff shown before saving, which only a session can show.",
+  "identity-style": "The check is whether a session's answers follow the person's style file, which only reading them can show.",
+  "identity-user": "The check is a fresh session's answer from USER.md and a diff shown before saving, which only a session can show.",
+  "mcp-least-access": "The check calls `claude mcp` and the server itself, which the check allowlist does not run.",
+  "negative-results": "Its rule is in the person's own words, and the check is whether a new session names a ruled-out idea before planning it again.",
+  "real-data-seed": "The check runs the person's own test command with the seed moved away, which the check allowlist does not run.",
+  "rules-on-demand": "The check reads every file the front door's table names, a loop the check allowlist does not take.",
+  "sealed-holdout": "Its rule is in the person's own words, and the check is whether a new session declines to score on the holdout.",
+  "sensitive-file-deny-rules": "The check is Claude Code refusing a read of a planted file, which only a session shows, and check-setup already confirms the settings key the install recorded.",
+  "session-end-check": "The check runs the hook against two throwaway repositories made for it, which a read-only check block cannot make.",
+  "session-start-status": "The check runs the hook against a throwaway repository made for it, which a read-only check block cannot make.",
+  "setup-check": "It is the check itself: the person asks for it and reads the report, including one run made to fail on purpose.",
+  "skillspector": "The check runs the scanner and the kit's comparer, which the check allowlist does not run.",
+  "success-criteria-first": "Its rule is in the person's own words, and the check is whether a new session asks for the success line before it runs anything.",
+  "verify-before-push": "The check runs the person's own verify script, once green and once made to fail, which the check allowlist does not run."
+}

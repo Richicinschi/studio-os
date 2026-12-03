@@ -28,7 +28,13 @@ stops the run; verifying stays optional, so go on with step 1 whatever it says.
 1. Read their `adoption/decisions.md` (it records the kit version they adopted), their
    `adoption/features.md`, and the kit's `CHANGELOG.md`. When `adoption/installed.json` exists, run
    `node tools/installed.mjs check <setup>` from the kit's folder: for each installed item it says
-   whether the kit's copy changed since their install, and whether their copy changed since. Tell
+   whether the kit's copy changed since their install, and whether their copy changed since. When the
+   record holds a domain as a plugin, first run `claude plugin list --json > <setup>/adoption/plugins/list.json`
+   in the setup and add `--plugins-json <setup>/adoption/plugins/list.json`: it then also says whether
+   each such plugin loads from its snapshot folder. Anything else stops the update for that domain
+   until its card's Undo and plugin steps have put it back; say so. When that command writes no list
+   (no `claude`, or an empty file), run the check without `--plugins-json` and say where the plugins
+   load from could not be checked. Tell
    them, per item the kit changed, why, from the `CHANGELOG.md` sections after their version, and
    whether their copy changed too: then both sides moved, and taking the new version means choosing
    what to keep. When no section names an item the check says changed, say that the kit's copy

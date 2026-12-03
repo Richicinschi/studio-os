@@ -68,6 +68,14 @@ The menu marks the item **have** when `git-cleanup`, or a skill doing the same j
 
 **you:** in a repository with at least one merged branch, type `/git-cleanup`. Expected: Claude gathers the branches and worktrees, shows one analysis grouped into categories (safe to delete, squash-merged, needs review, keep), and stops with a question about what to clean up. Answer that you want nothing deleted. Afterwards, Detect's branch count for that repository is unchanged.
 
+For ADOPT and ADAPT, `tools/check-setup.mjs` counts the installed copy's `name:` and `description:` lines:
+
+```check
+when: ADOPT ADAPT
+run: grep -cE '^(name: git-cleanup[[:space:]]*|description: .+)$' "$(installed git-cleanup/SKILL.md)"
+expect: 2
+```
+
 If it deletes anything before your answer, or starts when you did not type its name, the item is not done: the plan row stays unticked, and Claude removes the skill.
 
 ## Undo

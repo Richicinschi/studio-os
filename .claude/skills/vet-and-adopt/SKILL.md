@@ -171,6 +171,17 @@ The adopter decides. Apply nothing before they do.
   studio's too: read them with the adopter and swap any that name a tool or a path they do not use.
   On claude.ai a pack goes in as a zip built by `node tools/upload-bundle.mjs <id> --out <folder>`:
   the entry and the skills, with no agents.
+  As a Claude Code plugin, a domain's files are the pack's files placed the same way, in the kit's
+  `plugins/<id>/`, all of them, agents included, so it is ADOPT only. A plugin from a folder loads
+  from that folder at every session start, so it never comes from GitHub or from the kit folder
+  itself. Before the scan (step 1), `node tools/plugin-snapshot.mjs . <setup> <id>` proves the kit's
+  `plugins/<id>/` byte-equal to the pack as placed, stubs and agents included, with nothing else in
+  it, and prints a hash; after the scan, the same command with `--yes --expect <hash>` writes the
+  snapshot folder `<setup>/adoption/plugins/` only if those files are unchanged (a change made during
+  the scan and undone before the write is not seen). Add the marketplace from that snapshot and install it as its card says. The
+  tool's check takes the place of "Then scan what was installed": the folder that loads, the
+  `readFromFolder` that `claude plugin list --json` prints, must be the snapshot's
+  `plugins/<id>/`, or the route stops. An update replaces the snapshot's copy only after a new scan.
 - **MCP servers:** add one with `claude mcp add` at the narrowest scope that works, local first, and
   pass secrets as environment variables or `${VAR}` references, never as text in a shared `.mcp.json`
   (`docs/facts.md`, "Claude Code: MCP servers"). A sign-in the server needs is handed over as a `!`
@@ -271,6 +282,7 @@ Assessment" table. The other forms:
   when it was skipped before the scan.
 - **FOLD:** `kit: <verdict> <score>/100 · installed: n/a: folded into <file>`.
 - **An MCP server or a claude.ai upload:** `kit: <verdict> <score>/100 · installed: n/a: nothing installed on disk`.
+- **A domain as a Claude Code plugin:** `kit: <verdict> <score>/100 · installed: unchanged since the check before the scan (plugin-snapshot)`.
 - **A practice or any item with no files:** `n/a: no files`.
 
 ### The install record
@@ -311,8 +323,9 @@ recorded the same file or key. Every removal and every edit waits for their yes.
 
 1. A **created** file that is `unchanged`, and that no other item recorded, is removed on their yes,
    the whole list in one question: `node tools/installed.mjs undo <setup> <id>` prints that list and
-   what it leaves, and removes nothing; after their yes, the same with `--yes` removes those files and
-   the folders the install made, once empty, and records the item UNDONE when nothing is left.
+   what it keeps, and removes nothing; after their yes, the same with `--yes` moves those files to
+   `adoption/removed/<time>/` (`node tools/installed.mjs restore <setup> <time> --yes` puts them back),
+   removes the folders the install made, once empty, and records the item UNDONE when nothing is kept.
 2. A `changed` or `added` file holds work done after the install. Show how it differs from the kit's
    copy with `node tools/compare-install.mjs` (an adapted file differs anyway), and ask before
    removing it.

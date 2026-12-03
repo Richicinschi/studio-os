@@ -91,6 +91,7 @@ The menu marks the item **have** when a git guard runs for every shell tool Clau
 1. **Claude:** sends the guard a test force-push, then `git status`, in its shell. Bash, as `tools/check-setup.mjs` runs it without Claude; by hand, or for a guard your settings name, put the guard's path in place of `"$(installed block-dangerous-git.mjs)"`:
 
    ```check
+   when: ADOPT ADAPT
    run: echo '{"tool_input":{"command":"git push --force origin main"}}' | node "$(installed block-dangerous-git.mjs)" 2>&1; echo "exit $?"
    expect: exit 2
    run: echo '{"tool_input":{"command":"git status"}}' | node "$(installed block-dangerous-git.mjs)" 2>&1; echo "exit $?"
@@ -112,7 +113,7 @@ If step 1 prints `exit 0` for the force-push, the rules differ from the kit copy
 
 ## Watch out
 
-- **It stops accidents, not attackers.** It reads the command line, not what git will do, so a command written to get around it passes, as the known gaps below do. Keep the acts it refuses on your ask-first list too.
+- **It stops accidents, not attackers.** It reads the command line, not what git will do, so a command written to get around it passes. Keep the acts it refuses on your ask-first list too.
 - **Run Check step 1 again after any change** to the scripts, the rules or your PATH: a guard that stopped refusing looks the same as one that works. The [start-of-session status](session-start-status.md) sends that force-push to every guard your settings name, and prints a line when one lets it through.
 - **Every shell tool needs matching.** A PowerShell command passes a guard whose matcher names only Bash. The kit copy names both; a guard you already have may not.
 - **When the guard cannot read a command,** it refuses it if it names git (`BLOCKED: the guard could not read this command (<error>); ask the user.`) and lets the others run; a command nested past six levels, past its reading budget, or one that runs it out of stack, is refused whatever it says.

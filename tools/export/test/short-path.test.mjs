@@ -36,6 +36,20 @@ test('the drill\'s continuity mode takes the scanner, the front door and the han
   assert.match(flat(drill), /"Update my adoption" or "what is new in the kit" means \*\*update mode\*\*/);
 });
 
+// Run 13: the adopter could not run commands, so Detect's version checks never ran; the card recommended an
+// option only for what Detect found, and the drill chose the by-hand option itself, unasked.
+test('the scanner\'s install question is asked whatever Detect found, a Detect that could not run reads as not found, and only the adopter picks', () => {
+  const card = flat(read('cards/skillspector.md'));
+  const ask = card.slice(card.indexOf('## Ask'), card.indexOf('## Needs'));
+  assert.match(ask, /asked whatever Detect found, also when its two version checks could not run/);
+  assert.match(ask, /a check that could not run counts as "not found"/);
+  assert.match(ask, /Claude never picks an option for you, the by-hand one included/);
+  const mode = flat(read('.claude/skills/drill-to-adopt/modes/continuity.md'));
+  const step = mode.slice(mode.indexOf('3. **The scanner**'), mode.indexOf('4. **The front door**'));
+  assert.match(step, /Ask its install question whatever Detect found, also when its checks could not run/);
+  assert.match(step, /never choose an option for them/);
+});
+
 test('the README names the short path before its first table, and shows the protocol and the ways in before what the protocol can install', () => {
   const readme = read('README.md');
   const at = (s) => { const i = readme.indexOf(s); assert.ok(i >= 0, s); return i; };

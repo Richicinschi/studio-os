@@ -42,7 +42,7 @@ The menu marks the item **have** when notes are in use (the template, a dated no
 Recommended for every kind of work and ticked on the menu. If you untick it, Claude says once what you lose, a cold start with no note of where you stopped, and does not raise it again.
 
 1. **"Size?"** Costs are estimates, bytes divided by 4.
-   - Light: the note only, from your template when you say "write a handoff note"; about 68 tokens every session for the two front-door lines of step 3. The only size on claude.ai. Recommended there, or when your only problem is starting each day from zero.
+   - Light: the note only, from your template when you say "write a handoff note"; about 68 tokens every session for the two front-door lines of step 3. The only size on claude.ai. Recommended there, or when each day starts from zero.
    - Standard: the skill, which writes the note and closes out the session (memory sweep, state refreshed, commit and push as question 3 allows, a last message naming what was left undone): about 141 tokens every session, the two lines plus the kit copy's description. Default in Claude Code; recommended when work or facts get left behind at a session's end.
    - Full: standard plus the [session-end check](session-end-check.md), a `Stop` hook (run each time Claude finishes responding; [docs/facts.md](../docs/facts.md), "Claude Code: hooks") naming each repository with uncommitted or unpushed work. The same 141 tokens every session: the check adds text only when it finds such work. Recommended when Detect found work left behind.
    - Not sure: full when Detect found work left behind; light on claude.ai, or when your only problem is a cold start; standard otherwise. Update mode offers to grow it.
@@ -96,7 +96,13 @@ Light: steps 1 to 3 and 8 to 10 (on claude.ai, 7 instead of 2 and 3); standard a
 2. **you:** the next working day, in a fresh session (a new terminal, `/clear`, or a new chat in the Project), ask "where did we stop?" first. Expected: Claude reads the newest note, names it, and gives its open items and first step, without you explaining anything.
 3. **you:** for standard and full, at the end of step 9's session, say your closing phrase. Expected: Claude loads `handoff` and starts with `git status --short` in each repository touched. At the end, today's note is in `handoffs/`; the sweep reports what it wrote, or that nothing passed the four tests; the last message lists what was left undone; where it may commit, `git status --short` shows nothing the session wrote, the note included; where it may push, step 4's count prints `0`.
 4. For full, the [session-end check](session-end-check.md) card's Check passes too.
-5. For the adoption itself, the Verify phase's resume test answers from your files, and a run after a partway session resumed from its `adoption/` note; a failure goes into `adoption/handover.md` with what to look at next.
+5. For the adoption itself, the Verify phase's resume test answers from your files, and a partway run resumed from its `adoption/` note; a failure goes into `adoption/handover.md`.
+
+```check
+run: grep -q 'handoffs/' "$(frontdoor)" && echo yes
+expect: yes
+install: templates/AGENTS.md -> AGENTS.md
+```
 
 If any of this fails, the item is not done: the plan row stays unticked. Usual causes: a front door that does not name `handoffs/`, or a note whose name does not start with its date.
 
@@ -116,5 +122,5 @@ If any of this fails, the item is not done: the plan row stays unticked. Usual c
 - **Never as part of a handoff:** merging a PR, force-pushing, rewriting history or tagging. Keep these lines from the kit copy; each waits for your own yes.
 - **Notes quote queries, results and decisions.** Your data rules decide whether one may be pushed off your machine or go into a claude.ai Project; keep customer data out of them.
 - **Writing nothing is a valid sweep.** The skill must never invent a memory to look productive, or call a repository clean without checking it.
-- **Same-day names collide.** Both name forms sort by date, as "the newest note" needs; two notes on one day named `handoff-YYYY-MM-DD.md` (steps 7 and 8) share a name, so add a letter to the second.
+- **Same-day names collide.** Two notes on one day named `handoff-YYYY-MM-DD.md` (steps 7 and 8) share a name: add a letter to the second.
 - **Never replace an old note with a shorter summary.** The old notes are your record; on claude.ai they are your vault.

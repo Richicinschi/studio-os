@@ -12,23 +12,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { recordItem, undoItem, readRecord } from '../../installed.mjs';
 import { checkItems, checkItemsText, parseChecks } from '../../check-setup.mjs';
+import { placement } from '../placement.mjs';
 
 const KIT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const dirs = (rel) => (existsSync(path.join(KIT, rel)) ? readdirSync(path.join(KIT, rel), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort() : []);
 
-// What each item copies, as [kit path, setup path] pairs, by vet-and-adopt's rules.
-function copies(kind, id) {
-  if (kind === 'skill') return [[`catalog/skills/${id}`, `.claude/skills/${id}`]];
-  if (kind === 'agent') return [[`catalog/agents/${id}.md`, `.claude/agents/${id}.md`]];
-  const root = `catalog/packs/${id}`;
-  const out = [[`${root}/SKILL.md`, `.claude/skills/${id}/SKILL.md`]];
-  if (existsSync(path.join(KIT, root, 'skills'))) out.push([`${root}/skills`, `.claude/skills/${id}/skills`]);
-  for (const stub of dirs(`${root}/stubs`)) out.push([`${root}/stubs/${stub}/SKILL.md`, `.claude/skills/${stub}/SKILL.md`]);
-  if (existsSync(path.join(KIT, root, 'agents'))) {
-    for (const a of readdirSync(path.join(KIT, root, 'agents')).filter((f) => f.endsWith('.md')).sort()) out.push([`${root}/agents/${a}`, `.claude/agents/${a}`]);
-  }
-  return out;
-}
+// What each item copies, as [kit path, setup path] pairs, by vet-and-adopt's rules (placement.mjs).
+const copies = (kind, id) => placement(kind, id, KIT).map(([from, to]) => [from, `.claude/${to}`]);
 
 const items = [
   ...dirs('catalog/skills').map((id) => ({ card: id, pairs: copies('skill', id) })),
@@ -36,11 +26,15 @@ const items = [
     .map((f) => ({ card: f.slice(0, -3), pairs: copies('agent', f.slice(0, -3)) })),
   ...dirs('catalog/packs').map((id) => ({ card: `pack-${id}`, pairs: copies('pack', id) })),
 ];
-// Cards that say in their check block how the kit's own files install, for this test.
-const shipped = new Set(items.map((i) => i.card));
+// Cards that say in their check block how the kit's own files install, for this test; a shipped item's card
+// adds what its steps also write, such as a front door its block reads.
 for (const f of readdirSync(path.join(KIT, 'cards')).filter((n) => n.endsWith('.md')).sort()) {
   const { install } = parseChecks(readFileSync(path.join(KIT, 'cards', f), 'utf8'));
-  if (install.length && !shipped.has(f.slice(0, -3))) items.push({ card: f.slice(0, -3), pairs: install.map((i) => [i.from, i.to]) });
+  if (!install.length) continue;
+  const pairs = install.map((i) => [i.from, i.to]);
+  const item = items.find((i) => i.card === f.slice(0, -3));
+  if (item) item.pairs.push(...pairs);
+  else items.push({ card: f.slice(0, -3), pairs });
 }
 
 // Every path under the setup but the adoption record, with each file's bytes.
@@ -77,7 +71,7 @@ for (const item of items) {
     assert.equal(result.status, 'pass', checkItemsText([result]));
     assert.ok(result.files > 0);
     const done = undoItem(setup, item.card, { kit: KIT });
-    assert.deepEqual(done.left, []);
+    assert.deepEqual(done.keep, []);
     assert.equal(done.undone, true);
     assert.deepEqual(snapshot(setup), before);
     assert.equal(readRecord(setup).items[0].decision, 'UNDONE');

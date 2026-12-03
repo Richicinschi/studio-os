@@ -27,7 +27,7 @@ It is not an installer. Nothing here changes your setup on its own: you adopt it
 | Phase 4, Install | `vet-and-adopt` and the decisions template | 6,300 |
 | Phase 5, Verify | the handover template | 1,300 |
 
-Not counted in the table: the card of each item Claude asks about or installs, read in phases 2 to 5 (the median card is about 2,600 tokens); the menu, read in phase 2 instead when you said no to the audit (about 13,500); what the audit and the Detect checks print; what Claude reads in your setup; and Claude Code's own instructions and tools.
+Not counted in the table: the card of each item Claude asks about or installs, read in phases 2 to 5 (the median card is about 2,900 tokens); the menu, read in phase 2 instead when you said no to the audit (about 13,500); what the audit and the Detect checks print; what Claude reads in your setup; and Claude Code's own instructions and tools.
 
 **What you leave with.** At the end of the first wave: those items installed and checked, and a new session in your setup answering "where did we stop?" from your own files, not from the chat. If you stop after the plan: three files in your setup's `adoption/` folder (what your setup holds today, what you chose, and the plan), with nothing installed yet.
 
@@ -119,6 +119,8 @@ The adoption is run by the kit's own skill `drill-to-adopt`, called "the drill" 
 3. **Spec and plan** (Claude writes, you approve): what you chose and how it fits your work, then one plan row per item, in waves. The first wave holds at most about 8 items; the rest wait for a later wave, and nothing you chose is dropped. Writes `adoption/spec.md` and `adoption/plan.md`.
 4. **Install** (the first wave, row by row, each on your yes): row 1 is always the scanner, SkillSpector, so it arrives right before the first thing it checks. If your setup folder is empty or new, row 2 builds it from the kit's templates (`setup-workspace`). If you already have skills or plugins that were never scanned, a row scans them, read-only. Then `handoff`, so your next session starts where this one stopped. Then each item is scanned, you decide, and it goes into your setup, written in your words for your tools. Once the basics are in, Claude asks you to open a second terminal, start Claude Code in your setup, and ask the question you came with, so you see it work. Writes `adoption/decisions.md`.
 5. **Verify** (at the end of the first wave, in the same sitting, and again after each later wave): every item is shown working; a fresh session, started in your setup folder, is asked "where did we stop?" and must answer from your files; and what loads into every session is estimated again. Writes `adoption/handover.md`: what you have now, what still waits on you, and how to resume tomorrow.
+
+**Domains as plugins.** In Claude Code a domain can also come in as a Claude Code plugin, installed from a snapshot in your setup's `adoption/plugins/`, which the kit's `tools/plugin-snapshot.mjs` writes after checking the plugin byte for byte against the domain's files, and only if those files are unchanged since that check, made before your scan; its card gives the lines and says what the plugin brings. On claude.ai the copy is the way.
 
 At each change of phase, Claude says where you are, for example "Phase 2 of 5, Decide", with the time left in the sitting (an estimate).
 
@@ -269,6 +271,23 @@ Primary key fingerprint: 991E 1809 86B7 7CE9 9299  3AEB 2E92 6BA8 8C6D 6423
 ## When the kit changes
 
 Pull the kit (`git pull` in its folder), check it with `git verify-commit HEAD` in the same folder (the key stays imported; [Check that your copy is the release](#check-that-your-copy-is-the-release) says what a pass shows), read the top of `CHANGELOG.md`, open Claude Code in it as in step 3, and say "Update my adoption." The drill reads your `adoption/` folder and asks only about what is new or changed.
+
+## Taking it out again
+
+Each item you took is recorded in your setup's `adoption/installed.json`, and its card's Undo says how to take it out. What an install wrote by itself can be taken out from the kit's folder, after a preview:
+
+```bash
+cd "$HOME/studio-os"
+node tools/installed.mjs undo "$HOME/claude-setup" <item>
+```
+
+The preview changes nothing. Per item it lists each file it would remove, and each one it keeps with the reason: a file you changed or added since the install, a file the item edited rather than created (your `CLAUDE.md`, say), anything in `adoption/`, a file another item also wrote, a file reached through a link, a folder that holds a file the record does not name, and every settings key. The card's Undo takes out what is kept. `--all` in place of an item takes out every item, the newest first. Add `--yes` to carry it out: no file is deleted, each one is moved to `adoption/removed/<time>/` with the record as it was, the folders left empty are removed and noted there too, and the last line printed gives the command that puts it all back:
+
+```bash
+node tools/installed.mjs restore "$HOME/claude-setup" <time> --yes
+```
+
+A restore checks first, and moves nothing when a file now sits where one would go back, when the way there is a link, or when something was recorded since the undo; it names each path. After two undos, restore the newer one first. A domain you added as a plugin is taken out by Claude Code, with `claude plugin uninstall <domain>@my-studio-os --scope user --keep-data`, which keeps the plugin's data folder; the undo prints that command, and records the domain as undone once `claude plugin list --json` no longer lists it (`--plugins-json <a file holding that list>`). A restore does not install a plugin again. The undo took the domain out of the snapshot too, so for each plugin the record gives back it names the domain card's plugin steps 1 to 4, to run after the restore, with a new scan, without step 4's record (the restore put it back). Claude Code keeps the old copy of a plugin for 14 days; installing it again takes the version your snapshot holds then.
 
 ## What is in this repo
 

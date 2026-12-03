@@ -60,17 +60,38 @@ The menu marks the domain **have** when the pack's folder exists; **partly** whe
 3. **Claude:** copies the entry `SKILL.md` and the `skills/` folder to `<where>/skills/marketing-copy-emails-seo-signups/`. The pack has no agents and no standalone stubs. It shows the list first and saves on your yes.
 4. **Claude:** records the decision, the scope and the undo in `adoption/decisions.md`.
 
+**Or as a Claude Code plugin**, in place of step 3. The plugin is the whole domain as it is: ADOPT, never ADAPT, with no agents, about 57 tokens every session (estimate: the entry's description; names are not counted, and plugin step 3's `claude plugin details` gives Claude Code's own figure), for every project (`--scope user`), whatever you answered to "Where?". In a plugin every name starts with `marketing-copy-emails-seo-signups:`. If this domain is already in your skills folder as a copy, take the copy out first (its Undo): both would load, under two names. A plugin from a folder loads from that folder at every session start, so it is installed from a snapshot in your setup holding the files checked before your scan, never from the kit folder itself, where a later `git pull` would change it unscanned.
+
+1. **Claude:** before the scan in step 1, runs `claude plugin marketplace list --json`: a `my-studio-os` whose `path` is not `<setup>/adoption/plugins` stops the route here (uninstall each `<name>@my-studio-os` that `claude plugin list --json` shows, then `claude plugin marketplace remove my-studio-os`). Then `node tools/plugin-snapshot.mjs . <setup> marketing-copy-emails-seo-signups`, shown to you: it checks the kit's plugin file by file against the pack (the entry with its skills), refuses any other file and any `plugin.json` key that could load more, and prints a hash.
+2. **Claude:** after step 2, on your yes, runs it again with `--yes --expect <that hash>`: it writes the snapshot only if the files are still those it checked before your scan. A refusal or an error stops the route, with nothing installed.
+3. **Claude:** runs `claude plugin marketplace add <setup>/adoption/plugins` if it is not there yet, `claude plugin install marketing-copy-emails-seo-signups@my-studio-os --scope user` on your yes, and `claude plugin details marketing-copy-emails-seo-signups@my-studio-os`, shown to you: 1 skill (the entry) and 0 agents, no hooks, no MCP servers, no LSP servers. Anything else stops the route.
+4. **Claude:** runs `claude plugin list --json > <setup>/adoption/plugins/list.json` in the setup, adds the row to `adoption/decisions.md` and records it: `node tools/installed.mjs record <setup> pack-marketing-copy-emails-seo-signups ADOPT --plugin marketing-copy-emails-seo-signups@my-studio-os --plugin-version <its version in list.json> --scope user`; then `node tools/installed.mjs check <setup> pack-marketing-copy-emails-seo-signups --plugins-json <setup>/adoption/plugins/list.json`: anything but "it loads from its snapshot folder" stops the route, through the Undo. The plugin loads in a new session, or after `/reload-plugins`.
+
+**If a first install stops after plugin step 2, before step 4's record** (an update stops through the Undo): Claude runs `claude plugin uninstall marketing-copy-emails-seo-signups@my-studio-os --scope user --keep-data` if it was installed, then `node tools/plugin-snapshot.mjs --remove <setup> marketing-copy-emails-seo-signups --yes`, and adds a row to `adoption/decisions.md` saying why.
+
+**To update the plugin:** `git pull` in the kit folder first, then plugin step 1, steps 1 to 2 (a new scan first) and plugin step 2; then `claude plugin marketplace update my-studio-os` and plugin steps 3 (from `claude plugin details`) and 4 again.
+
 ## Check
 
 1. The files exist at the paths you chose, including the sixteen skill files under `skills/`.
+
+   Without Claude, on either route, a copy or the plugin, the entry's `name:` and `description:` lines:
+
+   ```check
+   run: grep -cE '^(name: marketing-copy-emails-seo-signups[[:space:]]*|description: .+)$' "$(entry marketing-copy-emails-seo-signups/SKILL.md skills/marketing-copy-emails-seo-signups/SKILL.md)"
+   expect: 2
+   ```
+
 2. **you:** in a new session, say "I want a welcome email series for people who start my free trial". Expected: Claude opens the pack's entry, picks the emails skill, reads it in full, asks about your product and audience, and returns drafts without sending anything.
 3. If Claude writes the emails without opening the pack, the item is not done: the plan row stays unticked, and the folder name is the first thing to look at.
+- **As a plugin:** plugin step 4's list and check, with the same answer; the rest of the Check is the same.
 
 ## Undo
 
 - **Claude:** deletes the `marketing-copy-emails-seo-signups` folder from `skills/`.
 - **you:** remove the zip from claude.ai's skill settings, if you added one.
 - **Claude:** adds a row to `adoption/decisions.md` saying it was removed.
+- **If it came in as a plugin:** `node tools/installed.mjs undo <setup> pack-marketing-copy-emails-seo-signups` shows what goes and prints the command; run `claude plugin uninstall marketing-copy-emails-seo-signups@my-studio-os --scope user --keep-data`, then `claude plugin list --json > <setup>/adoption/plugins/list.json` and `node tools/installed.mjs undo <setup> pack-marketing-copy-emails-seo-signups --yes --plugins-json <setup>/adoption/plugins/list.json`, then `node tools/plugin-snapshot.mjs --remove <setup> marketing-copy-emails-seo-signups --yes`, and add the row to `adoption/decisions.md`. When no kit plugin is left, `claude plugin marketplace remove my-studio-os`, and the snapshot folder can go.
 
 ## Watch out
 

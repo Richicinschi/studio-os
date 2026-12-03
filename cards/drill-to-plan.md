@@ -72,6 +72,14 @@ The menu marks the item **have** when a `drill-to-plan` skill exists at either l
 2. **you:** in a new session, say "drill me into a plan for <a vague goal>". Claude opens with its one-sentence reading of the goal and a confidence number from 0 to 100, then asks exactly one question that carries its recommended answer.
 3. **you:** type `coverage`. Claude prints the checklist with each dimension marked covered, partial or open.
 
+For ADOPT and ADAPT, `tools/check-setup.mjs` counts the installed copy's `name:` and `description:` lines:
+
+```check
+when: ADOPT ADAPT
+run: grep -cE '^(name: drill-to-plan[[:space:]]*|description: .+)$' "$(installed drill-to-plan/SKILL.md)"
+expect: 2
+```
+
 If any check fails, the item is not done: the plan row stays unticked.
 
 ## Undo

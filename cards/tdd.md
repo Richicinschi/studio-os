@@ -74,6 +74,14 @@ The menu marks the item **have** when a `tdd` skill at `1.1.0` is in place, or a
 1. **you:** in a new session, ask for a small function test-first, for example "add a function that turns a list of amounts into a total, test-first".
 2. Expected, in this order: Claude asks which interface and which behaviours to test; writes one test; runs it and shows it failing for the expected reason (the function does not exist yet); then writes the least code and shows the same test passing.
 
+For ADOPT and ADAPT, `tools/check-setup.mjs` counts the installed copy's `name:` and `description:` lines:
+
+```check
+when: ADOPT ADAPT
+run: grep -cE '^(name: tdd[[:space:]]*|description: .+)$' "$(installed tdd/SKILL.md)"
+expect: 2
+```
+
 If Claude writes the function before the test, or never shows a failing run, the item is not done: the plan row stays unticked. Look first at whether the skill loaded at all: its description may not match the way you phrased the request.
 
 ## Undo

@@ -10,7 +10,7 @@ Use this when a person asks whether audio or video is good, loud enough, clean, 
 
 Work from the person's own file. If they give a link, ask for the file. Download from a link only when they say the content is theirs or the platform plainly allows downloads, and treat a downloader tool (yt-dlp) as optional, never the default route.
 
-Neighbours: making or fixing the media belongs to the production skills of this pack (this skill only measures and reports; hand the fixing over once the defects are listed). Judging a still image or a layout belongs to the media-critic agent of this pack, which this skill uses for stills and readings. Never judge a video built to depict, imitate or target a named private individual; refuse that use and say why.
+Neighbours: making or fixing the media belongs to the production skills of this pack (this skill only measures and reports; hand the fixing over once the defects are listed). Judging a still image or a layout belongs to the media-critic agent of this pack, which this skill uses for stills and readings. Installed as a plugin, the agent is `audio-video-media:media-critic`. Never judge a video built to depict, imitate or target a named private individual; refuse that use and say why.
 
 ## How it works
 
@@ -31,7 +31,7 @@ The core rule: never say how audio sounds or how video looks unless you can quot
    - info: measured, worth knowing, no limit applies.
    - not_run: the check could not run (tool missing, stream absent, file unreadable). A skipped check is reported as not_run, never as passed. For a whole report: 0 if nothing is flagged, 1 if anything is flagged, 2 if checks could not run.
 
-5. **Use a fresh reviewer for anything that needs eyes or ears.** The one who made the media is biased toward it. Hand a fresh reviewer (the media-critic agent, or a clean pass with no memory of the making) only the flagged evidence: the frames or clips at the flagged timestamps and the readings. Ask narrow "describe what you see or hear" questions, not "is it good?". Do not give it the clear checks.
+5. **Use a fresh reviewer for anything that needs eyes or ears.** The one who made the media is biased toward it. Hand a fresh reviewer (the media-critic agent, `audio-video-media:media-critic` as a plugin, or a clean pass with no memory of the making) only the flagged evidence: the frames or clips at the flagged timestamps and the readings. Ask narrow "describe what you see or hear" questions, not "is it good?". Do not give it the clear checks.
 
 6. **Compare takes by counted defects.** Rank by number of flagged checks, then by severity (clipping and unintelligible speech outrank a loudness miss of 1 LU). Show a small table: take, flagged count, which ones. Never give a 0-to-10 score; a score hides what is wrong.
 

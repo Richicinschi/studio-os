@@ -79,6 +79,14 @@ The menu marks the item **have** when a `subagent-driven-development` skill exis
 1. **Claude:** inside one of your repositories, writes a one-task test plan to a temporary file outside it (a heading `### Task 1: check` and one line under it), then runs `bash <scope>/subagent-driven-development/scripts/task-brief <that file> 1`. Expected: `wrote <repo>/.studio-work/sdd/<plan name>/task-1-brief.md: <N> lines`, and `git status` shows nothing new, because the workspace ignores itself. Then Claude deletes the test plan and that workspace folder.
 2. **you:** in a new session, say "execute the plan at <path> with subagents". Before it sends out Task 1, Claude creates `progress.md` in that plan's workspace, whose first line is `# SDD ledger — plan: <path>`, with a `Task reviews:` line naming the tasks that get a review, or none.
 
+For ADOPT and ADAPT, `tools/check-setup.mjs` counts the installed copy's `name:` and `description:` lines:
+
+```check
+when: ADOPT ADAPT
+run: grep -cE '^(name: subagent-driven-development[[:space:]]*|description: .+)$' "$(installed subagent-driven-development/SKILL.md)"
+expect: 2
+```
+
 If either check fails, the item is not done: the plan row stays unticked.
 
 ## Undo

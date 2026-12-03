@@ -81,6 +81,14 @@ The menu marks the item **have** when a skill of this name is present, in a proj
 1. **Claude:** the file exists at `<scope>/.claude/skills/finishing-a-development-branch/SKILL.md`.
 2. **you:** in a new session, on a finished branch in one of your repositories whose tests pass, say "I'm done with this branch; finish it." Expected: Claude says "I'm using the finishing-a-development-branch skill to complete this work." (or the line you wrote in its place), runs the test suite first, confirms the base branch, and shows a menu with exactly the options you chose, with no merge unless question 2 put one there. Answer "keep the branch": nothing changes.
 
+For ADOPT and ADAPT, `tools/check-setup.mjs` counts the installed copy's `name:` and `description:` lines:
+
+```check
+when: ADOPT ADAPT
+run: grep -cE '^(name: finishing-a-development-branch[[:space:]]*|description: .+)$' "$(installed finishing-a-development-branch/SKILL.md)"
+expect: 2
+```
+
 If the menu offers a merge you did not choose, or Claude acts before you answer, the item is not done: the plan row stays unticked.
 
 ## Undo

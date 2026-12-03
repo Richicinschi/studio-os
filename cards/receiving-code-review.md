@@ -69,6 +69,14 @@ The menu marks the item **have** when a skill of this name exists at either leve
 2. **you:** in a new session, paste a short review of a recent change with two points, one of them wrong for your code (for example, "remove this function", when something still calls it). Expected: Claude restates each point, searches the code before changing anything, pushes back on the wrong point with the reason (it found the caller), fixes the other one, and opens with neither thanks nor "You're absolutely right".
 3. claude.ai: the same paste in a new chat gives the same behaviour.
 
+For ADOPT and ADAPT, `tools/check-setup.mjs` counts the installed copy's `name:` and `description:` lines:
+
+```check
+when: ADOPT ADAPT
+run: grep -cE '^(name: receiving-code-review[[:space:]]*|description: .+)$' "$(installed receiving-code-review/SKILL.md)"
+expect: 2
+```
+
 If Claude agrees and starts changing code before checking, or removes the function that is still called, the item is not done: the plan row stays unticked, and whether the skill loaded at all (its folder and `name:` line) is the first thing to look at.
 
 ## Undo

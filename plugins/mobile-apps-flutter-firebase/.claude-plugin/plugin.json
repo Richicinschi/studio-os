@@ -1,0 +1,9 @@
+{
+  "name": "mobile-apps-flutter-firebase",
+  "version": "4.0.0",
+  "description": "Use when the user builds a Flutter app or uses Firebase: screens and layouts, tests, JSON, routing, translations, sign-in, databases, remote settings, crash reports, hosting and security rules.",
+  "license": "MIT",
+  "author": {
+    "name": "Studio OS"
+  }
+}

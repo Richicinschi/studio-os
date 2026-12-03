@@ -76,6 +76,14 @@ The menu marks the item **have** when an agent file named `bob-builder`, or the 
 1. The file exists at `.claude/agents/<name>.md` or `~/.claude/agents/<name>.md`.
 2. **you:** in a new session, in a repository with tests, say "use the <name> agent to implement <one small function> with a test". Expected: Claude starts that subagent; its report names the new branch and the worktree folder, shows a test that failed first and then passed, and ends with what it changed and how it verified it. The worktree folder it names exists, and your own checkout is still on the branch it was on.
 
+For ADOPT, which keeps the kit's name, `tools/check-setup.mjs` counts the installed copy's `name:` and `description:` lines:
+
+```check
+when: ADOPT
+run: grep -cE '^(name: bob-builder[[:space:]]*|description: .+)$' "$(installed bob-builder.md)"
+expect: 2
+```
+
 If the work lands in your own checkout, or the report says "done" with no test result, the item is not done: the plan row stays unticked, and the "where it works" line is the first thing to look at.
 
 ## Undo

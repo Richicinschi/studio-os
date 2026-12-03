@@ -1,0 +1,9 @@
+{
+  "name": "python-backend-fastapi-docker-agents",
+  "version": "4.0.0",
+  "description": "Use when the user sets up a Python project, builds a FastAPI service, hardens a Docker image, or builds an AI agent in Python with Pydantic AI.",
+  "license": "MIT",
+  "author": {
+    "name": "Studio OS"
+  }
+}

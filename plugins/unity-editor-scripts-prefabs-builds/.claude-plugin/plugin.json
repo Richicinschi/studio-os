@@ -1,0 +1,9 @@
+{
+  "name": "unity-editor-scripts-prefabs-builds",
+  "version": "4.0.0",
+  "description": "Use when the user builds a Unity game: C# scripts, scenes and prefabs, running and testing in the editor, profiling, importing assets, multiplayer basics, and building for PC, Android or iOS.",
+  "license": "MIT",
+  "author": {
+    "name": "Studio OS"
+  }
+}

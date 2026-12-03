@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -59,11 +59,73 @@ test('parseChecks reads run/expect pairs and install lines from the Check sectio
   assert.equal(bad.errors.length, 5, bad.errors.join('\n'));
   assert.match(bad.errors.join('\n'), /a run: line with no expect: after it/);
   assert.match(bad.errors.join('\n'), /an expect: line with no run: before it/);
-  assert.match(bad.errors.join('\n'), /not a run:, expect: or install: line: what is this/);
+  assert.match(bad.errors.join('\n'), /not a when:, run:, expect: or install: line: what is this/);
   assert.match(bad.errors.join('\n'), /a check block is not closed/);
   assert.equal(cardOf('pack:media'), 'pack-media');
   assert.equal(cardOf('agent:skeptic'), 'skeptic');
   assert.equal(cardOf('front-door'), 'front-door');
+});
+
+test('a when: line runs a block only for the decisions it names; the card\'s prose covers the others', async (t) => {
+  const c = parseChecks(card('```check\nwhen: ADOPT ADAPT\nrun: echo a\nexpect: a\n```\n\n```check\nrun: echo b\nexpect: b\n```'));
+  assert.deepEqual(c.steps.map((s) => [s.run, s.when]), [['echo a', ['ADOPT', 'ADAPT']], ['echo b', null]], 'a when: line holds for its own block only');
+  assert.deepEqual(c.errors, []);
+  for (const [block, why] of [
+    ['when: ADOPT KEEP\nrun: echo a\nexpect: a', /names decisions from ADOPT, ADAPT, FOLD, not "ADOPT KEEP"/],
+    ['when: SKIP\nrun: echo a\nexpect: a', /names decisions from/],
+    ['run: echo a\nexpect: a\nwhen: ADOPT', /a when: line goes first in its block, once/],
+    ['when: ADOPT\nwhen: ADAPT\nrun: echo a\nexpect: a', /a when: line goes first in its block, once/],
+  ]) assert.match(parseChecks(card(`\`\`\`check\n${block}\n\`\`\``)).errors.join('\n'), why, block);
+  // Run: an item folded into the front door has no installed file, and its block is not run for it.
+  const base = mkdtempSync(path.join(os.tmpdir(), 'kit-when-'));
+  t.after(() => rmSync(base, { recursive: true, force: true }));
+  const kit = path.join(base, 'kit');
+  const setup = path.join(base, 'setup');
+  mkdirSync(path.join(kit, 'cards'), { recursive: true });
+  mkdirSync(path.join(setup, 'skills/x'), { recursive: true });
+  writeFileSync(path.join(kit, 'CHANGELOG.md'), '## v9.1.0\n');
+  writeFileSync(path.join(kit, 'cards/x.md'), card('```check\nwhen: ADOPT ADAPT\nrun: grep -c "^name: x" "$(installed x/SKILL.md)"\nexpect: 1\n```'));
+  writeFileSync(path.join(setup, 'skills/x/SKILL.md'), '---\nname: x\n---\n');
+  writeFileSync(path.join(setup, 'CLAUDE.md'), 'Rule x.\n');
+  recordItem(setup, { id: 'x', decision: 'ADOPT', created: ['skills/x'] }, { kit });
+  let [r] = await checkItems(setup, { kit, ids: ['x'] });
+  assert.deepEqual([r.status, r.steps.length], ['pass', 1]);
+  recordItem(setup, { id: 'x', decision: 'FOLD', edited: ['CLAUDE.md'] }, { kit });
+  [r] = await checkItems(setup, { kit, ids: ['x'] });
+  assert.deepEqual([r.status, r.steps.length], ['pass', 0], 'not run for FOLD');
+  assert.match(checkItemsText([r]), /^x: pass \(1 of 1 file or key present; 1 check not run for FOLD: the card's own steps check it\)$/m, 'and the report says so');
+});
+
+test('the helpers: node refuses no file, frontdoor falls back to the setup\'s own, entry asks claude only for a plugin entry and by its recorded id', async (t) => {
+  const bash = findBash();
+  if (!bash) { t.skip('no bash'); return; }
+  const base = mkdtempSync(path.join(os.tmpdir(), 'kit-helpers-'));
+  t.after(() => rmSync(base, { recursive: true, force: true }));
+  const setup = path.join(base, 'setup');
+  const w = (rel, text) => { mkdirSync(path.dirname(path.join(base, rel)), { recursive: true }); writeFileSync(path.join(base, rel), text); };
+  w('kit/CHANGELOG.md', '## v9.1.0\n');
+  w('setup/AGENTS.md', '# Rules\n\n- handoffs/\n');
+  w('setup/.claude/skills/x/SKILL.md', 'copy\n');
+  w('fork/skills/y/SKILL.md', 'plugin\n');
+  w('list.json', JSON.stringify([{ id: 'y@fork-market', scope: 'user', enabled: true, installPath: path.join(base, 'cache'), readFromFolder: path.join(base, 'fork') }]));
+  const fwd = (p) => p.split(path.sep).join('/');
+  // A claude that leaves a mark when it is called at all.
+  w('bin/claude', `#!/bin/sh\necho called >> '${fwd(path.join(base, 'called.txt'))}'\ncat '${fwd(path.join(base, 'list.json'))}'\n`);
+  chmodSync(path.join(base, 'bin/claude'), 0o755);
+  const kit = path.join(base, 'kit');
+  recordItem(setup, { id: 'x', decision: 'ADOPT', created: ['.claude/skills/x'] }, { kit });
+  recordItem(setup, { id: 'y', decision: 'ADOPT', plugin: 'y@fork-market', pluginVersion: '1.0.0' }, { kit });
+  const saved = process.env.STUDIO_OS_TEST_CLAUDE;
+  t.after(() => { if (saved === undefined) delete process.env.STUDIO_OS_TEST_CLAUDE; else process.env.STUDIO_OS_TEST_CLAUDE = saved; });
+  process.env.STUDIO_OS_TEST_CLAUDE = fwd(path.join(base, 'bin/claude'));
+  const step = (run, id) => runStep({ run }, { setup, kit, id, bash, timeoutMs: 20000 });
+  assert.equal((await step('node "$(installed nope.mjs)"; echo "exit $?"', 'x')).got, 'exit 2', 'no file is not an exit 0');
+  assert.equal((await step('grep -c handoffs/ "$(frontdoor)"', 'x')).got, '1', 'the setup\'s own front door');
+  assert.equal((await step('cat "$(entry x/SKILL.md skills/x/SKILL.md)"', 'x')).got, 'copy');
+  assert.ok(!existsSync(path.join(base, 'called.txt')), 'a copy never asks claude');
+  assert.equal((await step('cat "$(entry y/SKILL.md skills/y/SKILL.md)"', 'y')).got, 'plugin', 'the recorded plugin id, loaded in place');
+  for (const run of ['entry x/SKILL.md skills/x/SKILL.md', 'grep -c a "$(entry a/SKILL.md skills/a/SKILL.md)"']) assert.equal(refusal(run), null, run);
+  for (const run of ['entry x/SKILL.md', 'entry ../x skills/x', 'entry "x" y', 'entry x y 2>/dev/null', 'entry $ID y']) assert.ok(refusal(run), `${run} was allowed`);
 });
 
 test('the allowlist refuses a run: line that writes, reaches the network, fetches a package or runs code, however it is written', () => {
@@ -228,6 +290,112 @@ await checkItems(${JSON.stringify(f.setup)}, { kit: ${JSON.stringify(f.kit)}, id
   child.kill('SIGINT');
   assert.equal(await ended, 'SIGINT', 'the check ends as an interrupted program does');
   assert.deepEqual(await noProcessNaming(name), [], 'the step outlived the interrupted check');
+});
+
+// v4.0.0: a domain installed as a plugin. The helper `plugin <name>@<marketplace>` asks `claude plugin list
+// --json`, run in the setup, where the plugin loads from. A stand-in claude, named by CLAUDE_BIN, prints a
+// made-up list, so a real claude on this machine is never called.
+test('the plugin helper prints where an enabled plugin loads from, not installed, or that the check could not run, which never passes', async (t) => {
+  const bash = findBash();
+  if (!bash) { t.skip('no bash'); return; }
+  const f = fixture(t);
+  const base = path.dirname(f.setup);
+  const fwd = (p) => p.split(path.sep).join('/');
+  const install = path.join(base, 'home/.claude/plugins/cache/studio-os/media/4.0.0');
+  f.w(install, '.claude-plugin/plugin.json', '{"name":"media","version":"4.0.0"}');
+  f.w(base, 'list.json', JSON.stringify([
+    { id: 'media@studio-os', scope: 'user', enabled: true, installPath: install },
+    { id: 'off@studio-os', scope: 'user', enabled: false, installPath: path.join(base, 'off') },
+  ]));
+  f.w(base, 'bin/claude', `#!/bin/sh\ntest "$1 $2 $3" = "plugin list --json" || exit 9\ncat '${fwd(path.join(base, 'list.json'))}'\n`);
+  chmodSync(path.join(base, 'bin/claude'), 0o755);
+  f.w(f.kit, 'cards/pack-media.md', card('```check\nrun: test -f "$(plugin media@studio-os)/.claude-plugin/plugin.json" && echo found || echo absent\nexpect: found\n```'));
+  // A block whose last line does not depend on the helper's output: only the mark says it could not run.
+  f.w(f.kit, 'cards/pack-quiet.md', card('```check\nrun: test "$(plugin media@studio-os)" != "not installed" && echo present\nexpect: present\n```'));
+  recordItem(f.setup, { id: 'pack-media', decision: 'ADOPT', plugin: 'media@studio-os', pluginVersion: '4.0.0' }, f.opts);
+  recordItem(f.setup, { id: 'pack-quiet', decision: 'ADOPT', plugin: 'media@studio-os', pluginVersion: '4.0.0' }, f.opts);
+  const saved = process.env.STUDIO_OS_TEST_CLAUDE;
+  t.after(() => { if (saved === undefined) delete process.env.STUDIO_OS_TEST_CLAUDE; else process.env.STUDIO_OS_TEST_CLAUDE = saved; });
+  process.env.STUDIO_OS_TEST_CLAUDE = fwd(path.join(base, 'bin/claude'));
+  const step = (run) => runStep({ run }, { setup: f.setup, kit: f.kit, id: 'pack-media', bash, timeoutMs: 20000 });
+  assert.equal((await step('plugin media@studio-os')).got, fwd(install));
+  assert.equal((await step('plugin off@studio-os')).got, 'not installed', 'a disabled plugin is not installed for this folder');
+  assert.equal((await step('plugin other@studio-os')).got, 'not installed');
+  let [r] = await checkItems(f.setup, { kit: f.kit, ids: ['pack-media'], bash });
+  assert.equal(r.status, 'pass', checkItemsText([r]));
+  assert.match(checkItemsText([r]), /^pack-media: pass \(0 of 0 files and keys present; 1 of 1 check passed\)$/m);
+  // Without claude: the helper says so, and the item is neither a pass nor a fail, whatever the step prints last.
+  process.env.STUDIO_OS_TEST_CLAUDE = fwd(path.join(base, 'bin/no-such-claude'));
+  const none = await step('plugin media@studio-os');
+  assert.equal(none.got, 'plugin check could not run');
+  assert.equal(none.couldNotRun, true);
+  assert.match(none.stderr, /plugin check could not run: claude plugin list --json printed no list/);
+  const results = await checkItems(f.setup, { kit: f.kit, ids: ['pack-media', 'pack-quiet'], bash });
+  assert.deepEqual(results.map((x) => x.status), ['could not run', 'could not run']);
+  assert.equal(results[1].steps[0].got, 'present', 'the step printed what its block expects, and still did not pass');
+  assert.match(checkItemsText(results), /^pack-media: could not run \(0 of 0 files and keys present; 0 of 1 check passed, 1 could not run\)\n {2}could not run {2}test -f /m);  // The allowlist takes the helper with one <name>@<marketplace>, and in no other shape.
+  for (const run of ['plugin media@studio-os', 'test -d "$(plugin media@studio-os)" && echo yes', 'plugin a.b-c_d@e-f.g']) assert.equal(refusal(run), null, run);
+  for (const run of ['plugin media', 'plugin', 'plugin a@b c@d', 'plugin "a@b"', 'plugin $ID@studio-os', 'plugin "$(echo a)"@b', 'plugin a@b > out', 'plugin -x@b',
+    'plugin a@b 2>/dev/null', 'test "$(plugin a@b 2>&1)" = x', 'plugin a@b >/dev/null || echo gone']) assert.ok(refusal(run), `${run} was allowed`);
+});
+
+// A kit plugin (from the snapshot's marketplace) passes only when it loads from its snapshot folder: the check
+// reads `claude plugin list --json` in the setup once, as the card helpers do, so a plugin repointed to the kit
+// folder or another snapshot fails here even when its card's block, which follows readFromFolder, passes.
+test('checkItems fails a kit plugin that does not load from its snapshot folder, and cannot pass one it could not read', async (t) => {
+  const bash = findBash();
+  if (!bash) { t.skip('no bash'); return; }
+  const f = fixture(t);
+  const base = path.dirname(f.setup);
+  const fwd = (p) => p.split(path.sep).join('/');
+  const snap = path.join(f.setup, 'adoption/plugins/plugins/media');
+  const kitFolder = path.join(f.kit, 'plugins/media');
+  for (const d of [snap, kitFolder]) f.w(d, 'skills/media/SKILL.md', '---\nname: media\n---\n');
+  f.w(f.kit, 'cards/pack-media.md', card('```check\nrun: test -f "$(plugin media@my-studio-os)/skills/media/SKILL.md" && echo found\nexpect: found\n```'));
+  recordItem(f.setup, { id: 'pack-media', decision: 'ADOPT', plugin: 'media@my-studio-os', pluginVersion: '4.0.0' }, f.opts);
+  const list = (entries) => f.w(base, 'list.json', JSON.stringify(entries));
+  const row = (over) => [{ id: 'media@my-studio-os', scope: 'user', enabled: true, installPath: path.join(base, 'cache'), readFromFolder: snap, ...over }];
+  // The list is what claude prints in the setup (its own settings can turn a plugin off there): the stand-in
+  // answers only from a folder that holds the record.
+  f.w(base, 'bin/claude', `#!/bin/sh\ntest "$1 $2 $3" = "plugin list --json" || exit 9\ntest -f adoption/installed.json || exit 8\ncat '${fwd(path.join(base, 'list.json'))}'\n`);
+  chmodSync(path.join(base, 'bin/claude'), 0o755);
+  const saved = process.env.STUDIO_OS_TEST_CLAUDE;
+  t.after(() => { if (saved === undefined) delete process.env.STUDIO_OS_TEST_CLAUDE; else process.env.STUDIO_OS_TEST_CLAUDE = saved; });
+  process.env.STUDIO_OS_TEST_CLAUDE = fwd(path.join(base, 'bin/claude'));
+  const one = async () => (await checkItems(f.setup, { kit: f.kit, ids: ['pack-media'], bash }))[0];
+  list(row({}));
+  let r = await one();
+  assert.equal(r.status, 'pass', checkItemsText([r]));
+  assert.match(checkItemsText([r]), /^pack-media: pass \(.*; it loads from its snapshot folder\)$/m);
+  // Repointed to the kit folder: the card's block still finds the file, and the item fails.
+  list(row({ readFromFolder: kitFolder }));
+  r = await one();
+  assert.equal(r.steps[0].pass, true, 'the block follows readFromFolder');
+  assert.equal(r.status, 'fail');
+  assert.ok(checkItemsText([r]).includes(`\n  loads from ${fwd(kitFolder)}, not from its snapshot folder ${fwd(snap)}`), checkItemsText([r]));
+  // Not loaded here, and no list to read: with the card's block in play its plugin helper would fail too, so
+  // these two run on a card with no block, where only the plugin's own verdict decides.
+  f.w(f.kit, 'cards/pack-media.md', card('1. **you:** start a session.'));
+  list(row({}));
+  r = await one();
+  assert.equal(r.status, 'pass', checkItemsText([r]));
+  list([]);
+  r = await one();
+  assert.equal(r.status, 'fail');
+  assert.match(checkItemsText([r]), /\n {2}not loaded {2}Claude Code does not load media@my-studio-os in the setup \(not listed, or not enabled\)/);
+  // No list to read (not JSON, or JSON that is not a list): never a pass.
+  for (const text of ['not json', '{"plugins":[]}']) {
+    f.w(base, 'list.json', text);
+    r = await one();
+    assert.equal(r.status, 'could not run', `${text}: ${checkItemsText([r])}`);
+    assert.match(checkItemsText([r]), /\n {2}could not run {2}where media@my-studio-os loads from: claude plugin list --json printed no list/);
+  }
+  // A failure outranks it: a block that fails on its own, with no list, is a fail, and both lines show.
+  f.w(f.kit, 'cards/pack-media.md', card('```check\nrun: echo no\nexpect: yes\n```'));
+  r = await one();
+  assert.equal(r.status, 'fail', checkItemsText([r]));
+  assert.match(checkItemsText([r]), /could not run {2}where media@my-studio-os loads from/);
+  assert.match(checkItemsText([r]), /\n {2}failed {2}echo no/);
 });
 
 test('the command line: exit 0 when every item passes, 1 when one fails, 2 with no record or bad input', (t) => {

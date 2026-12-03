@@ -76,6 +76,14 @@ The menu marks the item **have** when an agent file named `sherlock-researcher`,
 2. **you:** in a new session, say "use the <name> agent to research <a small factual question that two public sources answer>". Expected: Claude starts that subagent, and its report gives each finding with a source link and a confidence, any contradiction between sources, and what is still unknown.
 3. **you:** open one of the cited links and find the claim there.
 
+For ADOPT, which keeps the kit's name, `tools/check-setup.mjs` counts the installed copy's `name:` and `description:` lines:
+
+```check
+when: ADOPT
+run: grep -cE '^(name: sherlock-researcher[[:space:]]*|description: .+)$' "$(installed sherlock-researcher.md)"
+expect: 2
+```
+
 If the report has findings without sources, or a cited page does not say what the report claims, the item is not done: the plan row stays unticked, and the verification step in the file is the first thing to look at.
 
 ## Undo

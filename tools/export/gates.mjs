@@ -11,6 +11,7 @@ import { findSecrets, findDenied, findPaths, findRisky, fileKind, PATHS_ALLOW, R
 import { isMenuItem } from './manifest.mjs';
 import { parseFrontmatter, splitFrontmatter } from './frontmatter.mjs';
 import { DETECT_FILE, detectTable } from './detect.mjs';
+import { packSource } from './placement.mjs';
 
 export { MARKERS_ALLOW };
 
@@ -70,12 +71,14 @@ export function gatePrivacy(root, deny) {
 }
 
 // Per-line findings in every text file but rules.mjs, less those whose line holds an allowed phrase of that file.
+// A plugin's copy of a catalog file (placement.mjs) has the same bytes, so the catalog file's entries cover it.
 function gateLines(root, find, allow) {
   return textFiles(root).filter((r) => !EXEMPT.has(r)).flatMap((r) => {
     const text = read(root, r);
     const lines = text.split(/\r?\n/);
+    const names = [r, packSource(r)];
     return find(text, r)
-      .filter((f) => !allow.some((a) => a.file === r && (lines[f.line - 1] || '').includes(a.phrase)))
+      .filter((f) => !allow.some((a) => names.includes(a.file) && (lines[f.line - 1] || '').includes(a.phrase)))
       .map((f) => `${r}:${f.line} ${f.reason}`);
   });
 }
@@ -87,7 +90,7 @@ export const gateRisky = (root, allow = RISKY_ALLOW) => gateLines(root, findRisk
 // The build cuts the studio's own blocks from shipped Markdown; any marker word still in a text file fails.
 export const gateStudioBlocks = (root, allow = STUDIO_ALLOW) => gateLines(root, findStudioMarkers, allow);
 
-// Studio words (the hub, hard rule, G1 to G8 …) in any text file under catalog/; findMarkers skips the rest.
+// Studio words (the hub, hard rule, G1 to G8 …) in any text file under catalog/ and plugins/; findMarkers skips the rest.
 // catalog/DETECT.md is the cards' Detect sections, and this gate does not read cards/; it is skipped only
 // while it is exactly what detect.mjs makes from this tree's cards, so a hand edit is read like any other
 // catalog file. Only this gate skips it: privacy, paths and secrets read it as they read every file.
@@ -159,7 +162,7 @@ const quoteDepth = (line) => (line.match(/^\s*(?:>\s*)*/)[0].match(/>/g) || []).
 // nothing; so does any [[linked]] name the kit does not ship, and any such studio name the front matter's
 // description holds as plain text (a whole word, in any case). In a description a studio name counts only
 // with a hyphen in it: a one-word name (launch, pricing) is ordinary prose there. A private name counts at
-// any shape. Checked in every .md file under catalog/, fenced blocks (``` and ~~~) skipped; a fence opened
+// any shape. Checked in every .md file under catalog/ and plugins/, fenced blocks (``` and ~~~) skipped; a fence opened
 // in a > blockquote closes on a fence line at the same depth, or ends with its blockquote (a later line
 // with fewer >), and a quoted fence line inside an unquoted fence is its text. One finding per name per
 // line. A private name (names.private) is reported without the name, which only the privacy list may
@@ -170,7 +173,7 @@ export function gateNames(root, names, allow = NAMES_ALLOW) {
   const priv = new Set(names.private || []);
   const described = [...new Set([...[...studio].filter((n) => n.includes('-')), ...priv])].filter((n) => !shipped.has(n));
   const findings = [];
-  for (const r of kitFiles(root).filter((f) => f.startsWith('catalog/') && /\.md$/i.test(f))) {
+  for (const r of kitFiles(root).filter((f) => /^(?:catalog|plugins)\//.test(f) && /\.md$/i.test(f))) {
     const text = read(root, r);
     const inDescription = descriptionNames(text, described);
     let fence = null;
@@ -189,7 +192,7 @@ export function gateNames(root, names, allow = NAMES_ALLOW) {
         ...inDescription.filter((d) => d.line === i + 1).map((d) => d.name)];
       for (const n of new Set(found)) {
         if (priv.has(n)) findings.push(`${r}:${i + 1} names a private studio item (on the private list, private.local.txt, or in a hub pack whose pack.json says public: false)`);
-        else if (!allow.some((a) => a.file === r && a.name === n)) findings.push(`${r}:${i + 1} names ${n}, which the kit does not ship`);
+        else if (!allow.some((a) => (a.file === r || a.file === packSource(r)) && a.name === n)) findings.push(`${r}:${i + 1} names ${n}, which the kit does not ship`);
       }
     });
   }
